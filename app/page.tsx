@@ -173,63 +173,63 @@ export default function HomePage() {
 
         <main className="flex-1 overflow-y-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-6 lg:py-8 relative z-0 pt-16 lg:pt-6">
           <div className="max-w-[1600px] mx-auto w-full">
-        {/* ============================================
-            Bandeau de bienvenue avec image
-           ============================================ */}
-        <div className="relative rounded-lg sm:rounded-xl overflow-hidden mb-6 sm:mb-8 shadow-lg h-[180px] sm:h-[200px] lg:h-[240px] z-0">
-          <img 
-            src="/image.png" 
-            alt="Bannière MEF" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/90 via-[#1e3a5f]/70 to-[#1e3a5f]/50"></div>
-          <div className="relative px-6 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
-            <div className="flex items-center gap-2 text-white/80 text-sm mb-2">
-              <Clock className="w-4 h-4" />
-              <span>
-                {new Date().toLocaleDateString("fr-FR", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </span>
+            {/* ============================================
+                Bandeau de bienvenue avec image
+               ============================================ */}
+            <div className="relative rounded-lg sm:rounded-xl overflow-hidden mb-6 sm:mb-8 shadow-lg h-[180px] sm:h-[200px] lg:h-[240px] z-0">
+              <img 
+                src="/image.png" 
+                alt="Bannière MEF" 
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/90 via-[#1e3a5f]/70 to-[#1e3a5f]/50"></div>
+              <div className="relative px-6 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
+                <div className="flex items-center gap-2 text-white/80 text-sm mb-2">
+                  <Clock className="w-4 h-4" />
+                  <span>
+                    {new Date().toLocaleDateString("fr-FR", {
+                      weekday: "long",
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 drop-shadow-md">
+                  Bonjour, {user.firstName} {user.lastName}
+                </h1>
+                <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl">
+                  Bienvenue sur le Portail intégré de gestion des ressources du Ministère de l'Économie et des Finances
+                </p>
+                {/* Badges de rôles */}
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {selectedRoles.map((role) => (
+                    <span
+                      key={role}
+                      className="px-3 py-1.5 text-xs font-semibold bg-amber-400/90 text-[#1e3a5f] rounded capitalize"
+                    >
+                      {role}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              {/* Decorative elements */}
+              <div className="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+              <div className="absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl"></div>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 drop-shadow-md">
-              Bonjour, {user.firstName} {user.lastName}
-            </h1>
-            <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl">
-              Bienvenue sur le Portail intégré de gestion des ressources du Ministère de l'Économie et des Finances
-            </p>
-            {/* Badges de rôles */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {selectedRoles.map((role) => (
-                <span
-                  key={role}
-                  className="px-3 py-1.5 text-xs font-semibold bg-amber-400/90 text-[#1e3a5f] rounded capitalize"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-          </div>
-          {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-          <div className="absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl"></div>
-        </div>
 
-        {/* ============================================
-            Grille principale 12 colonnes
-           ============================================ */}
-        <div className="grid grid-cols-12 gap-6">
-          
-          {/* ============================================
-              Colonne principale (8/12 colonnes)
-             ============================================ */}
-          <div className="col-span-12 xl:col-span-8 space-y-6">
-            
-            {/* Résumé rapide en cartes */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* ============================================
+                Grille principale 12 colonnes
+               ============================================ */}
+            <div className="grid grid-cols-12 gap-6">
+              
+              {/* ============================================
+                  Colonne principale (8/12 colonnes)
+                 ============================================ */}
+              <div className="col-span-12 xl:col-span-8 space-y-6">
+                
+                {/* Résumé rapide en cartes */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white rounded-lg p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center">
@@ -572,7 +572,7 @@ export default function HomePage() {
             </div>
           </div>
         </footer>
-        </div>
+          </div>
       </main>
       </div>
     </div>
