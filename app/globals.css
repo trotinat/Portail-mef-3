@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette Proposition 3 - Navy/Gold institutionnel élégant */
+    --color-primary: 30 58 95;           /* navy-800 */
+    --color-primary-dark: 15 30 50;      /* navy-950 */
+    --color-primary-light: 59 93 140;    /* navy-600 */
+    
+    --color-secondary: 180 140 50;       /* gold */
+    --color-accent: 212 175 55;          /* gold-light */
+  }
+
+  html {
+    @apply antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 min-h-screen;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Container - Proposition 3 */
+  .container-modern {
+    @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Card classique élégante */
+  .glass-card {
+    @apply bg-white border border-slate-200 shadow-md rounded-lg;
+  }
+
+  .glass-card-solid {
+    @apply bg-white border border-slate-200 shadow-sm rounded-lg hover:shadow-md transition-shadow;
+  }
+
+  /* Section classique */
+  .section-modern {
+    @apply glass-card-solid p-5 sm:p-6;
+  }
+
+  /* Boutons - Style classique navy/gold */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 
+           bg-[#1e3a5f] text-white text-sm font-semibold rounded-lg
+           hover:bg-[#152a45] hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/50 focus:ring-offset-2
+           transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 
+           bg-white text-[#1e3a5f] text-sm font-semibold rounded-lg
+           border-2 border-[#1e3a5f]
+           hover:bg-[#1e3a5f] hover:text-white
+           focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 focus:ring-offset-2
+           transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           text-[#1e3a5f] text-sm font-medium rounded-lg
+           hover:bg-[#1e3a5f]/5
+           transition-all duration-200;
+  }
+
+  /* Actions tiles - Style classique */
+  .action-tile {
+    @apply flex flex-col items-center justify-center gap-2.5 p-4 
+           bg-white border border-slate-200 rounded-lg
+           hover:border-[#1e3a5f] hover:shadow-md
+           hover:-translate-y-1 cursor-pointer
+           transition-all duration-300 group;
+  }
+
+  /* Badges - Style classique */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded;
+  }
+
+  .badge-primary {
+    @apply badge bg-[#1e3a5f]/10 text-[#1e3a5f];
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+
+  .badge-error {
+    @apply badge bg-red-100 text-red-800;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-100 text-slate-700;
+  }
+
+  .badge-gold {
+    @apply badge bg-amber-50 text-amber-700 border border-amber-200;
+  }
+
+  /* KPI Cards - Style classique */
+  .kpi-card {
+    @apply bg-white border border-slate-200 rounded-lg p-5 
+           hover:border-[#1e3a5f]/30 transition-all duration-200;
+  }
+
+  .kpi-value {
+    @apply text-3xl font-bold text-[#1e3a5f];
+  }
+
+  .kpi-label {
+    @apply text-sm text-slate-500 mt-1;
+  }
+
+  /* Navigation - Style classique */
+  .nav-item {
+    @apply flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium
+           text-slate-600 rounded-lg transition-all duration-200
+           hover:bg-[#1e3a5f]/5 hover:text-[#1e3a5f];
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-[#1e3a5f]/5 text-[#1e3a5f];
+  }
+}
+
+@layer utilities {
+  /* Grille structurée */
+  .grid-institutional {
+    @apply grid gap-6;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  /* Espacement cohérent */
+  .space-section {
+    @apply space-y-8;
+  }
+
+  /* Dividers subtils */
+  .divider-horizontal {
+    @apply h-px bg-slate-200;
+  }
+
+  .divider-vertical {
+    @apply w-px bg-slate-200;
+  }
+
+  /* Focus institutionnel */
+  .focus-institutional {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-900/20 focus:ring-offset-2;
+  }
+
+  /* Scrollbar minimaliste */
+  .scrollbar-minimal {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.slate.300') transparent;
+  }
+
+  .scrollbar-minimal::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-minimal::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-minimal::-webkit-scrollbar-thumb {
+    background-color: theme('colors.slate.300');
+    border-radius: 3px;
+  }
+
+  .scrollbar-minimal::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.slate.400');
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scrollbar par défaut */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Focus global */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  @apply outline-none ring-2 ring-primary-900/30 ring-offset-2;
+}
+
+/* Animations subtiles */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
