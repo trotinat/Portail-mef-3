@@ -157,29 +157,34 @@ export function Sidebar({ userRoles }: SidebarProps) {
       {/* Mobile Hamburger Button */}
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+        className="lg:hidden fixed top-3.5 left-3 z-50 p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm active:scale-95"
         title="Toggle sidebar"
+        aria-label="Toggle menu"
+        aria-expanded={isMobileOpen}
       >
         {isMobileOpen ? (
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         ) : (
-          <Menu className="w-6 h-6" />
+          <Menu className="w-5 h-5" />
         )}
       </button>
 
       {/* Mobile Sidebar Overlay */}
       {isMobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-30"
+          className="lg:hidden fixed inset-0 bg-black/40 z-30 backdrop-blur-sm"
           onClick={() => setIsMobileOpen(false)}
+          aria-hidden="true"
         />
       )}
 
       {/* Mobile Sidebar */}
       <aside
-        className={`lg:hidden fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 transition-all duration-300 z-40 shadow-lg overflow-y-auto ${
+        className={`lg:hidden fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 transition-all duration-300 z-40 shadow-2xl overflow-y-auto flex flex-col ${
           isMobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
+        role="navigation"
+        aria-label="Mobile menu"
       >
         {/* Logo */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200 bg-slate-50">
@@ -236,7 +241,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
+        <nav className="flex-1 overflow-y-auto py-3 px-2">
           <div className="space-y-1">
             {filteredLinks.map((link) => {
               const Icon = link.icon;
@@ -249,7 +254,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                   {hasSubmenu ? (
                     <button
                       onClick={() => toggleMenu(link.label)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-[#1e3a5f]/5 hover:text-[#1e3a5f] transition-colors relative group"
+                      className="w-full flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-[#1e3a5f]/5 hover:text-[#1e3a5f] active:bg-[#1e3a5f]/10 transition-colors relative group"
                     >
                       <Icon className="w-5 h-5 flex-shrink-0" />
                       <span className="flex-1 text-left">{link.label}</span>
@@ -263,7 +268,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                     <a
                       href={link.href}
                       onClick={() => setIsMobileOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-[#1e3a5f]/5 hover:text-[#1e3a5f] transition-colors relative"
+                      className="flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-[#1e3a5f]/5 hover:text-[#1e3a5f] active:bg-[#1e3a5f]/10 transition-colors relative"
                     >
                       <Icon className="w-5 h-5 flex-shrink-0" />
                       <span className="flex-1 text-left">{link.label}</span>
@@ -283,7 +288,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                           key={item.label}
                           href={item.href}
                           onClick={() => setIsMobileOpen(false)}
-                          className="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-[#1e3a5f] hover:bg-slate-50 transition-colors"
+                          className="flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#1e3a5f] hover:bg-slate-50 active:bg-[#1e3a5f]/5 transition-colors"
                         >
                           <span className="flex-1">{item.label}</span>
                           {item.badge && item.badge > 0 && (
@@ -311,7 +316,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-white hover:text-[#1e3a5f] hover:shadow-sm transition-all relative"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-white hover:text-[#1e3a5f] hover:shadow-sm active:bg-slate-100 transition-all relative"
                 >
                   <Icon className="w-5 h-5 flex-shrink-0" />
                   <span className="flex-1">{link.label}</span>

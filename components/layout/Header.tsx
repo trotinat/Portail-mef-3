@@ -99,7 +99,7 @@ export function Header({ user }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
       {/* Barre supérieure - Navy institutionnel */}
-      <div className="bg-[#1e3a5f]">
+      <div className="bg-[#1e3a5f] hidden sm:block">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-9 text-xs">
             <div className="flex items-center gap-4 text-white/90">
@@ -123,22 +123,22 @@ export function Header({ user }: HeaderProps) {
       </div>
 
       {/* Barre principale */}
-      <div className="px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 gap-6">
+      <div className="px-3 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
+        <div className="flex items-center justify-between h-14 gap-3 sm:gap-4 lg:gap-6">
           {/* Logo et titre - Mobile only */}
-          <div className="flex items-center gap-4 flex-shrink-0 lg:hidden">
-            <a href="/" className="flex items-center gap-3 group">
+          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 lg:hidden">
+            <a href="/" className="flex items-center gap-2 sm:gap-3 group">
               <img
                 src="/logo.png"
                 alt="MEF"
-                className="h-9 w-auto group-hover:scale-105 transition-transform"
+                className="h-8 sm:h-9 w-auto group-hover:scale-105 transition-transform"
               />
-              <div className="hidden md:block border-l border-slate-300 pl-3">
-                <h1 className="text-sm font-bold text-slate-800 leading-tight">
-                  Portail de Gestion des Ressources
+              <div className="hidden md:block border-l border-slate-300 pl-2 sm:pl-3">
+                <h1 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight">
+                  Portail de Gestion RH
                 </h1>
-                <p className="text-xs text-[#1e3a5f] font-medium">
-                  Système Intégré RH
+                <p className="text-xs text-[#1e3a5f] font-medium hidden md:block">
+                  MEF
                 </p>
               </div>
             </a>
@@ -161,11 +161,11 @@ export function Header({ user }: HeaderProps) {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 lg:gap-2">
             {/* Recherche mobile */}
             <button
               onClick={() => setShowSearch(!showSearch)}
-              className="lg:hidden p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors"
+              className="lg:hidden p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
             >
               <Search className="w-5 h-5" />
             </button>
@@ -174,8 +174,8 @@ export function Header({ user }: HeaderProps) {
             <div className="relative hidden md:block" ref={roleSelectorRef}>
               <button
                 onClick={() => setShowRoleSelector(!showRoleSelector)}
-                className="flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 
-                         hover:bg-amber-100 rounded-lg border border-amber-200 transition-all hover:shadow-sm"
+                className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 text-xs sm:text-sm text-amber-700 bg-amber-50 
+                         hover:bg-amber-100 rounded-lg border border-amber-200 transition-all hover:shadow-sm active:scale-95"
               >
                 <Shield className="w-4 h-4" />
                 <span className="hidden lg:inline font-semibold">Démo</span>
@@ -183,7 +183,7 @@ export function Header({ user }: HeaderProps) {
               </button>
 
               {showRoleSelector && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-slate-200 py-2 animate-fade-in">
+                <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-slate-200 py-2 animate-fade-in z-50">
                   <div className="px-4 py-3 border-b border-slate-100">
                     <p className="text-sm font-bold text-slate-900">Mode Démonstration</p>
                     <p className="text-xs text-slate-500">Sélectionnez les rôles à afficher</p>
@@ -210,7 +210,7 @@ export function Header({ user }: HeaderProps) {
 
             {/* Aide */}
             <button
-              className="hidden sm:flex p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors"
+              className="hidden sm:flex p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               title="Aide"
             >
               <HelpCircle className="w-5 h-5" />
@@ -220,7 +220,7 @@ export function Header({ user }: HeaderProps) {
             <div className="relative" ref={notificationsRef}>
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="relative p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors"
+                className="relative p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
@@ -229,7 +229,7 @@ export function Header({ user }: HeaderProps) {
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-lg border border-slate-200 animate-fade-in overflow-hidden">
+                <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-lg border border-slate-200 animate-fade-in overflow-hidden z-50">
                   <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900">Notifications</h3>
@@ -284,9 +284,9 @@ export function Header({ user }: HeaderProps) {
             <div className="relative" ref={userMenuRef}>
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center gap-2 p-1.5 hover:bg-slate-100 rounded-lg transition-colors"
+                className="flex items-center gap-1 sm:gap-2 p-1.5 hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               >
-                <div className="w-9 h-9 bg-[#1e3a5f] text-white rounded-lg flex items-center justify-center text-sm font-bold shadow-sm">
+                <div className="w-8 sm:w-9 h-8 sm:h-9 bg-[#1e3a5f] text-white rounded-lg flex items-center justify-center text-xs sm:text-sm font-bold shadow-sm">
                   {getUserInitials(user)}
                 </div>
                 <div className="hidden lg:block text-left">
@@ -299,7 +299,7 @@ export function Header({ user }: HeaderProps) {
               </button>
 
               {showUserMenu && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden animate-fade-in">
+                <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden animate-fade-in z-50">
                   <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
                     <p className="text-sm font-bold text-slate-900">
                       {user.firstName} {user.lastName}
@@ -348,7 +348,7 @@ export function Header({ user }: HeaderProps) {
 
         {/* Barre de recherche mobile */}
         {showSearch && (
-          <div className="lg:hidden py-3 border-t border-slate-100 animate-slide-down">
+          <div className="lg:hidden py-3 px-3 border-t border-slate-100 animate-slide-down">
             <div className="relative group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#1e3a5f] transition-colors" />
               <input

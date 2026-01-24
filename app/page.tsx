@@ -165,13 +165,14 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
       <Sidebar userRoles={selectedRoles} />
       
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header user={user} />
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 relative z-0 max-w-[1600px] mx-auto w-full">
+        <main className="flex-1 overflow-y-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-6 lg:py-8 relative z-0 pt-16 lg:pt-6">
+          <div className="max-w-[1600px] mx-auto w-full">
         {/* ============================================
             Bandeau de bienvenue avec image
            ============================================ */}
