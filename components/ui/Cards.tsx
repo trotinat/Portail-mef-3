@@ -145,30 +145,33 @@ export function QuickActionCard({
   const Icon = iconMap[icon] || FileText;
 
   const variantStyles = {
-    default: "bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200 hover:border-slate-300",
-    primary: "bg-[#1e3a5f]/10 text-[#1e3a5f] hover:bg-[#1e3a5f]/20 border-[#1e3a5f]/20 hover:border-[#1e3a5f]/30",
-    secondary: "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-200 hover:border-indigo-300",
-    success: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200 hover:border-emerald-300",
-    warning: "bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-200 hover:border-amber-300",
+    default: "bg-slate-50 text-slate-700 active:bg-slate-100 border-slate-200 sm:hover:bg-slate-100 sm:hover:border-slate-300",
+    primary: "bg-[#1e3a5f]/10 text-[#1e3a5f] active:bg-[#1e3a5f]/20 border-[#1e3a5f]/20 sm:hover:bg-[#1e3a5f]/20 sm:hover:border-[#1e3a5f]/30",
+    secondary: "bg-indigo-50 text-indigo-700 active:bg-indigo-100 border-indigo-200 sm:hover:bg-indigo-100 sm:hover:border-indigo-300",
+    success: "bg-emerald-50 text-emerald-700 active:bg-emerald-100 border-emerald-200 sm:hover:bg-emerald-100 sm:hover:border-emerald-300",
+    warning: "bg-amber-50 text-amber-700 active:bg-amber-100 border-amber-200 sm:hover:bg-amber-100 sm:hover:border-amber-300",
   };
 
   return (
     <a
       href={href}
-      className={`group relative flex flex-col items-center justify-center gap-2 p-4 
-               rounded-lg border transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 ${variantStyles[variant]}`}
+      className={`group relative flex flex-col items-center justify-center gap-2 p-3.5 sm:p-4
+               min-w-[85px] sm:min-w-0 rounded-xl border transition-all duration-200 
+               active:scale-95 sm:hover:shadow-md sm:hover:-translate-y-0.5 overflow-visible ${variantStyles[variant]}`}
     >
       {badge && badge > 0 && (
-        <div className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-xs font-semibold 
-                      rounded-full w-5 h-5 flex items-center justify-center shadow-sm animate-pulse">
+        <div className="absolute -top-2 -right-2 sm:-top-2.5 sm:-right-2.5 z-10 bg-rose-500 text-white text-[10px] sm:text-xs font-bold 
+                      rounded-full min-w-[20px] h-[20px] sm:min-w-[22px] sm:h-[22px] flex items-center justify-center px-1.5 shadow-md ring-2 ring-white">
           {badge}
         </div>
       )}
 
-      <Icon className="w-6 h-6" />
+      <div className="w-10 h-10 sm:w-auto sm:h-auto flex items-center justify-center">
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+      </div>
       <div className="text-center">
-        <h3 className="font-medium text-sm">{title}</h3>
-        {description && <p className="text-xs opacity-75 mt-0.5">{description}</p>}
+        <h3 className="font-medium text-xs sm:text-sm leading-tight line-clamp-2">{title}</h3>
+        {description && <p className="text-[10px] sm:text-xs opacity-75 mt-0.5 hidden sm:block">{description}</p>}
       </div>
     </a>
   );
@@ -213,20 +216,20 @@ export function StatCard({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-5 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between mb-3">
-        <p className="text-sm text-slate-500">{label}</p>
+    <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 active:bg-slate-50 sm:hover:shadow-md transition-all">
+      <div className="flex items-start justify-between mb-2 sm:mb-3">
+        <p className="text-xs sm:text-sm text-slate-500 leading-tight">{label}</p>
         {Icon && (
-          <div className={`w-8 h-8 ${bgStyles[color]} rounded-xl flex items-center justify-center`}>
+          <div className={`w-8 h-8 sm:w-9 sm:h-9 ${bgStyles[color]} rounded-xl flex items-center justify-center flex-shrink-0`}>
             <Icon className={`w-4 h-4 ${colorStyles[color]}`} />
           </div>
         )}
       </div>
       <div className="flex items-end justify-between">
-        <p className={`text-2xl font-bold ${colorStyles[color]}`}>{value}</p>
+        <p className={`text-xl sm:text-2xl font-bold ${colorStyles[color]}`}>{value}</p>
         {trend && trendValue && (
           <span
-            className={`text-xs font-medium px-1.5 py-0.5 rounded ${
+            className={`text-[10px] sm:text-xs font-medium px-1.5 py-0.5 rounded ${
               trend === "up"
                 ? "text-success-DEFAULT bg-success-light"
                 : trend === "down"
@@ -293,20 +296,20 @@ export function RequestCard({
   const { label: statusLabel, className: statusClassName } = statusConfig[status];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-4 hover:border-[#1e3a5f]/30 hover:shadow-md transition-all">
+    <div className="bg-white border border-slate-200 rounded-xl p-4 min-w-[260px] sm:min-w-0 active:bg-slate-50 sm:hover:border-[#1e3a5f]/30 sm:hover:shadow-md transition-all">
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-9 h-9 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0">
-          <Icon className="w-4 h-4 text-slate-600" />
+        <div className="w-10 h-10 sm:w-9 sm:h-9 bg-slate-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5 sm:w-4 sm:h-4 text-slate-600" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-medium text-slate-500">{type}</span>
-            <span className={`text-xs font-semibold px-2 py-0.5 rounded ${statusClassName}`}>
+            <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full ${statusClassName}`}>
               {statusLabel}
             </span>
           </div>
           <h4 className="text-sm font-semibold text-slate-900 truncate">{title}</h4>
-          {requester && <p className="text-xs text-slate-500 mt-0.5">{requester}</p>}
+          {requester && <p className="text-xs text-slate-500 mt-0.5 truncate">{requester}</p>}
           <p className="text-xs text-slate-400 mt-1">{date}</p>
         </div>
       </div>
@@ -316,8 +319,8 @@ export function RequestCard({
           {onApprove && (
             <button
               onClick={onApprove}
-              className="flex-1 text-xs font-semibold py-2 rounded-lg bg-emerald-100 text-emerald-700 
-                       hover:bg-emerald-200 transition-colors"
+              className="flex-1 text-xs font-semibold py-2.5 sm:py-2 rounded-xl bg-emerald-100 text-emerald-700 
+                       active:bg-emerald-200 sm:hover:bg-emerald-200 transition-colors"
             >
               Approuver
             </button>

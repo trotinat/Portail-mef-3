@@ -98,7 +98,7 @@ export function Header({ user }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
-      {/* Barre supérieure - Navy institutionnel */}
+      {/* Barre supérieure - Navy institutionnel - Desktop only */}
       <div className="bg-[#1e3a5f] hidden sm:block">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-9 text-xs">
@@ -122,10 +122,51 @@ export function Header({ user }: HeaderProps) {
         </div>
       </div>
 
-      {/* Barre principale */}
-      <div className="px-3 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
+      {/* Mobile Header - Clean minimal design */}
+      <div className="sm:hidden bg-gradient-to-b from-white to-slate-50/80 border-b border-slate-100">
+        <div className="flex items-center justify-between h-14 px-4 pl-14">
+          {/* Logo centered */}
+          <a href="/" className="flex items-center gap-2 flex-1">
+            <img src="/logo.png" alt="MEF" className="h-8 w-auto" />
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-[#1e3a5f] leading-tight">Portail MEF</span>
+              <span className="text-[10px] text-slate-500 font-medium">Gestion RH</span>
+            </div>
+          </a>
+          
+          {/* Mobile actions */}
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setShowSearch(!showSearch)}
+              className="relative p-2.5 text-slate-600 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-xl transition-all active:scale-90"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <div className="relative">
+              <button
+                onClick={() => setShowNotifications(!showNotifications)}
+                className="relative p-2.5 text-slate-600 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-xl transition-all active:scale-90"
+              >
+                <Bell className="w-5 h-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white" />
+                )}
+              </button>
+            </div>
+            <button
+              onClick={() => setShowUserMenu(!showUserMenu)}
+              className="ml-1 w-9 h-9 bg-gradient-to-br from-[#1e3a5f] to-[#2a4a73] text-white rounded-xl flex items-center justify-center text-sm font-bold shadow-sm active:scale-95 transition-transform"
+            >
+              {getUserInitials(user)}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Barre principale - Desktop */}
+      <div className="hidden sm:block px-3 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
         <div className="flex items-center justify-between h-14 gap-3 sm:gap-4 lg:gap-6">
-          {/* Logo et titre - Mobile only */}
+          {/* Logo et titre - Tablet */}
           <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 lg:hidden">
             <a href="/" className="flex items-center gap-2 sm:gap-3 group">
               <img
@@ -160,15 +201,8 @@ export function Header({ user }: HeaderProps) {
             </div>
           </div>
 
-          {/* Actions */}
+          {/* Actions - Desktop/Tablet */}
           <div className="flex items-center gap-1 sm:gap-2 lg:gap-2">
-            {/* Recherche mobile */}
-            <button
-              onClick={() => setShowSearch(!showSearch)}
-              className="lg:hidden p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
-            >
-              <Search className="w-5 h-5" />
-            </button>
 
             {/* Sélecteur de rôles (Demo) */}
             <div className="relative hidden md:block" ref={roleSelectorRef}>
@@ -346,30 +380,113 @@ export function Header({ user }: HeaderProps) {
           </div>
         </div>
 
-        {/* Barre de recherche mobile */}
+        {/* Barre de recherche mobile - Floating style */}
         {showSearch && (
-          <div className="lg:hidden py-3 px-3 border-t border-slate-100 animate-slide-down">
-            <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#1e3a5f] transition-colors" />
-              <input
-                type="text"
-                placeholder="Rechercher..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm
-                         focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/20 focus:border-[#1e3a5f]/40 focus:bg-white transition-all"
-                autoFocus
-              />
-              <button
-                onClick={() => setShowSearch(false)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1e3a5f] transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
+          <div className="sm:hidden fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg animate-slide-down safe-area-top">
+            <div className="p-4 pt-5">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Rechercher un service, une demande..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-12 pr-12 py-3.5 bg-slate-100 border-0 rounded-2xl text-base
+                           focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30 focus:bg-white transition-all"
+                  autoFocus
+                />
+                <button
+                  onClick={() => setShowSearch(false)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 bg-slate-200/80 rounded-full transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <p className="text-xs text-slate-400 text-center mt-3">Recherchez parmi les services, demandes et documents</p>
             </div>
           </div>
         )}
       </div>
+
+      {/* Mobile Notifications Panel */}
+      {showNotifications && (
+        <div className="sm:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" onClick={() => setShowNotifications(false)}>
+          <div 
+            className="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl max-h-[70vh] overflow-hidden animate-slide-up safe-area-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto mt-3" />
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">Notifications</h3>
+                <p className="text-sm text-slate-500">{unreadCount} non lue(s)</p>
+              </div>
+              <button className="text-sm text-[#1e3a5f] font-semibold">Tout lire</button>
+            </div>
+            <div className="overflow-y-auto max-h-[50vh] pb-6">
+              {notifications.map((notification) => (
+                <div
+                  key={notification.id}
+                  className={`flex gap-3 px-5 py-4 active:bg-slate-50 transition-colors border-b border-slate-50 ${!notification.read ? 'bg-amber-50/50' : ''}`}
+                >
+                  <div className="flex-shrink-0 mt-0.5 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                    {getNotificationIcon(notification.type)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-slate-900">{notification.title}</p>
+                    <p className="text-sm text-slate-500 mt-0.5">{notification.message}</p>
+                    <p className="text-xs text-slate-400 mt-1">{notification.time}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile User Menu Panel */}
+      {showUserMenu && (
+        <div className="sm:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" onClick={() => setShowUserMenu(false)}>
+          <div 
+            className="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl overflow-hidden animate-slide-up safe-area-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto mt-3" />
+            <div className="px-5 py-5 border-b border-slate-100">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-gradient-to-br from-[#1e3a5f] to-[#2a4a73] text-white rounded-2xl flex items-center justify-center text-xl font-bold shadow-md">
+                  {getUserInitials(user)}
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-slate-900">{user.firstName} {user.lastName}</p>
+                  <p className="text-sm text-slate-500">{user.position || "Fonctionnaire"}</p>
+                  {user.matricule && <p className="text-xs text-[#1e3a5f] font-medium mt-0.5">Mat: {user.matricule}</p>}
+                </div>
+              </div>
+            </div>
+            <div className="py-2 px-3">
+              <a href="/personnel/profil" className="flex items-center gap-4 px-4 py-3.5 text-slate-700 active:bg-slate-50 rounded-xl transition-colors">
+                <User className="w-5 h-5 text-slate-500" />
+                <span className="font-medium">Mon profil</span>
+              </a>
+              <a href="/parametres" className="flex items-center gap-4 px-4 py-3.5 text-slate-700 active:bg-slate-50 rounded-xl transition-colors">
+                <Settings className="w-5 h-5 text-slate-500" />
+                <span className="font-medium">Paramètres</span>
+              </a>
+              <a href="/aide" className="flex items-center gap-4 px-4 py-3.5 text-slate-700 active:bg-slate-50 rounded-xl transition-colors">
+                <HelpCircle className="w-5 h-5 text-slate-500" />
+                <span className="font-medium">Aide</span>
+              </a>
+            </div>
+            <div className="border-t border-slate-100 px-3 py-3 pb-6">
+              <button className="flex items-center gap-4 w-full px-4 py-3.5 text-rose-600 active:bg-rose-50 rounded-xl transition-colors">
+                <LogOut className="w-5 h-5" />
+                <span className="font-semibold">Déconnexion</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

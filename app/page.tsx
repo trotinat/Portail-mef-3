@@ -171,20 +171,20 @@ export default function HomePage() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header user={user} />
 
-        <main className="flex-1 overflow-y-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-6 lg:py-8 relative z-0 pt-16 lg:pt-6">
+        <main className="flex-1 overflow-y-auto px-4 sm:px-5 lg:px-8 py-5 sm:py-6 lg:py-8 relative z-0">
           <div className="max-w-[1600px] mx-auto w-full">
             {/* ============================================
                 Bandeau de bienvenue avec image
                ============================================ */}
-            <div className="relative rounded-lg sm:rounded-xl overflow-hidden mb-6 sm:mb-8 shadow-lg h-[180px] sm:h-[200px] lg:h-[240px] z-0">
+            <div className="relative rounded-2xl sm:rounded-xl overflow-hidden mb-5 sm:mb-8 shadow-lg h-[160px] sm:h-[200px] lg:h-[240px] z-0">
               <img 
                 src="/image.png" 
                 alt="Bannière MEF" 
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/90 via-[#1e3a5f]/70 to-[#1e3a5f]/50"></div>
-              <div className="relative px-6 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-white/80 text-sm mb-2">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/80 to-[#1e3a5f]/60 sm:from-[#1e3a5f]/90 sm:via-[#1e3a5f]/70 sm:to-[#1e3a5f]/50"></div>
+              <div className="relative px-5 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
+                <div className="hidden sm:flex items-center gap-2 text-white/80 text-sm mb-2">
                   <Clock className="w-4 h-4" />
                   <span>
                     {new Date().toLocaleDateString("fr-FR", {
@@ -195,27 +195,27 @@ export default function HomePage() {
                     })}
                   </span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 drop-shadow-md">
-                  Bonjour, {user.firstName} {user.lastName}
+                <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white mb-1 sm:mb-2 drop-shadow-md">
+                  Bonjour, {user.firstName}
                 </h1>
-                <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl">
-                  Bienvenue sur le Portail intégré de gestion des ressources du Ministère de l'Économie et des Finances
+                <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl line-clamp-2 sm:line-clamp-none">
+                  Bienvenue sur le Portail de gestion RH du MEF
                 </p>
-                {/* Badges de rôles */}
-                <div className="flex flex-wrap gap-2 mt-4">
+                {/* Badges de rôles - Mobile optimized */}
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                   {selectedRoles.map((role) => (
                     <span
                       key={role}
-                      className="px-3 py-1.5 text-xs font-semibold bg-amber-400/90 text-[#1e3a5f] rounded capitalize"
+                      className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold bg-amber-400/90 text-[#1e3a5f] rounded capitalize shadow-sm"
                     >
                       {role}
                     </span>
                   ))}
                 </div>
               </div>
-              {/* Decorative elements */}
-              <div className="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-              <div className="absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl"></div>
+              {/* Decorative elements - Hidden on mobile */}
+              <div className="hidden sm:block absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+              <div className="hidden sm:block absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl"></div>
             </div>
 
             {/* ============================================
@@ -228,84 +228,66 @@ export default function HomePage() {
                  ============================================ */}
               <div className="col-span-12 xl:col-span-8 space-y-6">
                 
-                {/* Résumé rapide en cartes */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white rounded-lg p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center">
-                    <Calendar className="w-5 h-5 text-[#1e3a5f]" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">18</p>
-                    <p className="text-xs text-slate-500">Jours de congé</p>
+                {/* Résumé rapide en cartes - Horizontal scroll on mobile */}
+                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
+                  <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
+                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 bg-[#1e3a5f]/10 rounded-xl flex items-center justify-center">
+                          <Calendar className="w-5 h-5 text-[#1e3a5f]" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold text-slate-900">18</p>
+                          <p className="text-xs text-slate-500">Jours de congé</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 bg-indigo-100 rounded-xl flex items-center justify-center">
+                          <ClipboardList className="w-5 h-5 text-indigo-600" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold text-slate-900">3</p>
+                          <p className="text-xs text-slate-500">Demandes en cours</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 bg-amber-100 rounded-xl flex items-center justify-center">
+                          <CheckCircle className="w-5 h-5 text-amber-600" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold text-slate-900">5</p>
+                          <p className="text-xs text-slate-500">À approuver</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 bg-rose-100 rounded-xl flex items-center justify-center">
+                          <Bell className="w-5 h-5 text-rose-600" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-bold text-slate-900">2</p>
+                          <p className="text-xs text-slate-500">Notifications</p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="bg-white rounded-lg p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
-                    <ClipboardList className="w-5 h-5 text-indigo-600" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">3</p>
-                    <p className="text-xs text-slate-500">Demandes en cours</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white rounded-lg p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-amber-600" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">5</p>
-                    <p className="text-xs text-slate-500">À approuver</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white rounded-lg p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center">
-                    <Bell className="w-5 h-5 text-rose-600" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">2</p>
-                    <p className="text-xs text-slate-500">Notifications</p>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             {/* Actions rapides */}
-            <section className="glass-card-solid p-6">
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl overflow-visible">
               <SectionHeader
                 title="Actions rapides"
                 description="Accédez rapidement aux fonctionnalités courantes"
               />
-              <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-3">
-                {quickActions.map((action) => (
-                  <QuickActionCard
-                    key={action.title}
-                    title={action.title}
-                    icon={action.icon}
-                    href={action.href}
-                    variant={action.variant}
-                    badge={action.badge}
-                  />
-                ))}
-              </div>
-            </section>
-
-            {/* Section Manager */}
-            {hasRole("manager") && (
-              <section className="glass-card-solid p-6">
-                <SectionHeader
-                  title="Espace Manager"
-                  description="Gestion d'équipe et validations"
-                  badge="Manager"
-                />
-                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-3">
-                  {managerActions.map((action) => (
+              {/* Horizontal scroll on mobile, grid on larger screens */}
+              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overflow-y-visible scrollbar-hide">
+                <div className="flex sm:grid sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 py-3 sm:py-0" style={{ minWidth: 'max-content' }}>
+                  {quickActions.map((action) => (
                     <QuickActionCard
                       key={action.title}
                       title={action.title}
@@ -316,68 +298,97 @@ export default function HomePage() {
                     />
                   ))}
                 </div>
+              </div>
+            </section>
+
+            {/* Section Manager */}
+            {hasRole("manager") && (
+              <section className="glass-card-solid p-4 sm:p-6 rounded-xl overflow-visible">
+                <SectionHeader
+                  title="Espace Manager"
+                  description="Gestion d'équipe et validations"
+                  badge="Manager"
+                />
+                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overflow-y-visible scrollbar-hide">
+                  <div className="flex sm:grid sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3 py-3 sm:py-0" style={{ minWidth: 'max-content' }}>
+                    {managerActions.map((action) => (
+                      <QuickActionCard
+                        key={action.title}
+                        title={action.title}
+                        icon={action.icon}
+                        href={action.href}
+                        variant={action.variant}
+                        badge={action.badge}
+                      />
+                    ))}
+                  </div>
+                </div>
               </section>
             )}
 
             {/* Mes demandes */}
-            <section className="glass-card-solid p-6">
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
               <SectionHeader
                 title="Mes Demandes"
                 description="Suivi de vos demandes en cours"
                 action={{ label: "Voir tout", href: "/demandes" }}
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {myRequests.map((request) => (
-                  <RequestCard
-                    key={request.id}
-                    id={request.id}
-                    type={request.type}
-                    title={request.title}
-                    date={request.date}
-                    status={request.status}
-                    icon={request.icon}
-                    onView={() => console.log("View", request.id)}
-                  />
-                ))}
+              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
+                <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
+                  {myRequests.map((request) => (
+                    <RequestCard
+                      key={request.id}
+                      id={request.id}
+                      type={request.type}
+                      title={request.title}
+                      date={request.date}
+                      status={request.status}
+                      icon={request.icon}
+                      onView={() => console.log("View", request.id)}
+                    />
+                  ))}
+                </div>
               </div>
             </section>
 
             {/* Approbations en attente (Manager) */}
             {hasRole("manager") && (
-              <section className="glass-card-solid p-6">
+              <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
                 <SectionHeader
                   title="Approbations en attente"
                   description="Demandes nécessitant votre validation"
                   action={{ label: "Voir tout", href: "/management/validations" }}
                   badge={pendingApprovals.length}
                 />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {pendingApprovals.map((approval) => (
-                    <RequestCard
-                      key={approval.id}
-                      id={approval.id}
-                      type={approval.type}
-                      title={approval.title}
-                      date={approval.date}
-                      status={approval.status}
-                      requester={approval.requester}
-                      icon={approval.icon}
-                      onApprove={() => console.log("Approve", approval.id)}
-                      onView={() => console.log("View", approval.id)}
-                    />
-                  ))}
+                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
+                  <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
+                    {pendingApprovals.map((approval) => (
+                      <RequestCard
+                        key={approval.id}
+                        id={approval.id}
+                        type={approval.type}
+                        title={approval.title}
+                        date={approval.date}
+                        status={approval.status}
+                        requester={approval.requester}
+                        icon={approval.icon}
+                        onApprove={() => console.log("Approve", approval.id)}
+                        onView={() => console.log("View", approval.id)}
+                      />
+                    ))}
+                  </div>
                 </div>
               </section>
             )}
 
             {/* Indicateurs clés */}
-            <section className="glass-card-solid p-6">
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
               <SectionHeader
                 title="Indicateurs clés"
                 description="Vue d'ensemble des métriques RH"
                 action={{ label: "Tableaux de bord", href: "/tableaux-bord" }}
               />
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {keyIndicators.map((indicator, index) => (
                   <StatCard
                     key={index}
@@ -392,14 +403,14 @@ export default function HomePage() {
           </div>
 
           {/* ============================================
-              Colonne latérale (4/12 colonnes)
+              Colonne latérale (4/12 colonnes) - Hidden on mobile, visible on xl
              ============================================ */}
-          <div className="col-span-12 xl:col-span-4 space-y-6">
+          <div className="hidden xl:block col-span-4 space-y-5">
             
             {/* Profil utilisateur */}
-            <section className="glass-card-solid p-6">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-[#1e3a5f] text-white rounded-lg flex items-center justify-center text-xl font-bold shadow-md">
+            <section className="glass-card-solid p-5 rounded-xl">
+              <div className="flex items-center gap-4 mb-5">
+                <div className="w-14 h-14 bg-gradient-to-br from-[#1e3a5f] to-[#2a4a73] text-white rounded-xl flex items-center justify-center text-lg font-bold shadow-md">
                   {getUserInitials(user)}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -413,7 +424,7 @@ export default function HomePage() {
                 </div>
               </div>
               
-              <div className="flex flex-wrap gap-2 mb-4">
+              <div className="flex flex-wrap gap-1.5 mb-4">
                 {selectedRoles.map((role) => (
                   <Badge key={role} variant="primary">
                     {role}
@@ -434,7 +445,7 @@ export default function HomePage() {
             </section>
 
             {/* Solde de congé */}
-            <section className="glass-card-solid p-6">
+            <section className="glass-card-solid p-5 rounded-xl">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-slate-900">Solde de Congé</h3>
                 <a href="/personnel/conges" className="text-xs text-[#1e3a5f] font-semibold hover:underline">
@@ -447,7 +458,7 @@ export default function HomePage() {
                   <p className="text-3xl font-bold text-[#1e3a5f]">18</p>
                   <p className="text-sm text-slate-500">jours disponibles</p>
                 </div>
-                <div className="w-14 h-14 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center">
+                <div className="w-14 h-14 bg-[#1e3a5f]/10 rounded-xl flex items-center justify-center">
                   <Calendar className="w-7 h-7 text-[#1e3a5f]" />
                 </div>
               </div>
@@ -547,27 +558,24 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Footer */}
-        <footer className="mt-12 pt-8 border-t border-slate-200">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img src="/logo.png" alt="MEF" className="h-8 w-auto opacity-60" />
-              <p className="text-sm text-slate-500">
-                © 2026 Ministère de l'Économie et des Finances - Royaume du Maroc
+        {/* Footer - Mobile optimized */}
+        <footer className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200 pb-6 sm:pb-0">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+              <img src="/logo.png" alt="MEF" className="h-7 sm:h-8 w-auto opacity-50" />
+              <p className="text-xs sm:text-sm text-slate-500">
+                © 2026 Ministère de l'Économie et des Finances
               </p>
             </div>
-            <div className="flex gap-6 text-sm">
-              <a href="/support" className="text-slate-500 hover:text-[#1e3a5f] transition-colors">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm">
+              <a href="/support" className="text-slate-500 active:text-[#1e3a5f] sm:hover:text-[#1e3a5f] transition-colors">
                 Support
               </a>
-              <a href="/faq" className="text-slate-500 hover:text-[#1e3a5f] transition-colors">
+              <a href="/faq" className="text-slate-500 active:text-[#1e3a5f] sm:hover:text-[#1e3a5f] transition-colors">
                 FAQ
               </a>
-              <a href="/guide" className="text-slate-500 hover:text-[#1e3a5f] transition-colors">
-                Guide utilisateur
-              </a>
-              <a href="/accessibilite" className="text-slate-500 hover:text-[#1e3a5f] transition-colors">
-                Accessibilité
+              <a href="/guide" className="text-slate-500 active:text-[#1e3a5f] sm:hover:text-[#1e3a5f] transition-colors">
+                Guide
               </a>
             </div>
           </div>
