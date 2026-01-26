@@ -279,14 +279,14 @@ export default function HomePage() {
                 </div>
 
             {/* Actions rapides */}
-            <section className="glass-card-solid p-4 sm:p-6 rounded-xl overflow-visible">
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
               <SectionHeader
                 title="Actions rapides"
                 description="Accédez rapidement aux fonctionnalités courantes"
               />
-              {/* Horizontal scroll on mobile, grid on larger screens */}
-              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overflow-y-visible scrollbar-hide">
-                <div className="flex sm:grid sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 py-3 sm:py-0" style={{ minWidth: 'max-content' }}>
+              {/* Horizontal scroll on mobile, wrap grid on desktop */}
+              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
+                <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-4 md:grid-cols-8">
                   {quickActions.map((action) => (
                     <QuickActionCard
                       key={action.title}
@@ -303,14 +303,14 @@ export default function HomePage() {
 
             {/* Section Manager */}
             {hasRole("manager") && (
-              <section className="glass-card-solid p-4 sm:p-6 rounded-xl overflow-visible">
+              <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
                 <SectionHeader
                   title="Espace Manager"
                   description="Gestion d'équipe et validations"
                   badge="Manager"
                 />
-                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overflow-y-visible scrollbar-hide">
-                  <div className="flex sm:grid sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3 py-3 sm:py-0" style={{ minWidth: 'max-content' }}>
+                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
+                  <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-3 md:grid-cols-6">
                     {managerActions.map((action) => (
                       <QuickActionCard
                         key={action.title}

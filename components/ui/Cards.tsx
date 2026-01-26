@@ -157,11 +157,11 @@ export function QuickActionCard({
       href={href}
       className={`group relative flex flex-col items-center justify-center gap-2 p-3.5 sm:p-4
                min-w-[85px] sm:min-w-0 rounded-xl border transition-all duration-200 
-               active:scale-95 sm:hover:shadow-md sm:hover:-translate-y-0.5 overflow-visible ${variantStyles[variant]}`}
+               active:scale-95 sm:hover:shadow-md sm:hover:-translate-y-0.5 ${variantStyles[variant]}`}
     >
       {badge && badge > 0 && (
-        <div className="absolute -top-2 -right-2 sm:-top-2.5 sm:-right-2.5 z-10 bg-rose-500 text-white text-[10px] sm:text-xs font-bold 
-                      rounded-full min-w-[20px] h-[20px] sm:min-w-[22px] sm:h-[22px] flex items-center justify-center px-1.5 shadow-md ring-2 ring-white">
+        <div className="absolute top-1 right-1 z-10 bg-rose-500 text-white text-[10px] font-bold 
+                      rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 shadow-md">
           {badge}
         </div>
       )}
