@@ -60,6 +60,31 @@ export function Sidebar({ userRoles }: SidebarProps) {
   const [showRoleSelector, setShowRoleSelector] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { selectedRoles, toggleRole } = useRoles();
+  const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnter = (label: string) => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    if (!isCollapsed) {
+      setExpandedMenu(label);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setExpandedMenu(null);
+    }, 200);
+  };
+
+  React.useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const effectiveRoles =
     userRoles && userRoles.length > 0
@@ -192,13 +217,15 @@ export function Sidebar({ userRoles }: SidebarProps) {
         aria-label="Mobile menu"
       >
         {/* Header with Logo */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white">
-          <div className="w-11 h-11 bg-gradient-to-br from-[#1e3a5f] to-[#2a4a73] rounded-xl flex items-center justify-center shadow-md">
-            <img src="/logo.png" alt="MEF" className="h-7 w-auto" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold text-[#1e3a5f]">Portail MEF</h2>
-            <p className="text-xs text-slate-500">Gestion des Ressources Humaines</p>
+        <div className="px-5 py-4 border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
+          <div className="flex items-center gap-3.5">
+            <div className="w-14 h-14 bg-white rounded-xl border border-slate-200/70 shadow-sm flex items-center justify-center flex-shrink-0">
+              <img src="/icon.png" alt="Portail Ressources" className="h-9 w-auto" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-[15px] font-semibold text-[#1e3a5f] leading-tight">Portail Ressources</h2>
+              <p className="text-[10px] text-slate-500 leading-tight">Ministère de l'Économie et des Finances</p>
+            </div>
           </div>
         </div>
 
@@ -357,27 +384,29 @@ export function Sidebar({ userRoles }: SidebarProps) {
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex flex-col fixed left-0 top-0 h-screen bg-white border-r border-slate-200 transition-all duration-300 z-40 shadow-sm ${
-          isCollapsed ? "w-20" : "w-64"
+          isCollapsed ? "w-16" : "w-64"
         }`}
       >
         {/* Logo */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200 bg-slate-50">
+        <div className="h-20 flex items-center justify-center px-4 bg-slate-50">
           {!isCollapsed && (
-            <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="MEF" className="h-9 w-auto" />
-              <div>
-                <h2 className="text-sm font-bold text-[#1e3a5f]">Portail MEF</h2>
-                <p className="text-xs text-slate-500">Gestion RH</p>
+            <div className="w-full flex items-center gap-3">
+              <div className="w-12 h-12 bg-white rounded-lg border border-slate-200/70 shadow-sm flex items-center justify-center flex-shrink-0">
+                <img src="/icon.png" alt="Portail Ressources" className="h-8 w-auto" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h2 className="text-[13px] font-semibold text-[#1e3a5f] leading-tight">Portail Ressources</h2>
+                <p className="text-[9px] text-slate-500 leading-tight">Ministère de l'Économie et des Finances</p>
               </div>
             </div>
           )}
           {isCollapsed && (
-            <img src="/logo.png" alt="MEF" className="h-9 w-auto mx-auto" />
+            <img src="/icon.png" alt="Portail Ressources" className="h-9 w-auto" />
           )}
         </div>
 
         {/* Role Demo Selector */}
-        <div className="h-14 flex items-center px-3 border-b border-slate-200 bg-white">
+        <div className="h-14 flex items-center px-3 bg-white">
           <div className="w-full relative">
             <button
               onClick={() => setShowRoleSelector(!showRoleSelector)}
@@ -425,7 +454,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
+        <nav className="flex-1 overflow-y-auto scrollbar-thin py-4 px-3">
           <div className="space-y-1">
             {filteredLinks.map((link) => {
               const Icon = link.icon;
@@ -433,7 +462,11 @@ export function Sidebar({ userRoles }: SidebarProps) {
               const isExpanded = expandedMenu === link.label;
               
               return (
-                <div key={link.label}>
+                <div 
+                  key={link.label}
+                  onMouseEnter={() => hasSubmenu && handleMouseEnter(link.label)}
+                  onMouseLeave={() => hasSubmenu && handleMouseLeave()}
+                >
                   {/* Main Link */}
                   {hasSubmenu ? (
                     <button
@@ -551,7 +584,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
       </aside>
 
       {/* Spacer for main content */}
-      <div className={`hidden lg:block ${isCollapsed ? "w-20" : "w-64"} flex-shrink-0`} />
+      <div className={`hidden lg:block ${isCollapsed ? "w-16" : "w-64"} flex-shrink-0`} />
     </>
   );
 }

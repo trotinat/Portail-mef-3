@@ -93,7 +93,13 @@ export function ServiceCard({ service }: ServiceCardProps) {
     <a
       href={service.href}
       className="group relative bg-white border border-slate-200 rounded-lg p-5 
-               hover:border-[#1e3a5f]/30 hover:shadow-md transition-all duration-200"
+               hover:shadow-md transition-all duration-200"
+      style={{
+        borderColor: "var(--border-default)",
+        backgroundColor: "var(--surface-base)"
+      }}
+      onMouseEnter={(e) => {(e.currentTarget.style.borderColor = "var(--action-light)");}}
+      onMouseLeave={(e) => {(e.currentTarget.style.borderColor = "var(--border-default)");}}
     >
       {service.badge && service.badge > 0 && (
         <div className="absolute -top-2 -right-2 bg-rose-500 text-white text-xs font-semibold 
@@ -103,20 +109,34 @@ export function ServiceCard({ service }: ServiceCardProps) {
       )}
 
       <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 w-10 h-10 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center 
-                      group-hover:bg-[#1e3a5f]/20 transition-all">
-          <Icon className="w-5 h-5 text-[#1e3a5f]" />
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center 
+                      transition-all"
+             style={{
+               backgroundColor: "var(--action-light)",
+               opacity: 0.1
+             }}
+        >
+          <Icon className="w-5 h-5" style={{color: "var(--action-light)"}} />
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-slate-900 text-sm mb-1 group-hover:text-[#1e3a5f] transition-colors">
+          <h3 className="font-semibold text-sm mb-1 transition-colors"
+              style={{
+                color: "var(--text-primary)"
+              }}
+              onMouseEnter={(e) => {(e.currentTarget.style.color = "var(--action-light)");}}
+              onMouseLeave={(e) => {(e.currentTarget.style.color = "var(--text-primary)");}}
+          >
             {service.title}
           </h3>
-          <p className="text-xs text-slate-500 line-clamp-2">{service.description}</p>
+          <p className="text-xs line-clamp-2" style={{color: "var(--text-secondary)"}}>{service.description}</p>
         </div>
 
-        <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#1e3a5f] 
-                               opacity-0 group-hover:opacity-100 transition-all flex-shrink-0" />
+        <ChevronRight className="w-4 h-4 
+                               opacity-0 group-hover:opacity-100 transition-all flex-shrink-0" 
+                        style={{ color: "var(--text-secondary)" }}
+                        onMouseEnter={(e) => {(e.currentTarget.style.color = "var(--action-light)");}}
+                        onMouseLeave={(e) => {(e.currentTarget.style.color = "var(--text-secondary)");}} />
       </div>
     </a>
   );
@@ -145,8 +165,8 @@ export function QuickActionCard({
   const Icon = iconMap[icon] || FileText;
 
   const variantStyles = {
-    default: "bg-slate-50 text-slate-700 active:bg-slate-100 border-slate-200 sm:hover:bg-slate-100 sm:hover:border-slate-300",
-    primary: "bg-[#1e3a5f]/10 text-[#1e3a5f] active:bg-[#1e3a5f]/20 border-[#1e3a5f]/20 sm:hover:bg-[#1e3a5f]/20 sm:hover:border-[#1e3a5f]/30",
+    default: "text-slate-700 active:bg-slate-100 border-slate-200 sm:hover:bg-slate-100 sm:hover:border-slate-300",
+    primary: "active:bg-opacity-20 border sm:hover:shadow-md",
     secondary: "bg-indigo-50 text-indigo-700 active:bg-indigo-100 border-indigo-200 sm:hover:bg-indigo-100 sm:hover:border-indigo-300",
     success: "bg-emerald-50 text-emerald-700 active:bg-emerald-100 border-emerald-200 sm:hover:bg-emerald-100 sm:hover:border-emerald-300",
     warning: "bg-amber-50 text-amber-700 active:bg-amber-100 border-amber-200 sm:hover:bg-amber-100 sm:hover:border-amber-300",

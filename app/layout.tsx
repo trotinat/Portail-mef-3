@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { RoleProvider } from "@/context/RoleContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
@@ -25,10 +26,12 @@ export default function RootLayout({
   return (
     <html lang="fr" className={inter.variable}>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen">
-        <RoleProvider>
-          {children}
-          <Analytics />
-        </RoleProvider>
+        <ThemeProvider>
+          <RoleProvider>
+            {children}
+            <Analytics />
+          </RoleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

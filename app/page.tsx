@@ -1,6 +1,8 @@
 "use client";
 
+import React from "react";
 import { Header } from "@/components/layout/Header";
+import { Navigation } from "@/components/layout/Navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { getCurrentUser, getUserInitials } from "@/lib/auth";
 import { useRoles } from "@/context/RoleContext";
@@ -33,6 +35,7 @@ import {
   BarChart3,
   Bell,
   ChevronRight,
+  ChevronLeft,
   Briefcase,
   Target,
   Activity,
@@ -41,6 +44,21 @@ import {
 export default function HomePage() {
   const user = getCurrentUser();
   const { selectedRoles, hasRole } = useRoles();
+  const [currentBanner, setCurrentBanner] = React.useState(0);
+  const [showLoadingDemo, setShowLoadingDemo] = React.useState(false);
+  
+  const bannerImages = [
+    "/image.png",
+    "/banner2.png" // New MEF building image
+  ];
+
+  const nextBanner = () => {
+    setCurrentBanner((prev) => (prev + 1) % bannerImages.length);
+  };
+
+  const prevBanner = () => {
+    setCurrentBanner((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
+  };
 
   // Actions rapides - Fonctionnaire
   const quickActions = [
@@ -165,24 +183,109 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      <Sidebar userRoles={selectedRoles} />
-      
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <Header user={user} />
+    <>
+      {showLoadingDemo && (
+        <div className="fixed inset-0 z-[80] loading-backdrop flex items-center justify-center">
+          <button
+            onClick={() => setShowLoadingDemo(false)}
+            className="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 text-slate-600 border border-slate-200 shadow-sm hover:bg-white"
+          >
+            Fermer
+          </button>
+          <div className="flex flex-col items-center gap-4 sm:gap-5">
+            <div className="relative w-28 h-28 sm:w-32 sm:h-32">
+              <div className="absolute -inset-4 rounded-full loading-halo" aria-hidden="true" />
+              <div className="absolute inset-0 rounded-full bg-white/90 border border-slate-200 shadow-md" />
+              <div className="absolute inset-1 rounded-full border border-slate-200/70 loading-spin" />
+              <div className="absolute inset-3 rounded-full border border-amber-300/70 loading-spin-reverse" />
+              <div className="absolute inset-6 rounded-full bg-white flex items-center justify-center shadow-inner">
+                <img
+                  src="/icon.png"
+                  alt="Portail Ressources"
+                  className="h-10 sm:h-12 w-auto loading-breath"
+                />
+              </div>
+            </div>
+            <div className="text-center">
+              <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-slate-500 font-semibold">
+                Portail Ressources
+              </p>
+              <h1 className="mt-2 text-lg sm:text-xl font-semibold text-[#1e3a5f]">
+                Chargement en cours
+              </h1>
+              <p className="mt-1 text-sm text-slate-500">
+                Preparation des services institutionnels
+              </p>
+            </div>
+            <div className="w-48 sm:w-56 h-1.5 rounded-full bg-slate-200/60 overflow-hidden">
+              <div className="h-full w-1/2 loading-shimmer" />
+            </div>
+          </div>
+        </div>
+      )}
 
-        <main className="flex-1 overflow-y-auto px-4 sm:px-5 lg:px-8 py-5 sm:py-6 lg:py-8 relative z-0">
-          <div className="max-w-[1600px] mx-auto w-full">
+      <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+        <Sidebar userRoles={selectedRoles} />
+        
+        <div className="flex-1 flex flex-col min-w-0">
+          {/* Sticky Header + Navigation Container */}
+          <div className="sticky top-0 z-50 bg-white">
+            <Header user={user} />
+            <Navigation userRoles={selectedRoles} />
+          </div>
+
+          <main className="flex-1 overflow-y-auto scrollbar-thin px-4 sm:px-5 lg:px-8 py-5 sm:py-6 lg:py-8 relative z-0">
+            <div className="max-w-[1600px] mx-auto w-full">
             {/* ============================================
-                Bandeau de bienvenue avec image
+                Bandeau de bienvenue avec image - Carousel
                ============================================ */}
-            <div className="relative rounded-2xl sm:rounded-xl overflow-hidden mb-5 sm:mb-8 shadow-lg h-[160px] sm:h-[200px] lg:h-[240px] z-0">
-              <img 
-                src="/image.png" 
-                alt="Bannière MEF" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <div className="relative rounded-2xl sm:rounded-xl overflow-hidden mb-5 sm:mb-8 shadow-lg h-[160px] sm:h-[200px] lg:h-[240px] z-0 group">
+              {/* Carousel Images */}
+              {bannerImages.map((img, index) => (
+                <img
+                  key={img}
+                  src={img}
+                  alt={`Bannière MEF ${index + 1}`}
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                    index === currentBanner ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              
               <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/80 to-[#1e3a5f]/60 sm:from-[#1e3a5f]/90 sm:via-[#1e3a5f]/70 sm:to-[#1e3a5f]/50"></div>
+              
+              {/* Carousel Navigation */}
+              <button
+                onClick={prevBanner}
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
+                aria-label="Image précédente"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+              <button
+                onClick={nextBanner}
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
+                aria-label="Image suivante"
+              >
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+              
+              {/* Carousel Indicators */}
+              <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                {bannerImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentBanner(index)}
+                    className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
+                      index === currentBanner
+                        ? "bg-white w-6 sm:w-8"
+                        : "bg-white/50 hover:bg-white/70"
+                    }`}
+                    aria-label={`Aller à l'image ${index + 1}`}
+                  />
+                ))}
+              </div>
+
               <div className="relative px-5 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
                 <div className="hidden sm:flex items-center gap-2 text-white/80 text-sm mb-2">
                   <Clock className="w-4 h-4" />
@@ -580,9 +683,17 @@ export default function HomePage() {
             </div>
           </div>
         </footer>
-          </div>
-      </main>
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+
+      <button
+        onClick={() => setShowLoadingDemo(true)}
+        className="fixed bottom-5 right-5 z-[70] bg-[#1e3a5f] text-white text-sm font-semibold px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:bg-[#152a45] transition-all"
+      >
+        Tester le chargement
+      </button>
+    </>
   );
 }
