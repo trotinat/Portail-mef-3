@@ -6,6 +6,7 @@ import { Navigation } from "@/components/layout/Navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { getCurrentUser } from "@/lib/auth";
 import { useRoles } from "@/context/RoleContext";
+import { UserRole } from "@/types";
 import {
   Users,
   Calendar,
@@ -33,6 +34,7 @@ import {
   Shield,
   Home,
   ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 
 interface Service {
@@ -43,7 +45,14 @@ interface Service {
   requiredRoles?: string[];
 }
 
-interface ServiceDomain {
+interface SubDomain {
+  id: string;
+  title: string;
+  icon: React.ElementType;
+  services: Service[];
+}
+
+interface Domain {
   id: string;
   title: string;
   description: string;
@@ -54,81 +63,200 @@ interface ServiceDomain {
     accent: string;
     iconBg: string;
   };
-  services: Service[];
+  subDomains: SubDomain[];
 }
 
 export default function EServicesPage() {
   const user = getCurrentUser();
-  const { selectedRoles, hasRole } = useRoles();
+  const { selectedRoles } = useRoles();
   const [searchQuery, setSearchQuery] = useState("");
+  const [expandedSubDomains, setExpandedSubDomains] = useState<Set<string>>(
+    new Set()
+  );
 
-  // Configuration des domaines de services
-  const serviceDomains: ServiceDomain[] = [
+  // Configuration des domaines avec sous-domaines et services
+  const domains: Domain[] = [
     {
-      id: "rh",
-      title: "Ressources Humaines",
-      description: "Gestion RH & carrières",
-      icon: Users,
+      id: "patrimoine",
+      title: "Patrimoine & Logistique",
+      description: "Gestion des locaux, véhicules et achats",
+      icon: Building2,
       color: {
         light: "bg-blue-50 dark:bg-blue-950/30",
         dark: "bg-blue-600 dark:bg-blue-700",
         accent: "text-blue-600 dark:text-blue-400",
         iconBg: "bg-blue-100 dark:bg-blue-900/50",
       },
-      services: [
-        { id: "conge", title: "Demande de congé", href: "/personnel/conges/nouveau", icon: Calendar },
-        { id: "absence", title: "Demande d'absence", href: "/personnel/absences/nouveau", icon: Clock },
-        { id: "attestation", title: "Demande attestation", href: "/personnel/documents/attestation", icon: FileText },
-        { id: "arrete", title: "Demande arrêté", href: "/personnel/documents/arrete", icon: FileText },
-        { id: "heures-sup", title: "Saisie heures supplémentaires", href: "/personnel/heures-sup", icon: Clock },
-        { id: "salaires", title: "Consultation salaires", href: "/personnel/salaires", icon: DollarSign },
-        { id: "eap", title: "Demande participation EAP", href: "/personnel/eap", icon: TrendingUp },
-        { id: "avancement", title: "Simulation avancement", href: "/personnel/carriere/simulation", icon: TrendingUp },
+      subDomains: [
+        {
+          id: "salles-reunion",
+          title: "Salles de réunion",
+          icon: Home,
+          services: [
+            {
+              id: "reserver-salle",
+              title: "Réserver une salle de réunion",
+              href: "/patrimoine/salles-reunion/reserver",
+              icon: Home,
+            },
+            {
+              id: "situation-salles",
+              title: "Situation des salles",
+              href: "/patrimoine/salles-reunion/situation",
+              icon: MapPin,
+            },
+            {
+              id: "situation-reservations",
+              title: "Situation des réservations",
+              href: "/patrimoine/salles-reunion/reservations",
+              icon: Calendar,
+            },
+            {
+              id: "liste-salles",
+              title: "Liste des salles",
+              href: "/patrimoine/salles-reunion/liste",
+              icon: FileText,
+            },
+          ],
+        },
+        {
+          id: "salles-formation-idf",
+          title: "Salles de formation IDF",
+          icon: GraduationCap,
+          services: [
+            {
+              id: "reserver-salle-formation",
+              title: "Réserver une salle de formation IDF",
+              href: "/patrimoine/salles-formation/reserver",
+              icon: Home,
+            },
+            {
+              id: "situation-salles-formation",
+              title: "Situation des salles",
+              href: "/patrimoine/salles-formation/situation",
+              icon: MapPin,
+            },
+            {
+              id: "situation-reservations-formation",
+              title: "Situation des réservations",
+              href: "/patrimoine/salles-formation/reservations",
+              icon: Calendar,
+            },
+            {
+              id: "liste-salles-formation",
+              title: "Liste des salles",
+              href: "/patrimoine/salles-formation/liste",
+              icon: FileText,
+            },
+          ],
+        },
+        {
+          id: "deplacements-vehicules",
+          title: "Déplacements & Véhicules",
+          icon: Car,
+          services: [
+            {
+              id: "demande-deplacement",
+              title: "Demande de déplacement",
+              href: "/patrimoine/deplacements/nouveau",
+              icon: MapPin,
+            },
+            {
+              id: "mes-demandes-deplacement",
+              title: "Mes demandes de déplacement",
+              href: "/patrimoine/deplacements/mes-demandes",
+              icon: Clock,
+            },
+            {
+              id: "demande-vehicules",
+              title: "Demande de véhicules",
+              href: "/patrimoine/vehicules/demande",
+              icon: Car,
+            },
+            {
+              id: "situation-demandes-vehicules",
+              title: "Situation des demandes",
+              href: "/patrimoine/vehicules/situation",
+              icon: MapPin,
+            },
+          ],
+        },
+        {
+          id: "achats",
+          title: "Achats",
+          icon: ShoppingCart,
+          services: [
+            {
+              id: "creer-demande-achat",
+              title: "Créer une demande d'achat",
+              href: "/patrimoine/achats/nouveau",
+              icon: ShoppingCart,
+            },
+            {
+              id: "gerer-demandes-achat",
+              title: "Gérer mes demandes d'achat",
+              href: "/patrimoine/achats/mes-demandes",
+              icon: FileText,
+            },
+            {
+              id: "consultation-recherche",
+              title: "Consultation et recherche",
+              href: "/patrimoine/achats/consultation",
+              icon: Search,
+            },
+            {
+              id: "mes-demandes-suivi",
+              title: "Mes demandes avec suivi",
+              href: "/patrimoine/achats/suivi",
+              icon: Clock,
+            },
+          ],
+        },
+        {
+          id: "fournitures",
+          title: "Fournitures",
+          icon: Package,
+          services: [
+            {
+              id: "demande-fournitures",
+              title: "Demande de fournitures",
+              href: "/patrimoine/fournitures/demande",
+              icon: Package,
+            },
+            {
+              id: "mon-panier",
+              title: "Mon panier",
+              href: "/patrimoine/fournitures/panier",
+              icon: ShoppingCart,
+            },
+            {
+              id: "ma-consommation",
+              title: "Ma consommation",
+              href: "/patrimoine/fournitures/consommation",
+              icon: TrendingUp,
+            },
+          ],
+        },
+        {
+          id: "prestations",
+          title: "Prestations",
+          icon: Briefcase,
+          services: [
+            {
+              id: "mes-demandes-prestation",
+              title: "Mes demandes de prestation",
+              href: "/patrimoine/prestations/mes-demandes",
+              icon: Briefcase,
+            },
+          ],
+        },
       ],
     },
+
     {
-      id: "formation",
-      title: "Développement & Mobilité",
-      description: "Formation & évolution",
-      icon: GraduationCap,
-      color: {
-        light: "bg-purple-50 dark:bg-purple-950/30",
-        dark: "bg-purple-600 dark:bg-purple-700",
-        accent: "text-purple-600 dark:text-purple-400",
-        iconBg: "bg-purple-100 dark:bg-purple-900/50",
-      },
-      services: [
-        { id: "besoin-formation", title: "Expression besoin formation", href: "/personnel/formations/besoin", icon: GraduationCap },
-        { id: "deplacement", title: "Demande déplacement", href: "/personnel/deplacements/nouveau", icon: MapPin },
-        { id: "consultation-depl", title: "Consultation déplacements", href: "/personnel/deplacements", icon: MapPin },
-        { id: "mobilite", title: "Mobilité interne", href: "/personnel/mobilite", icon: Briefcase },
-        { id: "nomination", title: "Nomination régionale", href: "/personnel/nomination", icon: UserPlus },
-      ],
-    },
-    {
-      id: "logistique",
-      title: "Logistique & Patrimoine",
-      description: "Équipements & services",
-      icon: Package,
-      color: {
-        light: "bg-orange-50 dark:bg-orange-950/30",
-        dark: "bg-orange-600 dark:bg-orange-700",
-        accent: "text-orange-600 dark:text-orange-400",
-        iconBg: "bg-orange-100 dark:bg-orange-900/50",
-      },
-      services: [
-        { id: "salle", title: "Réservation salle", href: "/logistique/salles", icon: Home },
-        { id: "vehicule", title: "Demande véhicule", href: "/logistique/vehicules", icon: Car },
-        { id: "fournitures", title: "Demande fournitures", href: "/logistique/fournitures", icon: Package },
-        { id: "achat", title: "Demande d'achat", href: "/logistique/achats", icon: ShoppingCart },
-        { id: "imprimerie", title: "Demande production imprimerie", href: "/logistique/imprimerie", icon: Printer },
-        { id: "helpdesk", title: "Helpdesk", href: "/support", icon: HelpCircle },
-      ],
-    },
-    {
-      id: "budget",
-      title: "Gestion Budgétaire",
-      description: "Budget & finances",
+      id: "budgetaire",
+      title: "Budgétaire",
+      description: "Gestion des finances et budgets",
       icon: DollarSign,
       color: {
         light: "bg-green-50 dark:bg-green-950/30",
@@ -136,18 +264,68 @@ export default function EServicesPage() {
         accent: "text-green-600 dark:text-green-400",
         iconBg: "bg-green-100 dark:bg-green-900/50",
       },
-      services: [
-        { id: "recette", title: "Création ordre de recette", href: "/budget/recettes/nouveau", icon: DollarSign, requiredRoles: ["gestionnaire"] },
-        { id: "depense", title: "Création dépense", href: "/budget/depenses/nouveau", icon: DollarSign, requiredRoles: ["gestionnaire", "manager"] },
-        { id: "paiement", title: "Ordre de paiement", href: "/budget/paiements", icon: DollarSign, requiredRoles: ["gestionnaire"] },
-        { id: "avance", title: "Gestion avance", href: "/budget/avances", icon: DollarSign, requiredRoles: ["gestionnaire"] },
-        { id: "regie", title: "Gestion régie", href: "/budget/regies", icon: DollarSign, requiredRoles: ["gestionnaire"] },
+      subDomains: [
+        {
+          id: "ordres-recette",
+          title: "Ordres de Recette",
+          icon: DollarSign,
+          services: [
+            {
+              id: "creation-ordres-recette",
+              title: "Création et édition des ordres de recette",
+              href: "/budgetaire/ordres-recette/nouveau",
+              icon: DollarSign,
+              requiredRoles: ["gestionnaire"],
+            },
+            {
+              id: "recherche-ordres-recette",
+              title: "Recherche des ordres de recette",
+              href: "/budgetaire/ordres-recette/recherche",
+              icon: Search,
+            },
+          ],
+        },
+        {
+          id: "certificats-annulation",
+          title: "Certificats d'annulation",
+          icon: FileText,
+          services: [
+            {
+              id: "creation-certificats",
+              title: "Création et édition des certificats d'annulation",
+              href: "/budgetaire/certificats/nouveau",
+              icon: FileText,
+              requiredRoles: ["gestionnaire"],
+            },
+            {
+              id: "recherche-certificats",
+              title: "Recherche des certificats d'annulation",
+              href: "/budgetaire/certificats/recherche",
+              icon: Search,
+            },
+          ],
+        },
+        {
+          id: "regie",
+          title: "Régie",
+          icon: DollarSign,
+          services: [
+            {
+              id: "creation-depenses",
+              title: "Création de dépenses",
+              href: "/budgetaire/regie/depenses",
+              icon: DollarSign,
+              requiredRoles: ["gestionnaire"],
+            },
+          ],
+        },
       ],
     },
+
     {
       id: "communication",
       title: "Communication & Collaboration",
-      description: "Échanges & annuaire",
+      description: "Échanges, annuaire et visites",
       icon: MessageSquare,
       color: {
         light: "bg-cyan-50 dark:bg-cyan-950/30",
@@ -155,17 +333,84 @@ export default function EServicesPage() {
         accent: "text-cyan-600 dark:text-cyan-400",
         iconBg: "bg-cyan-100 dark:bg-cyan-900/50",
       },
-      services: [
-        { id: "rendez-vous", title: "Création rendez-vous", href: "/communication/rendez-vous", icon: Calendar },
-        { id: "visite", title: "Création visite", href: "/communication/visites", icon: MapPin },
-        { id: "annuaire", title: "Consultation annuaire", href: "/communication/annuaire", icon: Phone },
-        { id: "comm-interne", title: "Communication interne", href: "/communication/interne", icon: MessageSquare },
+      subDomains: [
+        {
+          id: "annuaire",
+          title: "Annuaire",
+          icon: Phone,
+          services: [
+            {
+              id: "consultation-annuaire",
+              title: "Consultation Annuaire",
+              href: "/communication/annuaire/consultation",
+              icon: Phone,
+            },
+          ],
+        },
+        {
+          id: "rendez-vous",
+          title: "Rendez-vous",
+          icon: Calendar,
+          services: [
+            {
+              id: "creer-rendez-vous",
+              title: "Créer un rendez-vous",
+              href: "/communication/rendez-vous/nouveau",
+              icon: Calendar,
+            },
+            {
+              id: "mes-rendez-vous",
+              title: "Mes rendez-vous",
+              href: "/communication/rendez-vous/mes-rendez-vous",
+              icon: Calendar,
+            },
+          ],
+        },
+        {
+          id: "visites",
+          title: "Visites",
+          icon: MapPin,
+          services: [
+            {
+              id: "creer-visite-sans-rv",
+              title: "Créer une visite sans RV",
+              href: "/communication/visites/nouvelle",
+              icon: MapPin,
+            },
+            {
+              id: "enregistrer-visite-avec-rv",
+              title: "Enregistrer une visite avec RV",
+              href: "/communication/visites/avec-rv",
+              icon: MapPin,
+            },
+          ],
+        },
+        {
+          id: "administration-communication",
+          title: "Administration",
+          icon: Settings,
+          services: [
+            {
+              id: "creer-visite-admin",
+              title: "Créer une visite sans RV",
+              href: "/communication/administration/visite",
+              icon: MapPin,
+            },
+            {
+              id: "organigramme",
+              title: "Organigramme de ma direction",
+              href: "/communication/administration/organigramme",
+              icon: Building2,
+            },
+          ],
+        },
       ],
     },
+
     {
       id: "juridique",
       title: "Juridique",
-      description: "Textes & projets juridiques",
+      description: "Textes juridiques et réglementation",
       icon: Scale,
       color: {
         light: "bg-indigo-50 dark:bg-indigo-950/30",
@@ -173,27 +418,300 @@ export default function EServicesPage() {
         accent: "text-indigo-600 dark:text-indigo-400",
         iconBg: "bg-indigo-100 dark:bg-indigo-900/50",
       },
-      services: [
-        { id: "recherche-textes", title: "Recherche textes juridiques", href: "/juridique/textes", icon: FileSearch },
-        { id: "projet-juridique", title: "Création projet juridique", href: "/juridique/projets/nouveau", icon: BookOpen, requiredRoles: ["gestionnaire"] },
+      subDomains: [
+        {
+          id: "textes-juridiques",
+          title: "Textes Juridiques",
+          icon: FileText,
+          services: [
+            {
+              id: "textes-juridiques-reglementaires",
+              title: "Textes Juridiques et Réglementaires",
+              href: "/juridique/textes/consultation",
+              icon: FileText,
+            },
+            {
+              id: "recherche-texte-juridique",
+              title: "Recherche texte juridique",
+              href: "/juridique/textes/recherche",
+              icon: Search,
+            },
+          ],
+        },
+        {
+          id: "guide-recherche",
+          title: "Guide de recherche",
+          icon: BookOpen,
+          services: [
+            {
+              id: "guide-recherche-simple",
+              title: "Guide de recherche simple",
+              href: "/juridique/guides/simple",
+              icon: BookOpen,
+            },
+            {
+              id: "guide-recherche-detaillee",
+              title: "Guide de recherche détaillée",
+              href: "/juridique/guides/detaillee",
+              icon: BookOpen,
+            },
+          ],
+        },
       ],
     },
+
     {
-      id: "administration",
-      title: "Administration & Paramétrage",
-      description: "Configuration système",
-      icon: Settings,
+      id: "rh",
+      title: "Développement & Ressources Humaines",
+      description: "Gestion RH, formations et carrière",
+      icon: Users,
       color: {
-        light: "bg-slate-50 dark:bg-slate-800/30",
-        dark: "bg-slate-600 dark:bg-slate-700",
-        accent: "text-slate-600 dark:text-slate-400",
-        iconBg: "bg-slate-100 dark:bg-slate-800/50",
+        light: "bg-purple-50 dark:bg-purple-950/30",
+        dark: "bg-purple-600 dark:bg-purple-700",
+        accent: "text-purple-600 dark:text-purple-400",
+        iconBg: "bg-purple-100 dark:bg-purple-900/50",
       },
-      services: [
-        { id: "users", title: "Gestion utilisateurs", href: "/admin/users", icon: Users, requiredRoles: ["gestionnaire"] },
-        { id: "habilitations", title: "Gestion habilitations", href: "/admin/habilitations", icon: Shield, requiredRoles: ["gestionnaire"] },
-        { id: "param-eap", title: "Paramétrage EAP", href: "/admin/eap", icon: Settings, requiredRoles: ["gestionnaire"] },
-        { id: "param-formation", title: "Paramétrage formation", href: "/admin/formation", icon: GraduationCap, requiredRoles: ["gestionnaire"] },
+      subDomains: [
+        {
+          id: "mon-espace",
+          title: "Mon espace – Mes demandes",
+          icon: Home,
+          services: [
+            {
+              id: "mes-demandes-cours",
+              title: "Mes demandes en cours",
+              href: "/rh/mon-espace/demandes",
+              icon: FileText,
+            },
+          ],
+        },
+        {
+          id: "coordonnees-personnelles",
+          title: "Coordonnées personnelles",
+          icon: Phone,
+          services: [
+            {
+              id: "modif-coordonnees-pro",
+              title: "Modification des coordonnées professionnelles",
+              href: "/rh/coordonnees/professionnelles",
+              icon: Phone,
+            },
+            {
+              id: "nouvelle-adresse",
+              title: "Nouvelle adresse",
+              href: "/rh/coordonnees/adresse",
+              icon: Home,
+            },
+          ],
+        },
+        {
+          id: "coordonnees-professionnelles",
+          title: "Coordonnées professionnelles",
+          icon: Briefcase,
+          services: [
+            {
+              id: "creation-coordonnees-pro",
+              title: "Création des coordonnées professionnelles",
+              href: "/rh/coordonnees-pro/creation",
+              icon: Briefcase,
+            },
+            {
+              id: "modification-coordonnees-pro",
+              title: "Modification des coordonnées professionnelles",
+              href: "/rh/coordonnees-pro/modification",
+              icon: Briefcase,
+            },
+          ],
+        },
+        {
+          id: "coordonnees-bancaires",
+          title: "Coordonnées bancaires",
+          icon: DollarSign,
+          services: [
+            {
+              id: "nouvelles-coordonnees-bancaires",
+              title: "Nouvelles coordonnées bancaires",
+              href: "/rh/bancaires/nouvelles",
+              icon: DollarSign,
+            },
+          ],
+        },
+        {
+          id: "conjoints-enfants",
+          title: "Conjoints / Enfants",
+          icon: Users,
+          services: [
+            {
+              id: "declaration-divorce",
+              title: "Déclaration de divorce",
+              href: "/rh/famille/divorce",
+              icon: FileText,
+            },
+            {
+              id: "declaration-deces",
+              title: "Déclaration d'un décès",
+              href: "/rh/famille/deces",
+              icon: FileText,
+            },
+            {
+              id: "modification-conjoint",
+              title: "Modification données conjoint",
+              href: "/rh/famille/modification-conjoint",
+              icon: FileText,
+            },
+            {
+              id: "declaration-naissance",
+              title: "Déclaration d'une naissance",
+              href: "/rh/famille/naissance",
+              icon: FileText,
+            },
+            {
+              id: "modification-enfant",
+              title: "Modification données d'un enfant",
+              href: "/rh/famille/modification-enfant",
+              icon: FileText,
+            },
+          ],
+        },
+        {
+          id: "diplome",
+          title: "Diplôme",
+          icon: GraduationCap,
+          services: [
+            {
+              id: "declaration-diplome",
+              title: "Déclaration d'un nouveau diplôme",
+              href: "/rh/diplomes/nouveau",
+              icon: GraduationCap,
+            },
+          ],
+        },
+        {
+          id: "conges",
+          title: "Congés",
+          icon: Calendar,
+          services: [
+            {
+              id: "calendrier-equipe",
+              title: "Calendrier de l'équipe",
+              href: "/rh/conges/calendrier",
+              icon: Calendar,
+            },
+            {
+              id: "synthese-conges",
+              title: "Synthèse de congés",
+              href: "/rh/conges/synthese",
+              icon: Calendar,
+            },
+            {
+              id: "demande-conge",
+              title: "Demande de congé / absence",
+              href: "/rh/conges/nouveau",
+              icon: Calendar,
+            },
+            {
+              id: "reprise-conge",
+              title: "Reprise de congé",
+              href: "/rh/conges/reprise",
+              icon: Calendar,
+            },
+          ],
+        },
+        {
+          id: "attestations-arretes",
+          title: "Attestations et arrêtés",
+          icon: FileText,
+          services: [
+            {
+              id: "demande-attestation",
+              title: "Demande d'attestation",
+              href: "/rh/documents/attestation",
+              icon: FileText,
+            },
+            {
+              id: "demande-arrete",
+              title: "Demande d'arrêté",
+              href: "/rh/documents/arrete",
+              icon: FileText,
+            },
+          ],
+        },
+        {
+          id: "concours-examens",
+          title: "Concours et examens",
+          icon: BookOpen,
+          services: [
+            {
+              id: "demande-participation",
+              title: "Demande de participation",
+              href: "/rh/concours/participation",
+              icon: BookOpen,
+            },
+            {
+              id: "mes-candidatures",
+              title: "Mes candidatures",
+              href: "/rh/concours/candidatures",
+              icon: BookOpen,
+            },
+          ],
+        },
+        {
+          id: "heures-supplementaires",
+          title: "Heures supplémentaires",
+          icon: Clock,
+          services: [
+            {
+              id: "saisir-heures-sup",
+              title: "Saisir heures supplémentaires",
+              href: "/rh/heures-sup/saisie",
+              icon: Clock,
+            },
+            {
+              id: "mes-heures-sup",
+              title: "Mes heures supplémentaires",
+              href: "/rh/heures-sup/consultation",
+              icon: Clock,
+            },
+          ],
+        },
+        {
+          id: "deplacement-rh",
+          title: "Déplacement RH",
+          icon: MapPin,
+          services: [
+            {
+              id: "demande-deplacement-rh",
+              title: "Demande de déplacement",
+              href: "/rh/deplacements/nouveau",
+              icon: MapPin,
+            },
+            {
+              id: "mes-demandes-deplacement-rh",
+              title: "Mes demandes de déplacement",
+              href: "/rh/deplacements/mes-demandes",
+              icon: MapPin,
+            },
+          ],
+        },
+        {
+          id: "formations",
+          title: "Formations",
+          icon: GraduationCap,
+          services: [
+            {
+              id: "expression-besoin",
+              title: "Expression du besoin en formation",
+              href: "/rh/formations/besoin",
+              icon: GraduationCap,
+            },
+            {
+              id: "consultation-formations",
+              title: "Consultation de mes demandes de formation",
+              href: "/rh/formations/consultation",
+              icon: GraduationCap,
+            },
+          ],
+        },
       ],
     },
   ];
@@ -204,33 +722,60 @@ export default function EServicesPage() {
       if (!service.requiredRoles || service.requiredRoles.length === 0) {
         return true;
       }
-      return service.requiredRoles.some((role) => selectedRoles.includes(role as any));
+      return service.requiredRoles.some((role) =>
+        selectedRoles.includes(role as UserRole)
+      );
     });
   };
 
-  // Filtrer les domaines selon les habilitations et la recherche
+  // Filtrer les domaines selon la recherche
   const filteredDomains = useMemo(() => {
-    return serviceDomains
-      .map((domain) => {
-        const filteredServices = filterServicesByRole(domain.services).filter((service) =>
-          searchQuery === ""
-            ? true
-            : service.title.toLowerCase().includes(searchQuery.toLowerCase())
-        );
+    return domains
+      .map((domain: Domain) => {
+        const filteredSubDomains = domain.subDomains
+          .map((subDomain: SubDomain) => {
+            const filteredServices = filterServicesByRole(
+              subDomain.services
+            ).filter((service: Service) =>
+              searchQuery === ""
+                ? true
+                : service.title
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase())
+            );
+
+            return {
+              ...subDomain,
+              services: filteredServices,
+            };
+          })
+          .filter((subDomain: SubDomain) => subDomain.services.length > 0);
 
         return {
           ...domain,
-          services: filteredServices,
+          subDomains: filteredSubDomains,
         };
       })
-      .filter((domain) => domain.services.length > 0);
-  }, [selectedRoles, searchQuery]);
+      .filter((domain: Domain) => domain.subDomains.length > 0);
+  }, [selectedRoles, searchQuery, domains]);
 
   // Statistiques
   const totalServices = filteredDomains.reduce(
-    (acc, domain) => acc + domain.services.length,
+    (acc: number, domain: Domain) =>
+      acc +
+      domain.subDomains.reduce((acc2: number, sub: SubDomain) => acc2 + sub.services.length, 0),
     0
   );
+
+  const toggleSubDomain = (subDomainId: string) => {
+    const newExpanded = new Set(expandedSubDomains);
+    if (newExpanded.has(subDomainId)) {
+      newExpanded.delete(subDomainId);
+    } else {
+      newExpanded.add(subDomainId);
+    }
+    setExpandedSubDomains(newExpanded);
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col lg:flex-row">
@@ -288,14 +833,18 @@ export default function EServicesPage() {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#1e3a5f] dark:bg-blue-500 rounded-full"></div>
                   <span className="text-slate-600 dark:text-slate-400">
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">{filteredDomains.length}</span>{" "}
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                      {filteredDomains.length}
+                    </span>{" "}
                     domaines
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-amber-400 dark:bg-amber-500 rounded-full"></div>
                   <span className="text-slate-600 dark:text-slate-400">
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">{totalServices}</span>{" "}
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                      {totalServices}
+                    </span>{" "}
                     services disponibles
                   </span>
                 </div>
@@ -312,17 +861,16 @@ export default function EServicesPage() {
                   Aucun service trouvé
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                  Aucun service ne correspond à votre recherche "{searchQuery}". Essayez avec
-                  d'autres mots-clés.
+                  Aucun service ne correspond à votre recherche "{searchQuery}". Essayez
+                  avec d'autres mots-clés.
                 </p>
               </div>
             )}
 
-            {/* Grille des domaines de services */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {filteredDomains.map((domain) => {
+            {/* Grille des domaines */}
+            <div className="grid grid-cols-1 gap-6">
+              {filteredDomains.map((domain: Domain) => {
                 const DomainIcon = domain.icon;
-                const isAdminDomain = domain.id === "administration";
 
                 return (
                   <div
@@ -336,48 +884,77 @@ export default function EServicesPage() {
                           <DomainIcon className="w-6 h-6 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h2 className="text-xl font-bold text-white mb-1 flex items-center gap-2">
+                          <h2 className="text-2xl font-bold text-white mb-1">
                             {domain.title}
-                            {isAdminDomain && (
-                              <span className="text-xs font-medium bg-white/20 px-2 py-0.5 rounded">
-                                Gestionnaires
-                              </span>
-                            )}
                           </h2>
                           <p className="text-white/80 text-sm">
                             {domain.description}
                           </p>
                         </div>
-                        <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
-                          <span className="text-white font-semibold text-sm">
-                            {domain.services.length}
-                          </span>
-                        </div>
                       </div>
                     </div>
 
-                    {/* Liste des services */}
-                    <div className="p-4">
-                      <div className="grid gap-2">
-                        {domain.services.map((service) => {
-                          const ServiceIcon = service.icon;
-                          return (
-                            <a
-                              key={service.id}
-                              href={service.href}
-                              className="bg-white dark:bg-slate-800 rounded-xl px-4 py-3.5 flex items-center gap-3 hover:bg-white/80 dark:hover:bg-slate-700 hover:shadow-sm transition-all group/item border border-slate-100 dark:border-slate-700"
+                    {/* Sous-domaines et services */}
+                    <div className="p-4 space-y-4">
+                      {domain.subDomains.map((subDomain: SubDomain) => {
+                        const SubDomainIcon = subDomain.icon;
+                        const isExpanded = expandedSubDomains.has(subDomain.id);
+
+                        return (
+                          <div key={subDomain.id} className="space-y-2">
+                            {/* En-tête sous-domaine */}
+                            <button
+                              onClick={() => toggleSubDomain(subDomain.id)}
+                              className="w-full flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 rounded-xl hover:bg-white/80 dark:hover:bg-slate-700 transition-all border border-slate-100 dark:border-slate-700 group/subdomain"
                             >
-                              <div className={`${domain.color.iconBg} w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0`}>
-                                <ServiceIcon className={`w-4 h-4 ${domain.color.accent}`} />
+                              <div
+                                className={`${domain.color.iconBg} w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0`}
+                              >
+                                <SubDomainIcon
+                                  className={`w-4 h-4 ${domain.color.accent}`}
+                                />
                               </div>
-                              <span className="flex-1 text-sm font-medium text-slate-700 dark:text-slate-300 group-hover/item:text-slate-900 dark:group-hover/item:text-slate-100">
-                                {service.title}
+                              <span className="flex-1 text-left text-sm font-semibold text-slate-900 dark:text-slate-100">
+                                {subDomain.title}
                               </span>
-                              <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover/item:text-slate-600 dark:group-hover/item:text-slate-400 opacity-0 group-hover/item:opacity-100 transition-all transform group-hover/item:translate-x-1" />
-                            </a>
-                          );
-                        })}
-                      </div>
+                              <ChevronDown
+                                className={`w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+
+                            {/* Services du sous-domaine */}
+                            {isExpanded && (
+                              <div className="ml-4 space-y-2 border-l-2 border-slate-200 dark:border-slate-700 pl-4">
+                                {subDomain.services.map((service: Service) => {
+                                  const ServiceIcon = service.icon;
+
+                                  return (
+                                    <a
+                                      key={service.id}
+                                      href={service.href}
+                                      className="bg-white dark:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-3 hover:bg-white/80 dark:hover:bg-slate-700 hover:shadow-sm transition-all group/item border border-slate-100 dark:border-slate-700"
+                                    >
+                                      <div
+                                        className={`${domain.color.iconBg} w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0`}
+                                      >
+                                        <ServiceIcon
+                                          className={`w-3.5 h-3.5 ${domain.color.accent}`}
+                                        />
+                                      </div>
+                                      <span className="flex-1 text-sm font-medium text-slate-700 dark:text-slate-300 group-hover/item:text-slate-900 dark:group-hover/item:text-slate-100">
+                                        {service.title}
+                                      </span>
+                                      <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover/item:text-slate-600 dark:group-hover/item:text-slate-400 opacity-0 group-hover/item:opacity-100 transition-all transform group-hover/item:translate-x-1" />
+                                    </a>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 );
@@ -395,7 +972,7 @@ export default function EServicesPage() {
                     <p className="font-medium mb-1">Affichage personnalisé</p>
                     <p className="text-blue-700 dark:text-blue-400">
                       Les services affichés sont filtrés selon vos habilitations. Certains
-                      services peuvent être réservés aux gestionnaires ou managers.
+                      services peuvent être réservés aux gestionnaires.
                     </p>
                   </div>
                 </div>

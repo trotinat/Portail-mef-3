@@ -33,6 +33,14 @@ import {
   Phone,
   Sparkles,
   ArrowRight,
+  Search,
+  ShoppingCart,
+  TrendingUp,
+  BookOpen,
+  Shield,
+  Folder,
+  Star,
+  Zap,
 } from "lucide-react";
 import { UserRole } from "@/types";
 import { useRoles } from "@/context/RoleContext";
@@ -56,11 +64,10 @@ interface NavItem {
   isMegaMenu?: boolean;
 }
 
-interface EServiceDomain {
+interface EServiceSubDomain {
   id: string;
   title: string;
   icon: LucideIcon;
-  color: string;
   services: {
     label: string;
     href: string;
@@ -69,12 +76,32 @@ interface EServiceDomain {
   }[];
 }
 
+interface EServiceDomain {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  color: string;
+  subDomains: EServiceSubDomain[];
+}
+
 export function Navigation({ userRoles }: NavigationProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
+  const [expandedDomain, setExpandedDomain] = useState<string | null>(null);
+  const [mobileExpandedDomain, setMobileExpandedDomain] = useState<string | null>(null);
   const { selectedRoles } = useRoles();
   const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  // Toggle d'un domaine (accordéon - un seul ouvert à la fois)
+  const toggleDomain = (domainId: string) => {
+    setExpandedDomain(expandedDomain === domainId ? null : domainId);
+  };
+
+  // Toggle d'un domaine mobile (accordéon - un seul ouvert à la fois)
+  const toggleMobileDomain = (domainId: string) => {
+    setMobileExpandedDomain(mobileExpandedDomain === domainId ? null : domainId);
+  };
 
   const handleMouseEnter = (label: string) => {
     if (closeTimeoutRef.current) {
@@ -82,6 +109,8 @@ export function Navigation({ userRoles }: NavigationProps) {
       closeTimeoutRef.current = null;
     }
     setActiveMenu(label);
+    // Reset expanded domain when opening menu
+    setExpandedDomain(null);
   };
 
   const handleMouseLeave = () => {
@@ -128,63 +157,153 @@ export function Navigation({ userRoles }: NavigationProps) {
       ? userRoles
       : ["fonctionnaire", "manager", "gestionnaire"];
 
-  // Structure des e-Services pour le mega menu (3-5 services clés par domaine)
+  // Structure des e-Services pour le mega menu - IDENTIQUE à page.tsx
   const eServiceDomains: EServiceDomain[] = [
     {
-      id: "rh",
-      title: "Ressources Humaines",
-      icon: Users,
+      id: "patrimoine",
+      title: "Patrimoine & Logistique",
+      icon: Building2,
       color: "blue",
-      services: [
-        { label: "Demande de congé", href: "/personnel/conges/nouveau", icon: Calendar },
-        { label: "Demande d'absence", href: "/personnel/absences/nouveau", icon: Clock },
-        { label: "Consultation salaires", href: "/personnel/salaires", icon: DollarSign },
-        { label: "Demande attestation", href: "/personnel/documents/attestation", icon: FileText },
+      subDomains: [
+        {
+          id: "salles-reunion",
+          title: "Salles de réunion",
+          icon: Home,
+          services: [
+            { label: "Réserver une salle de réunion", href: "/patrimoine/salles-reunion/reserver", icon: Home },
+            { label: "Situation des salles", href: "/patrimoine/salles-reunion/situation", icon: MapPin },
+            { label: "Situation des réservations", href: "/patrimoine/salles-reunion/reservations", icon: Calendar },
+            { label: "Liste des salles", href: "/patrimoine/salles-reunion/liste", icon: FileText },
+          ],
+        },
+        {
+          id: "salles-formation-idf",
+          title: "Salles de formation IDF",
+          icon: GraduationCap,
+          services: [
+            { label: "Réserver une salle de formation IDF", href: "/patrimoine/salles-formation/reserver", icon: Home },
+            { label: "Situation des salles", href: "/patrimoine/salles-formation/situation", icon: MapPin },
+            { label: "Situation des réservations", href: "/patrimoine/salles-formation/reservations", icon: Calendar },
+            { label: "Liste des salles", href: "/patrimoine/salles-formation/liste", icon: FileText },
+          ],
+        },
+        {
+          id: "deplacements-vehicules",
+          title: "Déplacements & Véhicules",
+          icon: Car,
+          services: [
+            { label: "Demande de déplacement", href: "/patrimoine/deplacements/nouveau", icon: MapPin },
+            { label: "Mes demandes de déplacement", href: "/patrimoine/deplacements/mes-demandes", icon: Clock },
+            { label: "Demande de véhicules", href: "/patrimoine/vehicules/demande", icon: Car },
+            { label: "Situation des demandes", href: "/patrimoine/vehicules/situation", icon: MapPin },
+          ],
+        },
+        {
+          id: "achats",
+          title: "Achats",
+          icon: ShoppingCart,
+          services: [
+            { label: "Créer une demande d'achat", href: "/patrimoine/achats/nouveau", icon: ShoppingCart },
+            { label: "Gérer mes demandes d'achat", href: "/patrimoine/achats/mes-demandes", icon: FileText },
+            { label: "Consultation et recherche", href: "/patrimoine/achats/consultation", icon: Search },
+            { label: "Mes demandes avec suivi", href: "/patrimoine/achats/suivi", icon: Clock },
+          ],
+        },
+        {
+          id: "fournitures",
+          title: "Fournitures",
+          icon: Package,
+          services: [
+            { label: "Demande de fournitures", href: "/patrimoine/fournitures/demande", icon: Package },
+            { label: "Mon panier", href: "/patrimoine/fournitures/panier", icon: ShoppingCart },
+            { label: "Ma consommation", href: "/patrimoine/fournitures/consommation", icon: TrendingUp },
+          ],
+        },
+        {
+          id: "prestations",
+          title: "Prestations",
+          icon: Briefcase,
+          services: [
+            { label: "Mes demandes de prestation", href: "/patrimoine/prestations/mes-demandes", icon: Briefcase },
+          ],
+        },
       ],
     },
     {
-      id: "formation",
-      title: "Développement & Mobilité",
-      icon: GraduationCap,
-      color: "purple",
-      services: [
-        { label: "Expression besoin formation", href: "/personnel/formations/besoin", icon: GraduationCap },
-        { label: "Demande déplacement", href: "/personnel/deplacements/nouveau", icon: MapPin },
-        { label: "Mobilité interne", href: "/personnel/mobilite", icon: Briefcase },
-      ],
-    },
-    {
-      id: "logistique",
-      title: "Logistique & Patrimoine",
-      icon: Package,
-      color: "orange",
-      services: [
-        { label: "Réservation salle", href: "/logistique/salles", icon: Building2 },
-        { label: "Demande véhicule", href: "/logistique/vehicules", icon: Car },
-        { label: "Demande fournitures", href: "/logistique/fournitures", icon: Package },
-        { label: "Helpdesk", href: "/support", icon: HelpCircle },
-      ],
-    },
-    {
-      id: "budget",
-      title: "Gestion Budgétaire",
+      id: "budgetaire",
+      title: "Budgétaire",
       icon: DollarSign,
       color: "green",
-      services: [
-        { label: "Création dépense", href: "/budget/depenses/nouveau", icon: DollarSign, requiredRoles: ["gestionnaire", "manager"] },
-        { label: "Ordre de paiement", href: "/budget/paiements", icon: DollarSign, requiredRoles: ["gestionnaire"] },
-        { label: "Gestion avance", href: "/budget/avances", icon: DollarSign, requiredRoles: ["gestionnaire"] },
+      subDomains: [
+        {
+          id: "ordres-recette",
+          title: "Ordres de Recette",
+          icon: DollarSign,
+          services: [
+            { label: "Création et édition des ordres de recette", href: "/budgetaire/ordres-recette/nouveau", icon: DollarSign, requiredRoles: ["gestionnaire"] },
+            { label: "Recherche des ordres de recette", href: "/budgetaire/ordres-recette/recherche", icon: Search },
+          ],
+        },
+        {
+          id: "certificats-annulation",
+          title: "Certificats d'annulation",
+          icon: FileText,
+          services: [
+            { label: "Création et édition des certificats d'annulation", href: "/budgetaire/certificats/nouveau", icon: FileText, requiredRoles: ["gestionnaire"] },
+            { label: "Recherche des certificats d'annulation", href: "/budgetaire/certificats/recherche", icon: Search },
+          ],
+        },
+        {
+          id: "regie",
+          title: "Régie",
+          icon: DollarSign,
+          services: [
+            { label: "Création de dépenses", href: "/budgetaire/regie/depenses", icon: DollarSign, requiredRoles: ["gestionnaire"] },
+          ],
+        },
       ],
     },
     {
       id: "communication",
-      title: "Communication",
+      title: "Communication & Collaboration",
       icon: MessageSquare,
       color: "cyan",
-      services: [
-        { label: "Création rendez-vous", href: "/communication/rendez-vous", icon: Calendar },
-        { label: "Consultation annuaire", href: "/communication/annuaire", icon: Phone },
-        { label: "Communication interne", href: "/communication/interne", icon: MessageSquare },
+      subDomains: [
+        {
+          id: "annuaire",
+          title: "Annuaire",
+          icon: Phone,
+          services: [
+            { label: "Consultation Annuaire", href: "/communication/annuaire/consultation", icon: Phone },
+          ],
+        },
+        {
+          id: "rendez-vous",
+          title: "Rendez-vous",
+          icon: Calendar,
+          services: [
+            { label: "Créer un rendez-vous", href: "/communication/rendez-vous/nouveau", icon: Calendar },
+            { label: "Mes rendez-vous", href: "/communication/rendez-vous/mes-rendez-vous", icon: Calendar },
+          ],
+        },
+        {
+          id: "visites",
+          title: "Visites",
+          icon: MapPin,
+          services: [
+            { label: "Créer une visite sans RV", href: "/communication/visites/nouvelle", icon: MapPin },
+            { label: "Enregistrer une visite avec RV", href: "/communication/visites/avec-rv", icon: MapPin },
+          ],
+        },
+        {
+          id: "administration-communication",
+          title: "Administration",
+          icon: Settings,
+          services: [
+            { label: "Créer une visite sans RV", href: "/communication/administration/visite", icon: MapPin },
+            { label: "Organigramme de ma direction", href: "/communication/administration/organigramme", icon: Building2 },
+          ],
+        },
       ],
     },
     {
@@ -192,9 +311,143 @@ export function Navigation({ userRoles }: NavigationProps) {
       title: "Juridique",
       icon: Scale,
       color: "indigo",
-      services: [
-        { label: "Recherche textes juridiques", href: "/juridique/textes", icon: FileText },
-        { label: "Création projet juridique", href: "/juridique/projets/nouveau", icon: Scale, requiredRoles: ["gestionnaire"] },
+      subDomains: [
+        {
+          id: "textes-juridiques",
+          title: "Textes Juridiques",
+          icon: FileText,
+          services: [
+            { label: "Textes Juridiques et Réglementaires", href: "/juridique/textes/consultation", icon: FileText },
+            { label: "Recherche texte juridique", href: "/juridique/textes/recherche", icon: Search },
+          ],
+        },
+        {
+          id: "guide-recherche",
+          title: "Guide de recherche",
+          icon: BookOpen,
+          services: [
+            { label: "Guide de recherche simple", href: "/juridique/guides/simple", icon: BookOpen },
+            { label: "Guide de recherche détaillée", href: "/juridique/guides/detaillee", icon: BookOpen },
+          ],
+        },
+      ],
+    },
+    {
+      id: "rh",
+      title: "Développement & RH",
+      icon: Users,
+      color: "purple",
+      subDomains: [
+        {
+          id: "mon-espace",
+          title: "Mon espace – Mes demandes",
+          icon: Home,
+          services: [
+            { label: "Mes demandes en cours", href: "/rh/mon-espace/demandes", icon: FileText },
+          ],
+        },
+        {
+          id: "coordonnees-personnelles",
+          title: "Coordonnées personnelles",
+          icon: Phone,
+          services: [
+            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees/professionnelles", icon: Phone },
+            { label: "Nouvelle adresse", href: "/rh/coordonnees/adresse", icon: Home },
+          ],
+        },
+        {
+          id: "coordonnees-professionnelles",
+          title: "Coordonnées professionnelles",
+          icon: Briefcase,
+          services: [
+            { label: "Création des coordonnées professionnelles", href: "/rh/coordonnees-pro/creation", icon: Briefcase },
+            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees-pro/modification", icon: Briefcase },
+          ],
+        },
+        {
+          id: "coordonnees-bancaires",
+          title: "Coordonnées bancaires",
+          icon: DollarSign,
+          services: [
+            { label: "Nouvelles coordonnées bancaires", href: "/rh/bancaires/nouvelles", icon: DollarSign },
+          ],
+        },
+        {
+          id: "conjoints-enfants",
+          title: "Conjoints / Enfants",
+          icon: Users,
+          services: [
+            { label: "Déclaration de divorce", href: "/rh/famille/divorce", icon: FileText },
+            { label: "Déclaration d'un décès", href: "/rh/famille/deces", icon: FileText },
+            { label: "Modification données conjoint", href: "/rh/famille/modification-conjoint", icon: FileText },
+            { label: "Déclaration d'une naissance", href: "/rh/famille/naissance", icon: FileText },
+            { label: "Modification données d'un enfant", href: "/rh/famille/modification-enfant", icon: FileText },
+          ],
+        },
+        {
+          id: "diplome",
+          title: "Diplôme",
+          icon: GraduationCap,
+          services: [
+            { label: "Déclaration d'un nouveau diplôme", href: "/rh/diplomes/nouveau", icon: GraduationCap },
+          ],
+        },
+        {
+          id: "conges",
+          title: "Congés",
+          icon: Calendar,
+          services: [
+            { label: "Calendrier de l'équipe", href: "/rh/conges/calendrier", icon: Calendar },
+            { label: "Synthèse de congés", href: "/rh/conges/synthese", icon: Calendar },
+            { label: "Demande de congé / absence", href: "/rh/conges/nouveau", icon: Calendar },
+            { label: "Reprise de congé", href: "/rh/conges/reprise", icon: Calendar },
+          ],
+        },
+        {
+          id: "attestations-arretes",
+          title: "Attestations et arrêtés",
+          icon: FileText,
+          services: [
+            { label: "Demande d'attestation", href: "/rh/documents/attestation", icon: FileText },
+            { label: "Demande d'arrêté", href: "/rh/documents/arrete", icon: FileText },
+          ],
+        },
+        {
+          id: "concours-examens",
+          title: "Concours et examens",
+          icon: BookOpen,
+          services: [
+            { label: "Demande de participation", href: "/rh/concours/participation", icon: BookOpen },
+            { label: "Mes candidatures", href: "/rh/concours/candidatures", icon: BookOpen },
+          ],
+        },
+        {
+          id: "heures-supplementaires",
+          title: "Heures supplémentaires",
+          icon: Clock,
+          services: [
+            { label: "Saisir heures supplémentaires", href: "/rh/heures-sup/saisie", icon: Clock },
+            { label: "Mes heures supplémentaires", href: "/rh/heures-sup/consultation", icon: Clock },
+          ],
+        },
+        {
+          id: "deplacement-rh",
+          title: "Déplacement RH",
+          icon: MapPin,
+          services: [
+            { label: "Demande de déplacement", href: "/rh/deplacements/nouveau", icon: MapPin },
+            { label: "Mes demandes de déplacement", href: "/rh/deplacements/mes-demandes", icon: MapPin },
+          ],
+        },
+        {
+          id: "formations",
+          title: "Formations",
+          icon: GraduationCap,
+          services: [
+            { label: "Expression du besoin en formation", href: "/rh/formations/besoin", icon: GraduationCap },
+            { label: "Consultation de mes demandes de formation", href: "/rh/formations/consultation", icon: GraduationCap },
+          ],
+        },
       ],
     },
   ];
@@ -204,17 +457,28 @@ export function Navigation({ userRoles }: NavigationProps) {
     return domains
       .map((domain) => ({
         ...domain,
-        services: domain.services.filter((service) => {
-          if (!service.requiredRoles || service.requiredRoles.length === 0) {
-            return true;
-          }
-          return service.requiredRoles.some((role) => effectiveRoles.includes(role));
-        }),
+        subDomains: domain.subDomains
+          .map((subDomain) => ({
+            ...subDomain,
+            services: subDomain.services.filter((service) => {
+              if (!service.requiredRoles || service.requiredRoles.length === 0) {
+                return true;
+              }
+              return service.requiredRoles.some((role) => effectiveRoles.includes(role));
+            }),
+          }))
+          .filter((subDomain) => subDomain.services.length > 0),
       }))
-      .filter((domain) => domain.services.length > 0);
+      .filter((domain) => domain.subDomains.length > 0);
   };
 
   const filteredEServices = filterEServicesByRole(eServiceDomains);
+  
+  // Compteur total de services
+  const totalServices = filteredEServices.reduce(
+    (acc, domain) => acc + domain.subDomains.reduce((acc2, sub) => acc2 + sub.services.length, 0),
+    0
+  );
 
   const navItems: NavItem[] = [
     {
@@ -341,85 +605,196 @@ export function Navigation({ userRoles }: NavigationProps) {
                     )}
                   </a>
 
-                  {/* Mega Menu pour e-Services */}
+                  {/* Mega Menu pour e-Services - Design Créatif & User-Friendly */}
                   {isMegaMenu && isActive && (
                     <div
-                      className="absolute left-0 top-full mt-0 w-[900px] bg-white dark:bg-slate-900 rounded-b-lg shadow-2xl border border-slate-200 dark:border-slate-700 border-t-0 overflow-hidden z-[45] animate-fade-in"
+                      className="absolute left-0 top-full mt-0 w-[680px] bg-white dark:bg-slate-900 rounded-b-2xl shadow-2xl border border-slate-200 dark:border-slate-700 border-t-0 overflow-hidden z-[45] animate-fade-in"
                       onMouseEnter={() => handleMouseEnter(item.label)}
                       onMouseLeave={handleMouseLeave}
                     >
-                      {/* Header avec CTA */}
-                      <div className="bg-gradient-to-r from-[#1e3a5f] to-[#2a4a73] dark:from-[#0f1f3f] dark:to-[#1a2a4a] px-6 py-4">
+                      {/* Header avec gradient et stats */}
+                      <div className="bg-gradient-to-r from-[#1e3a5f] via-[#2a4a73] to-[#1e3a5f] dark:from-[#0f1f3f] dark:via-[#1a2a4a] dark:to-[#0f1f3f] px-6 py-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                              <Sparkles className="w-5 h-5 text-white" />
+                            <div className="w-11 h-11 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center ring-2 ring-white/30">
+                              <Zap className="w-5 h-5 text-amber-300" />
                             </div>
                             <div>
-                              <h3 className="text-white font-bold text-base">Catalogue de Services</h3>
-                              <p className="text-white/70 text-xs">Accès rapide à vos services essentiels</p>
+                              <h3 className="text-white font-bold text-base">Mes e-Services</h3>
+                              <div className="flex items-center gap-2 mt-0.5">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/20 rounded-full text-[10px] text-white/90 font-medium">
+                                  <Folder className="w-3 h-3" />
+                                  {filteredEServices.length} domaines
+                                </span>
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-400/30 rounded-full text-[10px] text-amber-100 font-medium">
+                                  <Star className="w-3 h-3" />
+                                  {totalServices} services
+                                </span>
+                              </div>
                             </div>
                           </div>
                           <a
                             href="/e-services"
-                            className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50 dark:bg-slate-700 dark:hover:bg-slate-600 text-[#1e3a5f] dark:text-white rounded-lg text-sm font-semibold transition-all hover:scale-105 shadow-lg group"
+                            className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50 text-[#1e3a5f] rounded-xl text-sm font-semibold transition-all hover:scale-105 shadow-lg group"
                           >
-                            <span>Voir tous les domaines</span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            <Search className="w-4 h-4" />
+                            <span>Explorer tout</span>
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                           </a>
                         </div>
                       </div>
 
-                      {/* Grille des domaines */}
-                      <div className="grid grid-cols-3 gap-px bg-slate-200 dark:bg-slate-700 p-px">
-                        {filteredEServices.map((domain) => {
+                      {/* Quick Access - Services populaires */}
+                      <div className="px-4 py-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-b border-amber-200/50 dark:border-amber-800/30">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Star className="w-3.5 h-3.5 text-amber-500" />
+                          <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">Accès rapide</span>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {[
+                            { label: "Demande de congé", href: "/rh/conges/nouveau", icon: Calendar },
+                            { label: "Réserver salle", href: "/patrimoine/salles-reunion/reserver", icon: Home },
+                            { label: "Annuaire", href: "/communication/annuaire/consultation", icon: Phone },
+                            { label: "Mes demandes", href: "/rh/mon-espace/demandes", icon: FileText },
+                          ].map((shortcut) => (
+                            <a
+                              key={shortcut.href}
+                              href={shortcut.href}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-900/30 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 shadow-sm transition-all hover:shadow group"
+                            >
+                              <shortcut.icon className="w-3.5 h-3.5 text-amber-500 group-hover:scale-110 transition-transform" />
+                              {shortcut.label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Domaines en accordéon avec design amélioré */}
+                      <div className="max-h-[380px] overflow-y-auto scrollbar-thin">
+                        {filteredEServices.map((domain, index) => {
                           const DomainIcon = domain.icon;
-                          const colorClasses: Record<string, { bg: string; icon: string; hover: string }> = {
-                            blue: { bg: "bg-blue-50 dark:bg-blue-950/50", icon: "text-blue-600 dark:text-blue-400", hover: "hover:bg-blue-100 dark:hover:bg-blue-900/50" },
-                            purple: { bg: "bg-purple-50 dark:bg-purple-950/50", icon: "text-purple-600 dark:text-purple-400", hover: "hover:bg-purple-100 dark:hover:bg-purple-900/50" },
-                            orange: { bg: "bg-orange-50 dark:bg-orange-950/50", icon: "text-orange-600 dark:text-orange-400", hover: "hover:bg-orange-100 dark:hover:bg-orange-900/50" },
-                            green: { bg: "bg-green-50 dark:bg-green-950/50", icon: "text-green-600 dark:text-green-400", hover: "hover:bg-green-100 dark:hover:bg-green-900/50" },
-                            cyan: { bg: "bg-cyan-50 dark:bg-cyan-950/50", icon: "text-cyan-600 dark:text-cyan-400", hover: "hover:bg-cyan-100 dark:hover:bg-cyan-900/50" },
-                            indigo: { bg: "bg-indigo-50 dark:bg-indigo-950/50", icon: "text-indigo-600 dark:text-indigo-400", hover: "hover:bg-indigo-100 dark:hover:bg-indigo-900/50" },
+                          const isExpanded = expandedDomain === domain.id;
+                          const serviceCount = domain.subDomains.reduce((acc, sd) => acc + sd.services.length, 0);
+                          const subDomainCount = domain.subDomains.length;
+                          const colorClasses: Record<string, { bg: string; bgLight: string; bgGradient: string; icon: string; border: string; hover: string; ring: string }> = {
+                            blue: { bg: "bg-blue-600", bgLight: "bg-blue-50 dark:bg-blue-950/40", bgGradient: "from-blue-500 to-blue-600", icon: "text-blue-600 dark:text-blue-400", border: "border-blue-200 dark:border-blue-800", hover: "hover:bg-blue-50 dark:hover:bg-blue-900/40", ring: "ring-blue-400/50" },
+                            purple: { bg: "bg-purple-600", bgLight: "bg-purple-50 dark:bg-purple-950/40", bgGradient: "from-purple-500 to-purple-600", icon: "text-purple-600 dark:text-purple-400", border: "border-purple-200 dark:border-purple-800", hover: "hover:bg-purple-50 dark:hover:bg-purple-900/40", ring: "ring-purple-400/50" },
+                            orange: { bg: "bg-orange-500", bgLight: "bg-orange-50 dark:bg-orange-950/40", bgGradient: "from-orange-400 to-orange-500", icon: "text-orange-600 dark:text-orange-400", border: "border-orange-200 dark:border-orange-800", hover: "hover:bg-orange-50 dark:hover:bg-orange-900/40", ring: "ring-orange-400/50" },
+                            green: { bg: "bg-green-600", bgLight: "bg-green-50 dark:bg-green-950/40", bgGradient: "from-green-500 to-green-600", icon: "text-green-600 dark:text-green-400", border: "border-green-200 dark:border-green-800", hover: "hover:bg-green-50 dark:hover:bg-green-900/40", ring: "ring-green-400/50" },
+                            cyan: { bg: "bg-cyan-600", bgLight: "bg-cyan-50 dark:bg-cyan-950/40", bgGradient: "from-cyan-500 to-cyan-600", icon: "text-cyan-600 dark:text-cyan-400", border: "border-cyan-200 dark:border-cyan-800", hover: "hover:bg-cyan-50 dark:hover:bg-cyan-900/40", ring: "ring-cyan-400/50" },
+                            indigo: { bg: "bg-indigo-600", bgLight: "bg-indigo-50 dark:bg-indigo-950/40", bgGradient: "from-indigo-500 to-indigo-600", icon: "text-indigo-600 dark:text-indigo-400", border: "border-indigo-200 dark:border-indigo-800", hover: "hover:bg-indigo-50 dark:hover:bg-indigo-900/40", ring: "ring-indigo-400/50" },
                           };
                           const colors = colorClasses[domain.color] || colorClasses.blue;
 
                           return (
-                            <div key={domain.id} className="bg-white dark:bg-slate-800 p-4">
-                              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
-                                <div className={`w-8 h-8 ${colors.bg} rounded-lg flex items-center justify-center`}>
-                                  <DomainIcon className={`w-4 h-4 ${colors.icon}`} />
+                            <div key={domain.id} className={`${index !== filteredEServices.length - 1 ? 'border-b border-slate-100 dark:border-slate-800' : ''}`}>
+                              {/* En-tête du domaine */}
+                              <button
+                                onClick={() => toggleDomain(domain.id)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    toggleDomain(domain.id);
+                                  }
+                                }}
+                                className={`w-full flex items-center gap-3 px-4 py-3.5 transition-all duration-200 ${
+                                  isExpanded 
+                                    ? `${colors.bgLight}` 
+                                    : `hover:bg-slate-50 dark:hover:bg-slate-800/50`
+                                }`}
+                                aria-expanded={isExpanded}
+                              >
+                                {/* Icône avec gradient */}
+                                <div className={`w-10 h-10 bg-gradient-to-br ${colors.bgGradient} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md ${isExpanded ? `ring-2 ${colors.ring}` : ''}`}>
+                                  <DomainIcon className="w-5 h-5 text-white" />
                                 </div>
-                                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">
-                                  {domain.title}
-                                </h4>
-                              </div>
-                              <div className="space-y-1">
-                                {domain.services.map((service) => {
-                                  const ServiceIcon = service.icon;
-                                  return (
-                                    <a
-                                      key={service.href}
-                                      href={service.href}
-                                      className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 transition-colors ${colors.hover} group/service`}
-                                    >
-                                      <ServiceIcon className={`w-3.5 h-3.5 ${colors.icon} flex-shrink-0`} />
-                                      <span className="flex-1 truncate">{service.label}</span>
-                                      <ChevronRight className="w-3 h-3 text-slate-300 dark:text-slate-600 opacity-0 group-hover/service:opacity-100 transition-opacity" />
-                                    </a>
-                                  );
-                                })}
+                                
+                                {/* Info domaine */}
+                                <div className="flex-1 text-left">
+                                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                                    {domain.title}
+                                  </h4>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <span className="text-[10px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-slate-500 dark:text-slate-400">
+                                      {subDomainCount} catégories
+                                    </span>
+                                    <span className={`text-[10px] px-1.5 py-0.5 ${colors.bgLight} rounded ${colors.icon}`}>
+                                      {serviceCount} services
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Chevron avec animation */}
+                                <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                                  isExpanded ? `${colors.bgLight}` : 'bg-slate-100 dark:bg-slate-800'
+                                }`}>
+                                  <ChevronDown 
+                                    className={`w-4 h-4 transition-transform duration-300 ease-out ${
+                                      isExpanded ? `rotate-180 ${colors.icon}` : 'text-slate-400'
+                                    }`}
+                                  />
+                                </div>
+                              </button>
+
+                              {/* Contenu déplié */}
+                              <div
+                                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                                  isExpanded ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+                                }`}
+                              >
+                                <div className={`px-4 pb-4 pt-2 ${colors.bgLight}`}>
+                                  <div className="grid grid-cols-2 gap-3">
+                                    {domain.subDomains.map((subDomain) => (
+                                      <div key={subDomain.id} className="bg-white dark:bg-slate-800/80 rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-700/50">
+                                        {/* Header sous-domaine */}
+                                        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100 dark:border-slate-700">
+                                          <div className={`w-6 h-6 rounded-lg ${colors.bgLight} flex items-center justify-center`}>
+                                            <subDomain.icon className={`w-3.5 h-3.5 ${colors.icon}`} />
+                                          </div>
+                                          <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 truncate">
+                                            {subDomain.title}
+                                          </span>
+                                        </div>
+                                        {/* Services */}
+                                        <div className="space-y-0.5">
+                                          {subDomain.services.slice(0, 4).map((service) => (
+                                            <a
+                                              key={service.href}
+                                              href={service.href}
+                                              className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] text-slate-600 dark:text-slate-400 ${colors.hover} hover:text-slate-900 dark:hover:text-slate-100 transition-all group/svc`}
+                                            >
+                                              <ChevronRight className={`w-3 h-3 text-slate-300 dark:text-slate-600 group-hover/svc:translate-x-0.5 group-hover/svc:${colors.icon} transition-all`} />
+                                              <span className="truncate">{service.label}</span>
+                                            </a>
+                                          ))}
+                                          {subDomain.services.length > 4 && (
+                                            <span className={`block text-[10px] ${colors.icon} pl-2 pt-1`}>
+                                              +{subDomain.services.length - 4} autres services...
+                                            </span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           );
                         })}
                       </div>
 
-                      {/* Footer info */}
-                      <div className="bg-slate-50 dark:bg-slate-800 px-6 py-3 border-t border-slate-200 dark:border-slate-700">
-                        <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
-                          <span className="font-semibold text-slate-700 dark:text-slate-200">{filteredEServices.reduce((acc, d) => acc + d.services.length, 0)} services</span> disponibles selon vos habilitations
-                        </p>
+                      {/* Footer avec aide */}
+                      <div className="bg-slate-50 dark:bg-slate-800/80 px-5 py-3 border-t border-slate-200 dark:border-slate-700">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            <span>Besoin d'aide ? <a href="/support" className="text-[#1e3a5f] dark:text-blue-400 hover:underline font-medium">Contactez le support</a></span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Shield className="w-3 h-3 text-green-500" />
+                            <span className="text-[10px] text-slate-400 dark:text-slate-500">Accès sécurisé</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -533,54 +908,135 @@ export function Navigation({ userRoles }: NavigationProps) {
 
                         {isExpanded && (
                           <div className="ml-2 mt-2 space-y-3 animate-slide-down">
-                            {/* CTA Mobile */}
+                            {/* CTA Mobile amélioré */}
                             <a
                               href="/e-services"
-                              className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#1e3a5f] to-[#2a4a73] dark:from-[#0f1f3f] dark:to-[#1a2a4a] rounded-xl shadow-lg group"
+                              className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#1e3a5f] via-[#2a4a73] to-[#1e3a5f] dark:from-[#0f1f3f] dark:via-[#1a2a4a] dark:to-[#0f1f3f] rounded-xl shadow-lg group"
                               onClick={() => setMobileMenuOpen(false)}
                             >
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 bg-white/20 rounded-lg flex items-center justify-center">
-                                  <Sparkles className="w-4 h-4 text-white" />
+                                <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center ring-2 ring-white/30">
+                                  <Zap className="w-5 h-5 text-amber-300" />
                                 </div>
                                 <div>
-                                  <p className="text-white font-semibold text-sm">Voir tous les domaines</p>
-                                  <p className="text-white/70 text-xs">Catalogue complet</p>
+                                  <p className="text-white font-bold text-sm">Explorer tout le catalogue</p>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <span className="text-[10px] text-amber-200/90 font-medium">
+                                      {filteredEServices.length} domaines · {totalServices} services
+                                    </span>
+                                  </div>
                                 </div>
                               </div>
                               <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
                             </a>
 
-                            {/* Domaines */}
-                            {filteredEServices.map((domain) => {
-                              const DomainIcon = domain.icon;
-                              return (
-                                <div key={domain.id} className="border-l-2 border-[#1e3a5f]/30 dark:border-blue-700/50 pl-3">
-                                  <div className="flex items-center gap-2 px-2 py-2 mb-1">
-                                    <DomainIcon className="w-4 h-4 text-[#1e3a5f] dark:text-blue-400" />
-                                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
-                                      {domain.title}
-                                    </span>
+                            {/* Accès rapide mobile */}
+                            <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 rounded-xl p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Star className="w-3.5 h-3.5 text-amber-500" />
+                                <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">Accès rapide</span>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2">
+                                {[
+                                  { label: "Demande de congé", href: "/rh/conges/nouveau", icon: Calendar },
+                                  { label: "Réserver salle", href: "/patrimoine/salles-reunion/reserver", icon: Home },
+                                  { label: "Annuaire", href: "/communication/annuaire/consultation", icon: Phone },
+                                  { label: "Mes demandes", href: "/rh/mon-espace/demandes", icon: FileText },
+                                ].map((shortcut) => (
+                                  <a
+                                    key={shortcut.href}
+                                    href={shortcut.href}
+                                    className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 shadow-sm"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                  >
+                                    <shortcut.icon className="w-4 h-4 text-amber-500" />
+                                    <span className="truncate">{shortcut.label}</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Domaines en accordéon mobile */}
+                            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl overflow-hidden">
+                              {filteredEServices.map((domain) => {
+                                const DomainIcon = domain.icon;
+                                const isMobileDomainExpanded = mobileExpandedDomain === domain.id;
+                                const serviceCount = domain.subDomains.reduce((acc, sd) => acc + sd.services.length, 0);
+                                const colorClasses: Record<string, { bg: string; icon: string; bgGradient: string }> = {
+                                  blue: { bg: "bg-blue-600", icon: "text-blue-600 dark:text-blue-400", bgGradient: "from-blue-500 to-blue-600" },
+                                  green: { bg: "bg-green-600", icon: "text-green-600 dark:text-green-400", bgGradient: "from-green-500 to-green-600" },
+                                  orange: { bg: "bg-orange-500", icon: "text-orange-600 dark:text-orange-400", bgGradient: "from-orange-400 to-orange-500" },
+                                  purple: { bg: "bg-purple-600", icon: "text-purple-600 dark:text-purple-400", bgGradient: "from-purple-500 to-purple-600" },
+                                  indigo: { bg: "bg-indigo-600", icon: "text-indigo-600 dark:text-indigo-400", bgGradient: "from-indigo-500 to-indigo-600" },
+                                  cyan: { bg: "bg-cyan-600", icon: "text-cyan-600 dark:text-cyan-400", bgGradient: "from-cyan-500 to-cyan-600" },
+                                };
+                                const colors = colorClasses[domain.color] || colorClasses.blue;
+
+                                return (
+                                  <div key={domain.id} className="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
+                                    {/* Header du domaine - cliquable */}
+                                    <button
+                                      onClick={() => toggleMobileDomain(domain.id)}
+                                      className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
+                                        isMobileDomainExpanded 
+                                          ? 'bg-white dark:bg-slate-800' 
+                                          : 'hover:bg-white/50 dark:hover:bg-slate-800/50'
+                                      }`}
+                                    >
+                                      <div className={`w-9 h-9 bg-gradient-to-br ${colors.bgGradient} rounded-xl flex items-center justify-center flex-shrink-0 shadow-md`}>
+                                        <DomainIcon className="w-4 h-4 text-white" />
+                                      </div>
+                                      <div className="flex-1 text-left">
+                                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                                          {domain.title}
+                                        </p>
+                                        <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                                          {domain.subDomains.length} catégories · {serviceCount} services
+                                        </p>
+                                      </div>
+                                      <ChevronDown 
+                                        className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${
+                                          isMobileDomainExpanded ? 'rotate-180' : ''
+                                        }`}
+                                      />
+                                    </button>
+
+                                    {/* Contenu déplié */}
+                                    <div className={`overflow-hidden transition-all duration-300 ${
+                                      isMobileDomainExpanded ? 'max-h-[1000px]' : 'max-h-0'
+                                    }`}>
+                                      <div className="px-4 pb-3 bg-white dark:bg-slate-800">
+                                        {domain.subDomains.map((subDomain) => (
+                                          <div key={subDomain.id} className="mb-2 last:mb-0">
+                                            {/* Titre sous-domaine */}
+                                            <div className="flex items-center gap-2 px-2 py-1.5 mb-1">
+                                              <subDomain.icon className={`w-3 h-3 ${colors.icon}`} />
+                                              <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                                                {subDomain.title}
+                                              </span>
+                                            </div>
+                                            {/* Services */}
+                                            <div className="pl-2 space-y-0.5">
+                                              {subDomain.services.map((service) => (
+                                                <a
+                                                  key={service.href}
+                                                  href={service.href}
+                                                  className="flex items-center gap-2 px-3 py-2 text-xs text-slate-600 dark:text-slate-400 hover:text-[#1e3a5f] dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors"
+                                                  onClick={() => setMobileMenuOpen(false)}
+                                                >
+                                                  <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                                                  <span className="flex-1">{service.label}</span>
+                                                </a>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
                                   </div>
-                                  <div className="space-y-0.5">
-                                    {domain.services.map((service) => {
-                                      const ServiceIcon = service.icon;
-                                      return (
-                                        <a
-                                          key={service.href}
-                                          href={service.href}
-                                          className="flex items-center gap-2 px-3 py-2 text-xs text-slate-600 dark:text-slate-400 hover:text-[#1e3a5f] dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
-                                          onClick={() => setMobileMenuOpen(false)}
-                                        >
-                                          <ServiceIcon className="w-3.5 h-3.5" />
-                                          <span>{service.label}</span>
-                                        </a>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-                              );
-                            })}
+                                );
+                              })}
+                            </div>
                           </div>
                         )}
                       </>
