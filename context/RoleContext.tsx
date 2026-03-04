@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 23/01/2026
+Description : Contexte React pour gestion multi-rôles et filtrage dynamique de contenu.
+----------------------------------------------------
+*/
+
 "use client";
 
 import React, { createContext, useContext, useState } from "react";

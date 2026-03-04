@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 04/03/2026
+Description : Navigation principale avec menu hiérarchique et gestion multi-rôles.
+----------------------------------------------------
+*/
+
 "use client";
 
 import React, { useState, useEffect } from "react";

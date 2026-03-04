@@ -1,6 +1,22 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 03/03/2026
+Description : En-tête principal avec recherche, notifications et sélecteur de thème.
+----------------------------------------------------
+*/
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+
+// Logger pour suivi des interactions utilisateur en dev uniquement.
+const logHeaderEvent = (event: string, context?: Record<string, unknown>) => {
+  if (process.env.NODE_ENV !== "production") {
+    console.info(`[Header] ${event}`, context ?? {});
+  }
+};
 import {
   Search,
   Bell,

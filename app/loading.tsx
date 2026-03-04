@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 02/03/2026
+Description : Composant de chargement global avec spinner institutionnel.
+----------------------------------------------------
+*/
+
 export default function Loading() {
   return (
     <div className="min-h-screen loading-backdrop flex items-center justify-center">

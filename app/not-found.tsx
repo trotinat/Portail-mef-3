@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 23/01/2026
+Description : Page d'erreur 404 avec navigation de secours et links d'assistance.
+----------------------------------------------------
+*/
+
 "use client";
 
 import Link from "next/link";

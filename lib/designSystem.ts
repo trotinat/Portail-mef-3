@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 02/03/2026
+Description : Système de design professionnel avec tokens typographiques et palette institutionnelle.
+----------------------------------------------------
+*/
+
 /**
  * TYPOGRAPHY & COLOR SYSTEM - Enhanced Professional Design
  * Implementation Guide for Institutional Excellence

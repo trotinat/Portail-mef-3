@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 04/03/2026
+Description : Page d'accueil avec tableaux de bord multi-rôles et carrousel d'information.
+----------------------------------------------------
+*/
+
 "use client";
 
 import React from "react";
@@ -47,6 +56,8 @@ export default function HomePage() {
   const [currentBanner, setCurrentBanner] = React.useState(0);
   const [showLoadingDemo, setShowLoadingDemo] = React.useState(false);
   
+  // Les bannières seront gérées dynamiquement via CMS backend pour les communications officielles.
+  // TODO: Brancher sur l'API SAP ECC pour récupérer les annonces et actualités ministérielles.
   const bannerImages = [
     "/image.png",
     "/banner2.png" // New MEF building image
@@ -302,7 +313,7 @@ export default function HomePage() {
                   Bonjour, {user.firstName}
                 </h1>
                 <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl line-clamp-2 sm:line-clamp-none">
-                  Bienvenue sur le Portail de gestion RH du MEF
+                  Bienvenue sur le Portail de gestion des ressources du MEF
                 </p>
                 {/* Badges de rôles - Mobile optimized */}
                 <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">

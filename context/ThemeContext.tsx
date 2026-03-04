@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 03/03/2026
+Description : Système de thèmes avancé avec palettes institutionnelles et mode sombre.
+----------------------------------------------------
+*/
+
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
