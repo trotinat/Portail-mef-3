@@ -569,20 +569,9 @@ export default function HomePage() {
               <ProgressBar
                 value={18}
                 max={22}
-                label="Utilisé: 4 jours"
+                label="Congé Administratif - Utilisé: 4 jours"
                 color="primary"
               />
-
-              <div className="grid grid-cols-2 gap-3 mt-4">
-                <div className="bg-slate-50/80 rounded-xl p-3">
-                  <p className="text-lg font-bold text-slate-900">12</p>
-                  <p className="text-xs text-slate-500">Maladie</p>
-                </div>
-                <div className="bg-slate-50/80 rounded-xl p-3">
-                  <p className="text-lg font-bold text-slate-900">5</p>
-                  <p className="text-xs text-slate-500">Exceptionnel</p>
-                </div>
-              </div>
 
               <a
                 href="/fonctionnaire/conges/nouveau"

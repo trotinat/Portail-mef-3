@@ -160,6 +160,150 @@ export function Navigation({ userRoles }: NavigationProps) {
   // Structure des e-Services pour le mega menu - IDENTIQUE à page.tsx
   const eServiceDomains: EServiceDomain[] = [
     {
+      id: "rh",
+      title: "Développement & RH",
+      icon: Users,
+      color: "purple",
+      subDomains: [
+        {
+          id: "donnees-agent",
+          title: "Données de l'agent",
+          icon: User,
+          services: [
+            { label: "Consulter ma fiche agent", href: "/rh/donnees-agent", icon: User },
+            { label: "Identité et Contact", href: "/rh/donnees-agent/1", icon: FileText },
+          ],
+        },
+        {
+          id: "mon-espace",
+          title: "Mon espace – Mes demandes",
+          icon: Home,
+          services: [
+            { label: "Mes demandes en cours", href: "/rh/mon-espace/demandes", icon: FileText },
+          ],
+        },
+        {
+          id: "coordonnees-personnelles",
+          title: "Coordonnées personnelles",
+          icon: Phone,
+          services: [
+            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees/professionnelles", icon: Phone },
+            { label: "Nouvelle adresse", href: "/rh/coordonnees/adresse", icon: Home },
+          ],
+        },
+        {
+          id: "coordonnees-professionnelles",
+          title: "Coordonnées professionnelles",
+          icon: Briefcase,
+          services: [
+            { label: "Création des coordonnées professionnelles", href: "/rh/coordonnees-pro/creation", icon: Briefcase },
+            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees-pro/modification", icon: Briefcase },
+          ],
+        },
+        {
+          id: "coordonnees-bancaires",
+          title: "Coordonnées bancaires",
+          icon: DollarSign,
+          services: [
+            { label: "Nouvelles coordonnées bancaires", href: "/rh/bancaires/nouvelles", icon: DollarSign },
+          ],
+        },
+        {
+          id: "conjoints-enfants",
+          title: "Conjoints / Enfants",
+          icon: Users,
+          services: [
+            { label: "Déclaration de divorce", href: "/rh/famille/divorce", icon: FileText },
+            { label: "Déclaration d'un décès", href: "/rh/famille/deces", icon: FileText },
+            { label: "Modification données conjoint", href: "/rh/famille/modification-conjoint", icon: FileText },
+            { label: "Déclaration d'une naissance", href: "/rh/famille/naissance", icon: FileText },
+            { label: "Modification données d'un enfant", href: "/rh/famille/modification-enfant", icon: FileText },
+          ],
+        },
+        {
+          id: "diplome",
+          title: "Diplôme",
+          icon: GraduationCap,
+          services: [
+            { label: "Déclaration d'un nouveau diplôme", href: "/rh/diplomes/nouveau", icon: GraduationCap },
+          ],
+        },
+        {
+          id: "conges",
+          title: "Congés",
+          icon: Calendar,
+          services: [
+            { label: "Calendrier de l'équipe", href: "/rh/conges/calendrier", icon: Calendar },
+            { label: "Synthèse de congés", href: "/rh/conges/synthese", icon: Calendar },
+            { label: "Demande de congé / absence", href: "/rh/conges/nouveau", icon: Calendar },
+            { label: "Reprise de congé", href: "/rh/conges/reprise", icon: Calendar },
+          ],
+        },
+        {
+          id: "attestations-arretes",
+          title: "Attestations et arrêtés",
+          icon: FileText,
+          services: [
+            { label: "Demande d'attestation", href: "/rh/documents/attestation", icon: FileText },
+            { label: "Demande d'arrêté", href: "/rh/documents/arrete", icon: FileText },
+          ],
+        },
+        {
+          id: "concours-examens",
+          title: "Concours et examens",
+          icon: BookOpen,
+          services: [
+            { label: "Demande de participation", href: "/rh/concours/participation", icon: BookOpen },
+            { label: "Mes candidatures", href: "/rh/concours/candidatures", icon: BookOpen },
+          ],
+        },
+        {
+          id: "heures-supplementaires",
+          title: "Heures supplémentaires",
+          icon: Clock,
+          services: [
+            { label: "Saisir heures supplémentaires", href: "/rh/heures-sup/saisie", icon: Clock },
+            { label: "Mes heures supplémentaires", href: "/rh/heures-sup/consultation", icon: Clock },
+          ],
+        },
+        {
+          id: "deplacement-rh",
+          title: "Déplacement RH",
+          icon: MapPin,
+          services: [
+            { label: "Demande de déplacement", href: "/rh/deplacements/nouveau", icon: MapPin },
+            { label: "Mes demandes de déplacement", href: "/rh/deplacements/mes-demandes", icon: MapPin },
+          ],
+        },
+      ],
+    },
+    {
+      id: "formations",
+      title: "Formations",
+      icon: GraduationCap,
+      color: "orange",
+      subDomains: [
+        {
+          id: "formations-besoins",
+          title: "Expression des besoins",
+          icon: FileText,
+          services: [
+            { label: "Expression du besoin en formation", href: "/formations/besoin", icon: GraduationCap },
+            { label: "Demande de formation collective", href: "/formations/collective", icon: Users },
+          ],
+        },
+        {
+          id: "formations-consultation",
+          title: "Suivi des demandes",
+          icon: Clock,
+          services: [
+            { label: "Consultation de mes demandes", href: "/formations/consultation", icon: GraduationCap },
+            { label: "Historique des formations", href: "/formations/historique", icon: FileText },
+          ],
+        },
+      ],
+    },
+    {
       id: "patrimoine",
       title: "Patrimoine & Logistique",
       icon: Building2,
@@ -264,6 +408,32 @@ export function Navigation({ userRoles }: NavigationProps) {
       ],
     },
     {
+      id: "juridique",
+      title: "Juridique",
+      icon: Scale,
+      color: "indigo",
+      subDomains: [
+        {
+          id: "textes-juridiques",
+          title: "Textes Juridiques",
+          icon: FileText,
+          services: [
+            { label: "Textes Juridiques et Réglementaires", href: "/juridique/textes/consultation", icon: FileText },
+            { label: "Recherche texte juridique", href: "/juridique/textes/recherche", icon: Search },
+          ],
+        },
+        {
+          id: "guide-recherche",
+          title: "Guide de recherche",
+          icon: BookOpen,
+          services: [
+            { label: "Guide de recherche simple", href: "/juridique/guides/simple", icon: BookOpen },
+            { label: "Guide de recherche détaillée", href: "/juridique/guides/detaillee", icon: BookOpen },
+          ],
+        },
+      ],
+    },
+    {
       id: "communication",
       title: "Communication & Collaboration",
       icon: MessageSquare,
@@ -306,150 +476,6 @@ export function Navigation({ userRoles }: NavigationProps) {
         },
       ],
     },
-    {
-      id: "juridique",
-      title: "Juridique",
-      icon: Scale,
-      color: "indigo",
-      subDomains: [
-        {
-          id: "textes-juridiques",
-          title: "Textes Juridiques",
-          icon: FileText,
-          services: [
-            { label: "Textes Juridiques et Réglementaires", href: "/juridique/textes/consultation", icon: FileText },
-            { label: "Recherche texte juridique", href: "/juridique/textes/recherche", icon: Search },
-          ],
-        },
-        {
-          id: "guide-recherche",
-          title: "Guide de recherche",
-          icon: BookOpen,
-          services: [
-            { label: "Guide de recherche simple", href: "/juridique/guides/simple", icon: BookOpen },
-            { label: "Guide de recherche détaillée", href: "/juridique/guides/detaillee", icon: BookOpen },
-          ],
-        },
-      ],
-    },
-    {
-      id: "rh",
-      title: "Développement & RH",
-      icon: Users,
-      color: "purple",
-      subDomains: [
-        {
-          id: "mon-espace",
-          title: "Mon espace – Mes demandes",
-          icon: Home,
-          services: [
-            { label: "Mes demandes en cours", href: "/rh/mon-espace/demandes", icon: FileText },
-          ],
-        },
-        {
-          id: "coordonnees-personnelles",
-          title: "Coordonnées personnelles",
-          icon: Phone,
-          services: [
-            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees/professionnelles", icon: Phone },
-            { label: "Nouvelle adresse", href: "/rh/coordonnees/adresse", icon: Home },
-          ],
-        },
-        {
-          id: "coordonnees-professionnelles",
-          title: "Coordonnées professionnelles",
-          icon: Briefcase,
-          services: [
-            { label: "Création des coordonnées professionnelles", href: "/rh/coordonnees-pro/creation", icon: Briefcase },
-            { label: "Modification des coordonnées professionnelles", href: "/rh/coordonnees-pro/modification", icon: Briefcase },
-          ],
-        },
-        {
-          id: "coordonnees-bancaires",
-          title: "Coordonnées bancaires",
-          icon: DollarSign,
-          services: [
-            { label: "Nouvelles coordonnées bancaires", href: "/rh/bancaires/nouvelles", icon: DollarSign },
-          ],
-        },
-        {
-          id: "conjoints-enfants",
-          title: "Conjoints / Enfants",
-          icon: Users,
-          services: [
-            { label: "Déclaration de divorce", href: "/rh/famille/divorce", icon: FileText },
-            { label: "Déclaration d'un décès", href: "/rh/famille/deces", icon: FileText },
-            { label: "Modification données conjoint", href: "/rh/famille/modification-conjoint", icon: FileText },
-            { label: "Déclaration d'une naissance", href: "/rh/famille/naissance", icon: FileText },
-            { label: "Modification données d'un enfant", href: "/rh/famille/modification-enfant", icon: FileText },
-          ],
-        },
-        {
-          id: "diplome",
-          title: "Diplôme",
-          icon: GraduationCap,
-          services: [
-            { label: "Déclaration d'un nouveau diplôme", href: "/rh/diplomes/nouveau", icon: GraduationCap },
-          ],
-        },
-        {
-          id: "conges",
-          title: "Congés",
-          icon: Calendar,
-          services: [
-            { label: "Calendrier de l'équipe", href: "/rh/conges/calendrier", icon: Calendar },
-            { label: "Synthèse de congés", href: "/rh/conges/synthese", icon: Calendar },
-            { label: "Demande de congé / absence", href: "/rh/conges/nouveau", icon: Calendar },
-            { label: "Reprise de congé", href: "/rh/conges/reprise", icon: Calendar },
-          ],
-        },
-        {
-          id: "attestations-arretes",
-          title: "Attestations et arrêtés",
-          icon: FileText,
-          services: [
-            { label: "Demande d'attestation", href: "/rh/documents/attestation", icon: FileText },
-            { label: "Demande d'arrêté", href: "/rh/documents/arrete", icon: FileText },
-          ],
-        },
-        {
-          id: "concours-examens",
-          title: "Concours et examens",
-          icon: BookOpen,
-          services: [
-            { label: "Demande de participation", href: "/rh/concours/participation", icon: BookOpen },
-            { label: "Mes candidatures", href: "/rh/concours/candidatures", icon: BookOpen },
-          ],
-        },
-        {
-          id: "heures-supplementaires",
-          title: "Heures supplémentaires",
-          icon: Clock,
-          services: [
-            { label: "Saisir heures supplémentaires", href: "/rh/heures-sup/saisie", icon: Clock },
-            { label: "Mes heures supplémentaires", href: "/rh/heures-sup/consultation", icon: Clock },
-          ],
-        },
-        {
-          id: "deplacement-rh",
-          title: "Déplacement RH",
-          icon: MapPin,
-          services: [
-            { label: "Demande de déplacement", href: "/rh/deplacements/nouveau", icon: MapPin },
-            { label: "Mes demandes de déplacement", href: "/rh/deplacements/mes-demandes", icon: MapPin },
-          ],
-        },
-        {
-          id: "formations",
-          title: "Formations",
-          icon: GraduationCap,
-          services: [
-            { label: "Expression du besoin en formation", href: "/rh/formations/besoin", icon: GraduationCap },
-            { label: "Consultation de mes demandes de formation", href: "/rh/formations/consultation", icon: GraduationCap },
-          ],
-        },
-      ],
-    },
   ];
 
   // Filtrer les services selon les habilitations
@@ -487,7 +513,7 @@ export function Navigation({ userRoles }: NavigationProps) {
       icon: Home,
     },
     {
-      label: "Mes e-Services",
+      label: "Catalogue des Services",
       href: "/e-services",
       icon: LayoutGrid,
       roles: ["fonctionnaire", "manager", "gestionnaire"],
@@ -620,7 +646,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                               <Zap className="w-5 h-5 text-amber-300" />
                             </div>
                             <div>
-                              <h3 className="text-white font-bold text-base">Mes e-Services</h3>
+                              <h3 className="text-white font-bold text-base">Catalogue des Services</h3>
                               <div className="flex items-center gap-2 mt-0.5">
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/20 rounded-full text-[10px] text-white/90 font-medium">
                                   <Folder className="w-3 h-3" />
@@ -670,7 +696,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                       </div>
 
                       {/* Domaines en accordéon avec design amélioré */}
-                      <div className="max-h-[380px] overflow-y-auto scrollbar-thin">
+                      <div className="max-h-[450px] overflow-y-auto scrollbar-thin">
                         {filteredEServices.map((domain, index) => {
                           const DomainIcon = domain.icon;
                           const isExpanded = expandedDomain === domain.id;
@@ -739,11 +765,11 @@ export function Navigation({ userRoles }: NavigationProps) {
                               {/* Contenu déplié */}
                               <div
                                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                                  isExpanded ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+                                  isExpanded ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'
                                 }`}
                               >
                                 <div className={`px-4 pb-4 pt-2 ${colors.bgLight}`}>
-                                  <div className="grid grid-cols-2 gap-3">
+                                  <div className="grid grid-cols-3 gap-3">
                                     {domain.subDomains.map((subDomain) => (
                                       <div key={subDomain.id} className="bg-white dark:bg-slate-800/80 rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-700/50">
                                         {/* Header sous-domaine */}
