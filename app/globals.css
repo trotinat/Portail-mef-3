@@ -4,18 +4,25 @@
 
 @layer base {
   :root {
-    /* Palette Proposition 3 - Navy/Gold institutionnel élégant */
-    --color-primary: 30 58 95;           /* navy-800 */
-    --color-primary-dark: 15 30 50;      /* navy-950 */
-    --color-primary-light: 59 93 140;    /* navy-600 */
+    /* ═══════════════════════════════════════════════════════════════════════════
+       MEF3 Professional Design System - Root Variables
+       Institutional Portal Theme System v2.0
+       ═══════════════════════════════════════════════════════════════════════════ */
     
-    --color-secondary: 180 140 50;       /* gold */
-    --color-accent: 212 175 55;          /* gold-light */
+    /* Legacy color values (RGB) */
+    --color-primary: 30 58 95;
+    --color-primary-dark: 15 30 50;
+    --color-primary-light: 59 93 140;
+    --color-secondary: 180 140 50;
+    --color-accent: 212 175 55;
 
     /* Dynamic theme variables (overridden by ThemeContext) */
     --primary: #1e3a5f;
+    --primary-hover: #152a45;
+    --primary-muted: #2d4a70;
     --secondary: #2a4a73;
     --accent: #d4af37;
+    --accent-soft: #f5ecd7;
     --background: #f8fafc;
     --foreground: #0f172a;
     --muted: #e2e8f0;
@@ -24,12 +31,13 @@
     --card: #ffffff;
     --card-foreground: #0f172a;
 
-    /* SEMANTIC COLOR VARIABLES - Professional Design System */
-    /* ACTION - Primary button, links */
+    /* ── ACTION COLORS ─────────────────────────────────────────────────────────── */
     --action-light: #1e3a5f;
     --action-hover: #152a45;
     --action-active: #0f1a30;
     --action-muted: #2d4a70;
+    --action-subtle-bg: rgba(30, 58, 95, 0.08);
+    --action-subtle-border: rgba(30, 58, 95, 0.2);
 
     /* SECONDARY - Alternative actions */
     --secondary-light: #4b7cb3;
@@ -87,45 +95,86 @@
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    
+    /* ── INTERACTION ─────────────────────────────────────────────────────────── */
+    --transition-fast: 150ms;
+    --transition-base: 200ms;
+    --transition-slow: 300ms;
+    --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════════
+     DARK MODE - Intentional, modern dark theme (not auto-inverted)
+     ═══════════════════════════════════════════════════════════════════════════ */
   .dark {
+    /* Core palette adjustments for dark */
     --background: #0a0f1a;
     --foreground: #f1f5f9;
     --muted: #1e293b;
     --border: #334155;
     --card: #1e293b;
     --card-foreground: #f1f5f9;
+    --accent-soft: rgba(212, 175, 55, 0.15);
 
-    /* DARK MODE - Semantic color overrides */
+    /* Action colors - brighter for dark mode visibility */
     --action-light: #4a7ab5;
-    --action-hover: #3a6299;
-    --action-active: #2a4a7f;
-    --action-muted: #2d4a70;
+    --action-hover: #5b8dc8;
+    --action-active: #6b9dd8;
+    --action-muted: #3d6a9c;
+    --action-subtle-bg: rgba(74, 122, 181, 0.15);
+    --action-subtle-border: rgba(74, 122, 181, 0.3);
 
+    /* Secondary */
     --secondary-light: #7ba3d0;
-    --secondary-hover: #6b93c0;
-    --secondary-active: #4a7ab5;
+    --secondary-hover: #8bb3e0;
+    --secondary-active: #6b93c0;
 
+    /* Text - adjusted for dark backgrounds */
     --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
     --text-invert: #0f172a;
 
-    --surface-subtle: #0f172a;
-    --surface-base: #1e293b;
-    --surface-hover: #334155;
-    --surface-active: #475569;
-    --surface-elevated: #0f172a;
-    --surface-overlay: rgba(30, 41, 59, 0.7);
+    /* Surfaces - layered elevation system */
+    --surface-subtle: #0a0f1a;
+    --surface-base: #111827;
+    --surface-hover: #1e293b;
+    --surface-active: #334155;
+    --surface-elevated: #1e293b;
+    --surface-overlay: rgba(15, 23, 42, 0.85);
 
-    --border-default: #334155;
-    --border-subtle: #1e293b;
-    --border-strong: #64748b;
+    /* Borders - subtle in dark mode */
+    --border-default: #1e293b;
+    --border-subtle: #0f172a;
+    --border-strong: #334155;
 
-    --shadow-sm: 0 1px 2px 0 rgba(30, 41, 59, 0.2);
-    --shadow-md: 0 4px 6px -1px rgba(30, 41, 59, 0.3), 0 2px 4px -2px rgba(30, 41, 59, 0.3);
-    --shadow-lg: 0 10px 15px -3px rgba(30, 41, 59, 0.3), 0 4px 6px -4px rgba(30, 41, 59, 0.3);
+    /* Shadows - glow effects for dark mode */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --shadow-lg: 0 10px 20px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-xl: 0 20px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    
+    /* Dark mode glow effects for primary elements */
+    --glow-primary: 0 0 20px rgba(74, 122, 181, 0.15);
+    --glow-accent: 0 0 20px rgba(212, 175, 55, 0.12);
+    
+    /* Status colors - softer for dark backgrounds */
+    --status-success-bg: rgba(34, 197, 94, 0.12);
+    --status-success-text: #4ade80;
+    --status-success-border: rgba(34, 197, 94, 0.25);
+    
+    --status-warning-bg: rgba(251, 191, 36, 0.12);
+    --status-warning-text: #fbbf24;
+    --status-warning-border: rgba(251, 191, 36, 0.25);
+    
+    --status-error-bg: rgba(248, 113, 113, 0.12);
+    --status-error-text: #f87171;
+    --status-error-border: rgba(248, 113, 113, 0.25);
+    
+    --status-info-bg: rgba(96, 165, 250, 0.12);
+    --status-info-text: #60a5fa;
+    --status-info-border: rgba(96, 165, 250, 0.25);
   }
 
   html {
@@ -175,28 +224,35 @@
 }
 
 @layer components {
-  /* Container - Proposition 3 */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     MODERN COMPONENT SYSTEM - Enhanced for Theme Consistency
+     ═══════════════════════════════════════════════════════════════════════════ */
+     
+  /* Container */
   .container-modern {
     @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Card classique élégante - UPDATED with semantic colors */
+  /* ── CARDS ─────────────────────────────────────────────────────────────────── */
   .glass-card {
-    @apply rounded-lg transition-shadow duration-200;
+    @apply rounded-xl;
     background-color: var(--surface-base);
     border: 1px solid var(--border-default);
     box-shadow: var(--shadow-md);
+    transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease;
   }
 
   .glass-card-solid {
-    @apply rounded-lg transition-shadow duration-200;
+    @apply rounded-xl;
     background-color: var(--surface-base);
     border: 1px solid var(--border-default);
     box-shadow: var(--shadow-sm);
+    transition: all 200ms ease;
   }
 
   .glass-card-solid:hover {
     box-shadow: var(--shadow-md);
+    border-color: var(--action-subtle-border);
   }
 
   .dark .glass-card,
@@ -204,29 +260,35 @@
     background-color: var(--surface-base);
     border-color: var(--border-default);
   }
+  
+  .dark .glass-card-solid:hover {
+    box-shadow: var(--shadow-md), var(--glow-primary);
+    border-color: var(--action-subtle-border);
+  }
 
-  /* Section classique - UPDATED */
+  /* Section */
   .section-modern {
-    @apply rounded-lg transition-shadow duration-200 p-5 sm:p-6;
+    @apply rounded-xl p-5 sm:p-6;
     background-color: var(--surface-base);
     border: 1px solid var(--border-default);
     box-shadow: var(--shadow-sm);
+    transition: all 200ms ease;
   }
 
   .section-modern:hover {
     box-shadow: var(--shadow-md);
   }
 
-  /* Boutons - Style classique navy/gold */
+  /* ── BUTTONS ───────────────────────────────────────────────────────────────── */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2
            h-10 px-4
            text-sm font-semibold leading-[1.4]
            rounded-lg
-           transition-[background-color,box-shadow,transform] duration-200
            disabled:opacity-50 disabled:cursor-not-allowed;
     background-color: var(--action-light);
     color: white;
+    transition: background-color 150ms ease, box-shadow 150ms ease, transform 100ms ease;
   }
 
   .btn-primary:hover {
@@ -362,8 +424,9 @@
   }
 
   .dark .badge-error {
-    background-color: rgba(153, 27, 27, 0.1);
-    color: var(--status-error-text-dark);
+    background-color: var(--status-error-bg);
+    color: var(--status-error-text);
+    border-color: var(--status-error-border);
   }
 
   .badge-info {
@@ -374,8 +437,9 @@
   }
 
   .dark .badge-info {
-    background-color: rgba(12, 74, 110, 0.1);
-    color: var(--status-info-text-dark);
+    background-color: var(--status-info-bg);
+    color: var(--status-info-text);
+    border-color: var(--status-info-border);
   }
 
   .badge-neutral {
@@ -386,21 +450,34 @@
 
   .badge-gold {
     @apply badge;
-    background-color: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fcd34d;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .dark .badge-gold {
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--accent);
+    border-color: rgba(212, 175, 55, 0.35);
   }
 
-  /* KPI Cards - Style classique - UPDATED */
+  /* ── KPI CARDS ─────────────────────────────────────────────────────────────── */
   .kpi-card {
-    @apply rounded-lg p-5 transition-all duration-200;
+    @apply rounded-xl p-5;
     background-color: var(--surface-base);
     border: 1px solid var(--border-default);
+    transition: all 200ms ease;
   }
 
   .kpi-card:hover {
-    border-color: var(--action-light);
+    border-color: var(--action-subtle-border);
     box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  
+  .dark .kpi-card:hover {
+    box-shadow: var(--shadow-md), var(--glow-primary);
   }
 
   .kpi-value {
@@ -413,26 +490,26 @@
     color: var(--text-secondary);
   }
 
-  /* Navigation - Style classique - UPDATED */
+  /* ── NAVIGATION ────────────────────────────────────────────────────────────── */
   .nav-item {
-    @apply flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium
-           rounded-lg transition-all duration-200;
+    @apply flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium rounded-lg;
     color: var(--text-secondary);
     background-color: transparent;
+    transition: all 150ms ease;
   }
 
   .nav-item:hover {
-    background-color: var(--surface-hover);
+    background-color: var(--action-subtle-bg);
     color: var(--action-light);
   }
 
   .nav-item:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px white, 0 0 0 5px var(--focus-ring);
+    box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--focus-ring);
   }
 
   .nav-item-active {
-    background-color: var(--surface-hover);
+    background-color: var(--action-subtle-bg);
     color: var(--action-light);
     font-weight: 600;
   }
@@ -592,6 +669,28 @@
   animation: scale-in 0.2s ease-out forwards;
 }
 
+/* Birthday celebration floating particles */
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-up {
+  animation: float-up 4s ease-out infinite;
+}
+
 /* Loading animation */
 @keyframes loading-spin {
   from {
@@ -702,15 +801,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-slate-800;
+  background-color: var(--surface-hover);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+  background-color: var(--border-strong);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-slate-500;
+  background-color: var(--text-muted);
 }
 
 /* Thin scrollbar variant for theme panel */
@@ -719,27 +819,29 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  background-color: var(--border-default);
+  border-radius: 9999px;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-slate-600;
+  background-color: var(--border-strong);
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background-color: transparent;
 }
 
-/* Focus global */
+/* Focus global - using theme variables */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  @apply outline-none ring-2 ring-primary-900/30 ring-offset-2;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--focus-ring);
 }
 
-/* Animations subtiles */
+/* Smooth scrolling */
 * {
   scroll-behavior: smooth;
 }
@@ -749,4 +851,139 @@ textarea:focus-visible {
   .no-print {
     display: none !important;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   MICRO-INTERACTIONS & THEME TRANSITIONS
+   Modern SaaS-quality interaction feedback
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Theme switch transition - smooth color changes */
+.theme-transition * {
+  transition: background-color 300ms ease, 
+              border-color 300ms ease, 
+              color 200ms ease,
+              box-shadow 300ms ease,
+              fill 200ms ease,
+              stroke 200ms ease !important;
+}
+
+/* Hover lift effect for interactive cards */
+.hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Button press feedback */
+.press-feedback:active {
+  transform: scale(0.98);
+}
+
+/* Subtle pulse for notifications */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+/* Glow effect for dark mode primary elements */
+@keyframes glow-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(74, 122, 181, 0.15);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(74, 122, 181, 0.25);
+  }
+}
+
+.dark .glow-primary {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-hover) 0%,
+    var(--surface-base) 50%,
+    var(--surface-hover) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Focus ring animation */
+@keyframes focus-ring-pulse {
+  0% { box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--focus-ring); }
+  50% { box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 6px var(--focus-ring), 0 0 0 8px rgba(30, 58, 95, 0.1); }
+  100% { box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--focus-ring); }
+}
+
+/* Smooth icon rotation on hover */
+.icon-rotate-hover {
+  transition: transform 300ms ease;
+}
+
+.group:hover .icon-rotate-hover {
+  transform: rotate(180deg);
+}
+
+/* Badge notification bounce */
+@keyframes badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.badge-animate {
+  animation: badge-bounce 0.3s ease;
+}
+
+/* Card selection indicator */
+.card-selected {
+  position: relative;
+}
+
+.card-selected::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--action-light);
+  pointer-events: none;
+}
+
+/* Dark mode specific enhancements */
+.dark {
+  /* Subtle texture overlay for depth */
+  --texture-overlay: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Interactive element glow on focus in dark mode */
+.dark button:focus-visible,
+.dark a:focus-visible,
+.dark input:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface-base), 
+              0 0 0 4px var(--action-light),
+              0 0 20px rgba(74, 122, 181, 0.2);
+}
+
+/* Smooth color transitions for theme-aware elements */
+[class*="text-slate"],
+[class*="bg-slate"],
+[class*="border-slate"],
+[class*="bg-white"],
+[class*="text-\\[\\#1e3a5f\\]"],
+[class*="bg-\\[\\#1e3a5f\\]"] {
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
 }

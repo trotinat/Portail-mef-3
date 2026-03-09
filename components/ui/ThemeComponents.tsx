@@ -1,230 +1,192 @@
 "use client";
 
 import React from "react";
-import { Check, Moon, Sun, LucideIcon } from "lucide-react";
+import { Check, Moon, Sun, Monitor, LucideIcon, Lightbulb } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// TOGGLE SWITCH - Reusable animated pill toggle
+// APPEARANCE MODE SELECTOR - Modern segmented control (Light | Dark | System)
 // ═══════════════════════════════════════════════════════════════════════════════
-interface ToggleSwitchProps {
-  checked: boolean;
-  onChange: () => void;
+type AppearanceMode = "light" | "dark" | "system";
+
+interface AppearanceModeSelectorProps {
+  mode: AppearanceMode;
+  onModeChange: (mode: AppearanceMode) => void;
+}
+
+export function AppearanceModeSelector({ mode, onModeChange }: AppearanceModeSelectorProps) {
+  const options: { id: AppearanceMode; label: string; icon: LucideIcon }[] = [
+    { id: "light", label: "Clair", icon: Sun },
+    { id: "dark", label: "Sombre", icon: Moon },
+    { id: "system", label: "Système", icon: Monitor },
+  ];
+
+  return (
+    <div className="p-1.5 bg-slate-100 rounded-xl border border-slate-200/80">
+      <div className="grid grid-cols-3 gap-1">
+        {options.map((option) => {
+          const isActive = mode === option.id;
+          const Icon = option.icon;
+          return (
+            <button
+              key={option.id}
+              onClick={() => onModeChange(option.id)}
+              className={`relative flex flex-col items-center gap-1.5 py-3.5 px-2 rounded-lg font-medium text-xs transition-all duration-200
+                ${isActive
+                  ? "bg-white text-[#1e3a5f] shadow-sm"
+                  : "text-slate-500 hover:text-slate-700 hover:bg-white/60"
+                }`}
+            >
+              <Icon className={`w-5 h-5 transition-all duration-200 ${isActive ? "scale-110 text-[#1e3a5f]" : ""}`} />
+              <span className="font-semibold">{option.label}</span>
+              {isActive && (
+                <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-6 h-1 rounded-full bg-[#1e3a5f]" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// MINI UI PREVIEW - Simulates portal appearance with theme colors
+// ═══════════════════════════════════════════════════════════════════════════════
+interface MiniUIPreviewProps {
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background?: string;
+    foreground?: string;
+  };
+  isDark?: boolean;
   size?: "sm" | "md" | "lg";
-  activeColor?: string;
-  inactiveColor?: string;
 }
 
-export function ToggleSwitch({
-  checked,
-  onChange,
-  size = "md",
-  activeColor = "bg-blue-500",
-  inactiveColor = "bg-slate-300 dark:bg-slate-600",
-}: ToggleSwitchProps) {
+export function MiniUIPreview({ colors, isDark = false, size = "md" }: MiniUIPreviewProps) {
   const sizes = {
-    sm: { track: "w-8 h-4", thumb: "w-3 h-3", translate: "translate-x-4" },
-    md: { track: "w-11 h-6", thumb: "w-5 h-5", translate: "translate-x-5" },
-    lg: { track: "w-14 h-7", thumb: "w-6 h-6", translate: "translate-x-7" },
+    sm: { wrapper: "h-14", sidebar: "w-3", header: "h-1.5", card: "h-2" },
+    md: { wrapper: "h-20", sidebar: "w-5", header: "h-2.5", card: "h-3" },
+    lg: { wrapper: "h-28", sidebar: "w-7", header: "h-3.5", card: "h-5" },
   };
-
   const s = sizes[size];
+  
+  const bg = isDark ? "#0f172a" : (colors.background || "#f8fafc");
+  const cardBg = isDark ? "#1e293b" : "#ffffff";
+  const borderColor = isDark ? "#334155" : "#e2e8f0";
 
   return (
-    <div
-      role="switch"
-      aria-checked={checked}
-      onClick={onChange}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onChange();
-        }
-      }}
-      tabIndex={0}
-      className={`relative ${s.track} rounded-full transition-colors duration-200 ease-in-out flex-shrink-0 cursor-pointer
-        ${checked ? activeColor : inactiveColor}`}
+    <div 
+      className={`${s.wrapper} w-full rounded-lg overflow-hidden border`}
+      style={{ backgroundColor: bg, borderColor }}
     >
-      <span
-        className={`absolute top-0.5 left-0.5 ${s.thumb} rounded-full bg-white shadow-md 
-          transition-transform duration-200 ease-in-out
-          ${checked ? s.translate : "translate-x-0"}`}
-      />
-    </div>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// DARK MODE CARD - Professional dark mode toggle card
-// ═══════════════════════════════════════════════════════════════════════════════
-interface DarkModeCardProps {
-  isDark: boolean;
-  onToggle: () => void;
-}
-
-export function DarkModeCard({ isDark, onToggle }: DarkModeCardProps) {
-  return (
-    <div
-      className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer group relative overflow-hidden
-        ${isDark
-          ? "border-blue-500/50 bg-gradient-to-r from-slate-800 via-slate-800/80 to-slate-900/80 shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30"
-          : "border-amber-300/50 bg-gradient-to-r from-amber-50 via-orange-50/80 to-yellow-50/60 hover:border-amber-400/60 hover:shadow-lg hover:shadow-amber-300/30"
-        }`}
-      onClick={onToggle}
-    >
-      {/* Animated background glow */}
-      <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl
-        ${isDark ? "bg-gradient-to-r from-blue-500/20 to-indigo-500/20" : "bg-gradient-to-r from-amber-400/20 to-orange-400/20"}`}
-      />
-      
-      {/* Icon container */}
-      <div
-        className={`relative w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:scale-110
-          ${isDark 
-            ? "bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-700 shadow-xl shadow-blue-500/40" 
-            : "bg-gradient-to-br from-amber-400 via-orange-400 to-yellow-500 shadow-xl shadow-amber-400/40"
-          }`}
-      >
-        {/* Inner glow effect */}
-        <div className={`absolute inset-0 opacity-50 animate-pulse
-          ${isDark ? "bg-blue-400" : "bg-amber-300"} blur-lg`} 
-          style={{ animationDuration: "2s" }}
-        />
-        {/* Shine overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent opacity-60" />
-        {isDark ? (
-          <Moon className="w-7 h-7 text-white relative z-10 drop-shadow-lg" />
-        ) : (
-          <Sun className="w-7 h-7 text-white relative z-10 drop-shadow-lg" />
-        )}
-      </div>
-
-      {/* Labels */}
-      <div className="flex-1 text-left relative z-10">
-        <p className={`font-bold text-base transition-colors
-          ${isDark ? "text-white" : "text-slate-800"}`}
+      <div className="h-full flex">
+        {/* Sidebar */}
+        <div 
+          className={`${s.sidebar} h-full flex-shrink-0 flex flex-col items-center pt-1 gap-1`}
+          style={{ backgroundColor: colors.primary }}
         >
-          {isDark ? "Mode Sombre" : "Mode Clair"}
-        </p>
-        <p className={`text-xs mt-1 transition-colors
-          ${isDark ? "text-slate-400" : "text-slate-600"}`}
-        >
-          {isDark ? "Interface optimisée pour la nuit" : "Interface lumineuse classique"}
-        </p>
-      </div>
-
-      {/* Toggle */}
-      <div className="relative z-10">
-        <ToggleSwitch
-          checked={isDark}
-          onChange={onToggle}
-          size="md"
-          activeColor="bg-blue-500 shadow-lg shadow-blue-500/50"
-          inactiveColor="bg-amber-400 shadow-lg shadow-amber-400/50"
-        />
+          <div className="w-1.5 h-1.5 rounded-sm opacity-80" style={{ backgroundColor: colors.accent }} />
+          <div className="w-1.5 h-1.5 rounded-sm opacity-50" style={{ backgroundColor: "#fff" }} />
+          <div className="w-1.5 h-1.5 rounded-sm opacity-50" style={{ backgroundColor: "#fff" }} />
+        </div>
+        
+        {/* Main content */}
+        <div className="flex-1 flex flex-col p-1 gap-0.5">
+          {/* Header */}
+          <div 
+            className={`${s.header} w-full rounded-sm flex items-center px-1 gap-0.5`}
+            style={{ backgroundColor: cardBg }}
+          >
+            <div className="w-1 h-1 rounded-full" style={{ backgroundColor: colors.primary }} />
+            <div className="flex-1 h-0.5 rounded-full bg-slate-200/60" />
+            <div className="w-1 h-1 rounded-full" style={{ backgroundColor: colors.accent }} />
+          </div>
+          
+          {/* Content area */}
+          <div className="flex-1 flex gap-0.5">
+            {/* Main cards */}
+            <div className="flex-1 space-y-0.5">
+              <div 
+                className={`${s.card} w-full rounded-sm`}
+                style={{ backgroundColor: colors.primary }}
+              />
+              <div className="flex gap-0.5">
+                <div className={`${s.card} flex-1 rounded-sm`} style={{ backgroundColor: cardBg }} />
+                <div className={`${s.card} flex-1 rounded-sm`} style={{ backgroundColor: cardBg }} />
+              </div>
+            </div>
+            {/* Side panel */}
+            <div className="w-1/4 space-y-0.5">
+              <div className={`${s.card} w-full rounded-sm`} style={{ backgroundColor: cardBg }} />
+              <div className={`${s.card} w-full rounded-sm`} style={{ backgroundColor: colors.accent, opacity: 0.7 }} />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// COLOR SWATCH - Individual color preview with tooltip
+// THEME PREVIEW CARD - Shows active theme with mini UI simulation
 // ═══════════════════════════════════════════════════════════════════════════════
-interface ColorSwatchProps {
-  color: string;
-  label?: string;
-  size?: "xs" | "sm" | "md" | "lg";
-  showBorder?: boolean;
-}
-
-export function ColorSwatch({ 
-  color, 
-  label, 
-  size = "sm", 
-  showBorder = true 
-}: ColorSwatchProps) {
-  const sizes = {
-    xs: "w-4 h-4 rounded",
-    sm: "w-5 h-5 rounded-md",
-    md: "w-7 h-7 rounded-lg",
-    lg: "w-9 h-9 rounded-xl",
-  };
-
-  return (
-    <div
-      className={`${sizes[size]} shadow-sm transition-transform hover:scale-110 cursor-default
-        ${showBorder ? "ring-1 ring-white/40 ring-inset" : ""}`}
-      style={{ backgroundColor: color }}
-      title={label || color}
-    />
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// PALETTE PREVIEW CARD - Shows active palette with all colors
-// ═══════════════════════════════════════════════════════════════════════════════
-interface PalettePreviewProps {
+interface ThemePreviewCardProps {
   name: string;
   description: string;
-  gradient: string;
   colors: {
     primary: string;
     secondary: string;
     accent: string;
     background: string;
     foreground: string;
-    muted: string;
-    border: string;
   };
+  isDark: boolean;
 }
 
-export function PalettePreview({ name, description, gradient, colors }: PalettePreviewProps) {
-  const colorLabels = [
-    { key: "primary", label: "Primaire" },
-    { key: "secondary", label: "Secondaire" },
-    { key: "accent", label: "Accent" },
-    { key: "background", label: "Fond" },
-    { key: "foreground", label: "Texte" },
-  ] as const;
-
+export function ThemePreviewCard({ name, description, colors, isDark }: ThemePreviewCardProps) {
   return (
-    <div className={`relative rounded-2xl bg-gradient-to-br ${gradient} p-6 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group`}>
-      {/* Animated decorative elements */}
-      <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:scale-110 transition-transform duration-700" />
-      <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl group-hover:scale-110 transition-transform duration-700" />
-      <div className="absolute top-1/2 left-1/2 w-48 h-48 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl animate-pulse" style={{ animationDuration: "4s" }} />
+    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      {/* Mini UI Preview */}
+      <div className="p-3 bg-gradient-to-b from-slate-50 to-slate-100/50 border-b border-slate-100">
+        <MiniUIPreview colors={colors} isDark={isDark} size="lg" />
+      </div>
       
-      <div className="relative z-10">
-        {/* Premium badge with pulse animation */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full mb-4 shadow-lg border border-white/30">
-          <div className="relative">
-            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-            <div className="absolute inset-0 w-2 h-2 bg-white rounded-full animate-ping" />
-          </div>
-          <span className="text-xs font-bold text-white/95 uppercase tracking-widest drop-shadow">Actif</span>
-        </div>
-
-        {/* Title with enhanced typography */}
-        <h3 className="text-xl font-bold text-white mb-2 drop-shadow-lg tracking-tight">{name}</h3>
-        <p className="text-sm text-white/80 mb-5 drop-shadow max-w-xs">{description}</p>
-
-        {/* Color swatches with enhanced layout */}
-        <div className="flex flex-wrap gap-3">
-          {colorLabels.map(({ key, label }) => (
-            <div key={key} className="flex flex-col items-center gap-1.5 group/swatch">
-              <div className="relative">
-                <ColorSwatch 
-                  color={colors[key]} 
-                  label={label} 
-                  size="md" 
-                />
-                {/* Swatch glow effect */}
-                <div className="absolute inset-0 rounded-lg opacity-0 group-hover/swatch:opacity-100 transition-opacity blur-md" 
-                  style={{ backgroundColor: colors[key] }}
-                />
-              </div>
-              <span className="text-[10px] text-white/70 font-semibold uppercase tracking-wide drop-shadow">{label}</span>
+      {/* Theme info */}
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="font-bold text-slate-900 truncate">{name}</h3>
+              <span className="flex-shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 rounded-full flex items-center gap-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Actif
+              </span>
             </div>
-          ))}
+            <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{description}</p>
+          </div>
+        </div>
+        
+        {/* Color palette row */}
+        <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+          <div className="flex items-center gap-1.5">
+            {[
+              { color: colors.primary, label: "P" },
+              { color: colors.secondary, label: "S" },
+              { color: colors.accent, label: "A" },
+            ].map((c, i) => (
+              <div key={i} className="flex flex-col items-center gap-1">
+                <div
+                  className="w-7 h-7 rounded-lg shadow-sm ring-1 ring-black/5"
+                  style={{ backgroundColor: c.color }}
+                />
+                <span className="text-[9px] text-slate-400 font-medium">{c.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex-1 h-px bg-slate-200" />
+          <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Palette</span>
         </div>
       </div>
     </div>
@@ -232,9 +194,50 @@ export function PalettePreview({ name, description, gradient, colors }: PaletteP
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// PALETTE OPTION CARD - Selectable palette in the grid
+// FILTER CHIPS - Modern pill-shaped category filters
 // ═══════════════════════════════════════════════════════════════════════════════
-interface PaletteOptionProps {
+interface FilterChip {
+  id: string;
+  label: string;
+  icon?: LucideIcon;
+  count?: number;
+}
+
+interface FilterChipsProps {
+  chips: FilterChip[];
+  activeChip: string;
+  onChipChange: (id: string) => void;
+}
+
+export function FilterChips({ chips, activeChip, onChipChange }: FilterChipsProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {chips.map((chip) => {
+        const isActive = chip.id === activeChip;
+        const Icon = chip.icon;
+        return (
+          <button
+            key={chip.id}
+            onClick={() => onChipChange(chip.id)}
+            className={`inline-flex items-center gap-1.5 pl-2.5 pr-3 py-2 rounded-full text-xs font-semibold transition-all duration-200
+              ${isActive
+                ? "bg-[#1e3a5f] text-white shadow-sm"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+              }`}
+          >
+            {Icon && <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white/80" : ""}`} />}
+            <span>{chip.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// THEME CARD - Interactive theme selection card with mini preview
+// ═══════════════════════════════════════════════════════════════════════════════
+interface ThemeCardProps {
   id: string;
   name: string;
   gradient: string;
@@ -244,111 +247,116 @@ interface PaletteOptionProps {
     accent: string;
   };
   isActive: boolean;
+  isDark: boolean;
   onClick: () => void;
 }
 
-export function PaletteOption({ id, name, gradient, colors, isActive, onClick }: PaletteOptionProps) {
+export function ThemeCard({ id, name, gradient, colors, isActive, isDark, onClick }: ThemeCardProps) {
   return (
     <button
       onClick={onClick}
-      className={`relative flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left transition-all duration-300 group overflow-hidden
+      className={`w-full text-left rounded-xl overflow-hidden transition-all duration-200 group
         ${isActive
-          ? "border-[color:var(--primary)] bg-[color:var(--primary)]/10 shadow-xl shadow-[color:var(--primary)]/20 scale-[1.02]"
-          : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:scale-[1.01] hover:shadow-lg"
+          ? "ring-2 ring-[#1e3a5f] shadow-md"
+          : "ring-1 ring-slate-200 hover:ring-slate-300 hover:shadow-sm"
         }`}
     >
-      {/* Active state background glow */}
-      {isActive && (
-        <div className="absolute inset-0 bg-gradient-to-br from-[color:var(--primary)]/5 via-transparent to-[color:var(--primary)]/5 animate-pulse" 
-          style={{ animationDuration: "3s" }}
-        />
-      )}
+      {/* Mini preview section */}
+      <div className={`p-2.5 transition-colors duration-200 ${isActive ? "bg-[#1e3a5f]/5" : "bg-slate-50 group-hover:bg-slate-100"}`}>
+        <MiniUIPreview colors={colors} isDark={isDark} size="sm" />
+      </div>
       
-      {/* Gradient preview with enhanced effects */}
-      <div className={`relative w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} flex-shrink-0 shadow-lg overflow-hidden group-hover:shadow-xl transition-all duration-300 group-hover:scale-105`}>
-        {/* Shine effect on hover */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        {/* Animated glow */}
-        <div className={`absolute -inset-1 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-50 blur-xl transition-opacity duration-300`} />
-      </div>
-
-      {/* Info */}
-      <div className="flex-1 min-w-0 relative z-10">
-        <p className={`text-sm font-bold truncate transition-colors mb-2
-          ${isActive 
-            ? "text-[color:var(--primary)]" 
-            : "text-slate-700 dark:text-slate-200 group-hover:text-[color:var(--primary)]"
-          }`}
-        >
-          {name}
-        </p>
-        <div className="flex gap-2">
-          <ColorSwatch color={colors.primary} size="sm" />
-          <ColorSwatch color={colors.secondary} size="sm" />
-          <ColorSwatch color={colors.accent} size="sm" />
+      {/* Card footer */}
+      <div className="px-3 py-2.5 bg-white flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`text-sm font-semibold truncate transition-colors ${isActive ? "text-[#1e3a5f]" : "text-slate-700"}`}>
+            {name}
+          </span>
         </div>
-      </div>
-
-      {/* Selection indicator with animation */}
-      <div
-        className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 relative z-10
-          ${isActive 
-            ? "bg-[color:var(--primary)] scale-100 shadow-lg shadow-[color:var(--primary)]/40" 
-            : "bg-slate-200 dark:bg-slate-700 scale-75 opacity-0 group-hover:opacity-100 group-hover:scale-90"
-          }`}
-      >
-        {isActive && (
-          <div className="absolute inset-0 rounded-full bg-[color:var(--primary)] animate-ping opacity-75" />
-        )}
-        <Check className={`w-4 h-4 transition-all relative z-10
-          ${isActive ? "text-white" : "text-slate-400 dark:text-slate-500"}`} 
-        />
+        <div className="flex items-center gap-2 flex-shrink-0">
+          {/* Color dots */}
+          <div className="flex -space-x-1">
+            {[colors.primary, colors.secondary, colors.accent].map((color, i) => (
+              <div
+                key={i}
+                className="w-3.5 h-3.5 rounded-full ring-2 ring-white"
+                style={{ backgroundColor: color }}
+              />
+            ))}
+          </div>
+          {/* Check indicator */}
+          <div
+            className={`w-5 h-5 rounded-full flex items-center justify-center transition-all duration-200
+              ${isActive
+                ? "bg-[#1e3a5f]"
+                : "bg-slate-100 opacity-0 group-hover:opacity-100"
+              }`}
+          >
+            <Check className={`w-3 h-3 ${isActive ? "text-white" : "text-slate-400"}`} />
+          </div>
+        </div>
       </div>
     </button>
   );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// SECTION HEADER - Reusable section title with optional badge
+// SECTION HEADER - Clean section separation with better hierarchy
 // ═══════════════════════════════════════════════════════════════════════════════
 interface SectionHeaderProps {
   title: string;
   badge?: string | number;
   icon?: LucideIcon;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
 }
 
-export function ThemeSectionHeader({ title, badge, icon: Icon }: SectionHeaderProps) {
+export function SectionHeader({ title, badge, icon: Icon, action }: SectionHeaderProps) {
   return (
-    <div className="flex items-center gap-2 mb-3">
-      {Icon && (
-        <Icon className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-      )}
-      <h3 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-        {title}
-      </h3>
-      {badge !== undefined && (
-        <span className="px-1.5 py-0.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 rounded-full">
-          {badge}
-        </span>
+    <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center gap-2">
+        {Icon && (
+          <div className="w-6 h-6 rounded-md bg-slate-100 flex items-center justify-center">
+            <Icon className="w-3.5 h-3.5 text-slate-500" />
+          </div>
+        )}
+        <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
+        {badge !== undefined && (
+          <span className="px-2 py-0.5 text-[10px] font-bold text-slate-500 bg-slate-100 rounded-full">
+            {badge}
+          </span>
+        )}
+      </div>
+      {action && (
+        <button
+          onClick={action.onClick}
+          className="text-xs font-medium text-[#1e3a5f] hover:text-[#2a4a73] hover:underline transition-colors"
+        >
+          {action.label}
+        </button>
       )}
     </div>
   );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// INFO CARD - Tip/note card at bottom
+// TIP CARD - Information/tip display with icon
 // ═══════════════════════════════════════════════════════════════════════════════
-interface InfoCardProps {
-  icon: LucideIcon;
+interface TipCardProps {
+  icon?: LucideIcon;
   iconColor?: string;
   children: React.ReactNode;
 }
 
-export function InfoCard({ icon: Icon, iconColor = "text-amber-500", children }: InfoCardProps) {
+export function TipCard({ icon: Icon = Lightbulb, iconColor = "text-amber-600", children }: TipCardProps) {
   return (
-    <div className="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 flex gap-3">
-      <Icon className={`w-4 h-4 ${iconColor} flex-shrink-0 mt-0.5`} />
-      <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+    <div className="flex gap-3 p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-amber-50/50 border border-amber-200/60">
+      <div className="w-6 h-6 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+        <Icon className={`w-3.5 h-3.5 ${iconColor}`} />
+      </div>
+      <div className="flex-1 text-xs text-amber-900/80 leading-relaxed">
         {children}
       </div>
     </div>
@@ -356,43 +364,28 @@ export function InfoCard({ icon: Icon, iconColor = "text-amber-500", children }:
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// CATEGORY TABS - For organizing palettes by category
+// LEGACY EXPORTS - Backward compatibility aliases
 // ═══════════════════════════════════════════════════════════════════════════════
-interface CategoryTab {
-  id: string;
-  label: string;
-  icon?: LucideIcon;
+
+// DarkModeCard - now wraps AppearanceModeSelector for backward compatibility
+interface DarkModeCardProps {
+  isDark: boolean;
+  onToggle: () => void;
 }
 
-interface CategoryTabsProps {
-  tabs: CategoryTab[];
-  activeTab: string;
-  onTabChange: (id: string) => void;
+export function DarkModeCard({ isDark, onToggle }: DarkModeCardProps) {
+  const mode: AppearanceMode = isDark ? "dark" : "light";
+  const handleModeChange = (newMode: AppearanceMode) => {
+    if ((newMode === "dark" && !isDark) || (newMode === "light" && isDark)) {
+      onToggle();
+    }
+  };
+  return <AppearanceModeSelector mode={mode} onModeChange={handleModeChange} />;
 }
 
-export function CategoryTabs({ tabs, activeTab, onTabChange }: CategoryTabsProps) {
-  return (
-    <div className="flex gap-1.5 p-1.5 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-slate-200/50 dark:border-slate-700/50 shadow-inner">
-      {tabs.map((tab) => {
-        const isActive = tab.id === activeTab;
-        return (
-          <button
-            key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 relative overflow-hidden group
-              ${isActive
-                ? "bg-white dark:bg-slate-700 text-[color:var(--primary)] shadow-lg scale-105"
-                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-700/50"
-              }`}
-          >
-            {isActive && (
-              <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--primary)]/5 via-transparent to-[color:var(--primary)]/5" />
-            )}
-            {tab.icon && <tab.icon className={`w-4 h-4 transition-transform ${isActive ? "scale-110" : "group-hover:scale-110"}`} />}
-            <span className="relative z-10">{tab.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
+// Aliases for renamed components
+export { ThemePreviewCard as PalettePreview };
+export { ThemeCard as PaletteOption };
+export { SectionHeader as ThemeSectionHeader };
+export { TipCard as InfoCard };
+export { FilterChips as CategoryTabs };

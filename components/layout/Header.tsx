@@ -32,11 +32,13 @@ import {
   Info,
   X,
   Palette,
+  Upload,
 } from "lucide-react";
 import { User as UserType } from "@/types";
 import { useRoles } from "@/context/RoleContext";
 import { getUserInitials } from "@/lib/auth";
 import { ThemePanel } from "@/components/layout/ThemePanel";
+import { BannerManager } from "@/components/layout/BannerManager";
 
 interface HeaderProps {
   user: UserType;
@@ -49,6 +51,8 @@ export function Header({ user }: HeaderProps) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showRoleSelector, setShowRoleSelector] = useState(false);
   const [showThemePanel, setShowThemePanel] = useState(false);
+  const [showBannerPanel, setShowBannerPanel] = useState(false);
+  const [now, setNow] = useState(() => new Date());
   const { selectedRoles, toggleRole } = useRoles();
 
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -70,6 +74,14 @@ export function Header({ user }: HeaderProps) {
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNow(new Date());
+    }, 1000);
+
+    return () => clearInterval(timer);
   }, []);
 
   // Notifications mock
@@ -122,19 +134,27 @@ export function Header({ user }: HeaderProps) {
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-9 text-xs">
             <div className="flex items-center gap-4 text-white/90">
-              <span className="font-medium">🇲🇦 Royaume du Maroc</span>
+              <span className="font-medium">Royaume du Maroc</span>
               <span className="hidden sm:inline text-white/40">|</span>
               <span className="hidden sm:inline text-white/80">Ministère de l'Économie et des Finances</span>
             </div>
             <div className="flex items-center gap-4 text-amber-300/90">
               <span className="hidden md:flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                {new Date().toLocaleDateString("fr-FR", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
+                <span className="text-xs" suppressHydrationWarning>
+                  {now.toLocaleDateString("fr-FR", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                  {" • "}
+                  {now.toLocaleTimeString("fr-FR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                  })}
+                </span>
               </span>
             </div>
           </div>
@@ -286,6 +306,15 @@ export function Header({ user }: HeaderProps) {
               title="Paramètres du thème"
             >
               <Palette className="w-5 h-5" />
+            </button>
+
+            {/* Bannières */}
+            <button
+              onClick={() => setShowBannerPanel(true)}
+              className="hidden sm:flex p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
+              title="Gérer les bannières"
+            >
+              <Upload className="w-5 h-5" />
             </button>
 
             {/* Aide */}
@@ -540,6 +569,7 @@ export function Header({ user }: HeaderProps) {
       )}
 
       <ThemePanel open={showThemePanel} onClose={() => setShowThemePanel(false)} />
+      <BannerManager open={showBannerPanel} onClose={() => setShowBannerPanel(false)} />
     </header>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Navigation } from "@/components/layout/Navigation";
@@ -23,9 +23,8 @@ import {
   Building2,
   MapPin,
   Mail,
-  Phone,
   BookOpen,
-  Smartphone,
+  Star,
 } from "lucide-react";
 import { mockAgents, entites, filterAgents, sortAgents } from "@/lib/mockAgents";
 import { Agent } from "@/types/agent";
@@ -38,6 +37,7 @@ export default function AnnuairePage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedEntite, setSelectedEntite] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [favoriteAgentIds, setFavoriteAgentIds] = useState<string[]>([]);
 
   // États pour le tri
   const [sortField, setSortField] = useState<string>("nomComplet");
@@ -49,9 +49,25 @@ export default function AnnuairePage() {
 
   // État pour le mode d'affichage
   const [viewMode, setViewMode] = useState<"table" | "cards">("cards");
+  const demoFavoriteAgentIds = ["1", "2", "3"];
 
-  // Filtrage et tri des données
-  const filteredAgents = useMemo(() => {
+  const hasSearch = searchTerm.trim().length > 0;
+
+  useEffect(() => {
+    const stored = localStorage.getItem("annuaire_favorite_agents");
+    if (stored) {
+      setFavoriteAgentIds(JSON.parse(stored));
+      return;
+    }
+
+    setFavoriteAgentIds(demoFavoriteAgentIds);
+    localStorage.setItem("annuaire_favorite_agents", JSON.stringify(demoFavoriteAgentIds));
+  }, []);
+
+  // Filtrage et tri des données selon la recherche
+  const searchedAgents = useMemo(() => {
+    if (!hasSearch) return [];
+
     const filtered = filterAgents(mockAgents, {
       search: searchTerm,
       entite: selectedEntite,
@@ -59,7 +75,28 @@ export default function AnnuairePage() {
       situationFamiliale: "",
     });
     return sortAgents(filtered, sortField, sortOrder);
-  }, [searchTerm, selectedEntite, sortField, sortOrder]);
+  }, [hasSearch, searchTerm, selectedEntite, sortField, sortOrder]);
+
+  // Affichage des favoris sans recherche
+  const favoriteAgents = useMemo(() => {
+    const favoriteSet = new Set(favoriteAgentIds);
+    const activeFavorites = mockAgents.filter(
+      (agent) =>
+        agent.statut === "Actif" &&
+        favoriteSet.has(agent.id) &&
+        (!selectedEntite || agent.entite === selectedEntite)
+    );
+
+    return sortAgents(activeFavorites, sortField, sortOrder);
+  }, [favoriteAgentIds, selectedEntite, sortField, sortOrder]);
+
+  // Affichage final:
+  // - Sans recherche: uniquement les favoris
+  // - Avec recherche: résultats de recherche
+  const filteredAgents = useMemo(() => {
+    if (hasSearch) return searchedAgents;
+    return favoriteAgents;
+  }, [hasSearch, searchedAgents, favoriteAgents]);
 
   // Pagination
   const totalPages = Math.ceil(filteredAgents.length / itemsPerPage);
@@ -87,6 +124,16 @@ export default function AnnuairePage() {
   const resetFilters = () => {
     setSearchTerm("");
     setSelectedEntite("");
+  };
+
+  const toggleFavorite = (agentId: string) => {
+    setFavoriteAgentIds((prev) => {
+      const updated = prev.includes(agentId)
+        ? prev.filter((id) => id !== agentId)
+        : [...prev, agentId];
+      localStorage.setItem("annuaire_favorite_agents", JSON.stringify(updated));
+      return updated;
+    });
   };
 
   // Composant pour l'indicateur de tri
@@ -288,13 +335,13 @@ export default function AnnuairePage() {
                           Entité / Service <SortIndicator field="entite" />
                         </th>
                         <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
-                          Téléphone
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                           Email
                         </th>
                         <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                           Ville
+                        </th>
+                        <th className="px-4 py-3 text-center text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                          Favori
                         </th>
                       </tr>
                     </thead>
@@ -325,28 +372,6 @@ export default function AnnuairePage() {
                             </div>
                           </td>
                           <td className="px-4 py-3.5">
-                            <div className="space-y-1">
-                              {agent.coordonneesProfessionnelles.telephone && (
-                                <a
-                                  href={`tel:${agent.coordonneesProfessionnelles.telephone}`}
-                                  className="text-sm text-slate-600 dark:text-slate-300 hover:text-[var(--action-light)] flex items-center gap-1"
-                                >
-                                  <Phone className="w-3.5 h-3.5 text-slate-400" />
-                                  {agent.coordonneesProfessionnelles.telephone}
-                                </a>
-                              )}
-                              {agent.coordonneesProfessionnelles.gsm && (
-                                <a
-                                  href={`tel:${agent.coordonneesProfessionnelles.gsm}`}
-                                  className="text-sm text-slate-600 dark:text-slate-300 hover:text-[var(--action-light)] flex items-center gap-1"
-                                >
-                                  <Smartphone className="w-3.5 h-3.5 text-slate-400" />
-                                  {agent.coordonneesProfessionnelles.gsm}
-                                </a>
-                              )}
-                            </div>
-                          </td>
-                          <td className="px-4 py-3.5">
                             <a
                               href={`mailto:${agent.coordonneesProfessionnelles.email}`}
                               className="text-sm text-[var(--action-light)] hover:underline flex items-center gap-1"
@@ -360,6 +385,17 @@ export default function AnnuairePage() {
                               <MapPin className="w-3.5 h-3.5 text-slate-400" />
                               {agent.ville}
                             </div>
+                          </td>
+                          <td className="px-4 py-3.5 text-center">
+                            <button
+                              onClick={() => toggleFavorite(agent.id)}
+                              className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                              title={favoriteAgentIds.includes(agent.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
+                            >
+                              <Star
+                                className={`w-4 h-4 ${favoriteAgentIds.includes(agent.id) ? "fill-amber-400 text-amber-500" : "text-slate-400"}`}
+                              />
+                            </button>
                           </td>
                         </tr>
                       ))}
@@ -473,25 +509,6 @@ export default function AnnuairePage() {
                         <span className="truncate">{agent.coordonneesProfessionnelles.email}</span>
                       </a>
 
-                      {agent.coordonneesProfessionnelles.telephone && (
-                        <a
-                          href={`tel:${agent.coordonneesProfessionnelles.telephone}`}
-                          className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-[var(--action-light)]"
-                        >
-                          <Phone className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                          <span>{agent.coordonneesProfessionnelles.telephone}</span>
-                        </a>
-                      )}
-
-                      {agent.coordonneesProfessionnelles.gsm && (
-                        <a
-                          href={`tel:${agent.coordonneesProfessionnelles.gsm}`}
-                          className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-[var(--action-light)]"
-                        >
-                          <Smartphone className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                          <span>{agent.coordonneesProfessionnelles.gsm}</span>
-                        </a>
-                      )}
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-[var(--border-default)] dark:border-slate-700 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -499,20 +516,42 @@ export default function AnnuairePage() {
                         <MapPin className="w-3 h-3" />
                         {agent.ville}
                       </span>
-                      <span className="truncate max-w-[120px]">{agent.informationsAdministratives.service}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="truncate max-w-[120px]">{agent.informationsAdministratives.service}</span>
+                        <button
+                          onClick={() => toggleFavorite(agent.id)}
+                          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                          title={favoriteAgentIds.includes(agent.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
+                        >
+                          <Star
+                            className={`w-4 h-4 ${favoriteAgentIds.includes(agent.id) ? "fill-amber-400 text-amber-500" : "text-slate-400"}`}
+                          />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             )}
 
+            {/* Message d'état */}
+            {!hasSearch && filteredAgents.length === 0 && (
+              <div className="bg-white dark:bg-slate-800 rounded-xl border border-[var(--border-default)] dark:border-slate-700 p-12 text-center">
+                <Star className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">Aucun favori</h3>
+                <p className="text-slate-500 dark:text-slate-400 mb-4">
+                  Ajoutez des contacts en favoris après une recherche pour les retrouver ici.
+                </p>
+              </div>
+            )}
+
             {/* Message si aucun résultat */}
-            {filteredAgents.length === 0 && (
+            {hasSearch && filteredAgents.length === 0 && (
               <div className="bg-white dark:bg-slate-800 rounded-xl border border-[var(--border-default)] dark:border-slate-700 p-12 text-center">
                 <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">Aucun contact trouvé</h3>
                 <p className="text-slate-500 dark:text-slate-400 mb-4">
-                  Aucun contact ne correspond aux critères de recherche actuels.
+                  Aucun contact ne correspond à votre recherche actuelle.
                 </p>
                 <button
                   onClick={resetFilters}

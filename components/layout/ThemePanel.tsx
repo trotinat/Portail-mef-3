@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { X, RefreshCw, Palette, Sparkles, Building2, Leaf, Zap, Crown } from "lucide-react";
+import { X, RefreshCw, Palette, Sparkles, Building2, Leaf, Zap, Crown, LayoutGrid } from "lucide-react";
 import { useTheme, colorPalettes, paletteCategories, PaletteCategory } from "@/context/ThemeContext";
 import {
-  DarkModeCard,
-  PalettePreview,
-  PaletteOption,
-  ThemeSectionHeader,
-  InfoCard,
-  CategoryTabs,
+  AppearanceModeSelector,
+  ThemePreviewCard,
+  ThemeCard,
+  SectionHeader,
+  TipCard,
+  FilterChips,
 } from "@/components/ui/ThemeComponents";
 
 interface ThemePanelProps {
@@ -50,8 +50,8 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
   }, [currentPalette, isDark]);
 
   // Category tabs configuration
-  const tabs = useMemo(() => [
-    { id: "all" as const, label: "Tous", icon: Palette },
+  const categoryChips = useMemo(() => [
+    { id: "all" as const, label: "Tous", icon: LayoutGrid },
     ...paletteCategories.map((cat) => ({
       id: cat.id,
       label: cat.label,
@@ -59,63 +59,54 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
     })),
   ], []);
 
+  // Appearance mode for the selector
+  const appearanceMode = isDark ? "dark" : "light";
+  const handleAppearanceModeChange = (mode: "light" | "dark" | "system") => {
+    if ((mode === "dark" && !isDark) || (mode === "light" && isDark)) {
+      toggleDarkMode();
+    }
+    // Note: "system" mode would need additional implementation
+  };
+
   return (
     <>
       {/* Backdrop */}
-      {open && (
-        <div
-          className="fixed inset-0 z-[70] bg-gradient-to-br from-black/50 via-slate-900/40 to-black/50 backdrop-blur-md transition-all duration-500 animate-fade-in"
-          onClick={onClose}
-          aria-hidden="true"
-        />
-      )}
+      <div
+        className={`fixed inset-0 z-[70] bg-black/40 transition-opacity duration-300 ease-out ${
+          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
       {/* Slide-in drawer */}
       <aside
-        className={`fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[75] 
-          bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl border-l border-slate-200/50 dark:border-slate-700/50
-          flex flex-col transition-all duration-500 ease-out
-          ${open ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+        className={`fixed top-0 right-0 h-full w-[400px] max-w-[95vw] z-[75] 
+          bg-white border-l border-slate-200 shadow-xl
+          flex flex-col will-change-transform
+          transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+          ${open ? "translate-x-0 opacity-100 pointer-events-auto" : "translate-x-[105%] opacity-0 pointer-events-none"}`}
         aria-label="Paramètres du thème"
+        aria-hidden={!open}
       >
         {/* ═══════════ HEADER ═══════════ */}
-        <div className="relative flex items-center justify-between px-6 py-5 border-b border-slate-200/80 dark:border-slate-700/80 flex-shrink-0 overflow-hidden">
-          {/* Gradient background with animation */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-800/50 dark:via-slate-800/30 dark:to-slate-900/50 opacity-80" />
-          <div 
-            className={`absolute inset-0 bg-gradient-to-r opacity-20 dark:opacity-30 animate-pulse ${
-              currentPalette?.gradient ?? "from-[#1e3a5f] via-[#2a4a73] to-[#d4af37]"
-            }`} 
-            style={{ animationDuration: "3s" }}
-          />
-          
-          <div className="relative flex items-center gap-3 z-10">
-            {/* Premium animated gradient icon with glow */}
-            <div
-              className={`relative p-3 rounded-2xl bg-gradient-to-br ${
-                currentPalette?.gradient ?? "from-[#1e3a5f] via-[#2a4a73] to-[#d4af37]"
-              } text-white shadow-xl overflow-hidden group`}
-            >
-              {/* Inner shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              {/* Glow effect */}
-              <div className={`absolute -inset-1 bg-gradient-to-br ${
-                currentPalette?.gradient ?? "from-[#1e3a5f] to-[#d4af37]"
-              } opacity-50 blur-lg group-hover:opacity-75 transition-opacity duration-300`} />
-              <Palette className="w-6 h-6 relative z-10 transform group-hover:scale-110 transition-transform duration-300" />
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50 flex-shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#1e3a5f] flex items-center justify-center shadow-md">
+              <Palette className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-tight bg-clip-text">
+              <h2 className="text-base font-bold text-slate-900 leading-tight">
                 Personnalisation
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Thème & Apparence
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="relative z-10 p-2.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50 backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
             aria-label="Fermer"
           >
             <X className="w-5 h-5" />
@@ -123,46 +114,53 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
         </div>
 
         {/* ═══════════ SCROLLABLE CONTENT ═══════════ */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-7 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6 scrollbar-thin">
           
-          {/* Dark Mode Toggle */}
-          <section className="animate-slide-down" style={{ animationDelay: "0.1s" }}>
-            <ThemeSectionHeader title="Mode d'affichage" />
-            <DarkModeCard isDark={isDark} onToggle={toggleDarkMode} />
+          {/* Appearance Mode Selector */}
+          <section>
+            <SectionHeader title="Mode d'affichage" />
+            <AppearanceModeSelector 
+              mode={appearanceMode as "light" | "dark" | "system"} 
+              onModeChange={handleAppearanceModeChange} 
+            />
           </section>
 
           {/* Active Palette Preview */}
           {currentPalette && currentColors && (
-            <section className="animate-slide-down" style={{ animationDelay: "0.2s" }}>
-              <ThemeSectionHeader title="Thème actif" />
-              <PalettePreview
+            <section>
+              <SectionHeader title="Thème actif" />
+              <ThemePreviewCard
                 name={currentPalette.name}
                 description={currentPalette.description}
-                gradient={currentPalette.gradient}
-                colors={currentColors}
+                colors={{
+                  ...currentColors,
+                  background: isDark ? "#0f172a" : "#f8fafc",
+                  foreground: isDark ? "#f8fafc" : "#0f172a",
+                }}
+                isDark={isDark}
               />
             </section>
           )}
 
           {/* Category Filter */}
-          <section className="animate-slide-down" style={{ animationDelay: "0.3s" }}>
-            <ThemeSectionHeader 
+          <section>
+            <SectionHeader 
               title="Palettes disponibles" 
               badge={filteredPalettes.length} 
             />
-            <CategoryTabs
-              tabs={tabs}
-              activeTab={activeCategory}
-              onTabChange={(id) => setActiveCategory(id as PaletteCategory | "all")}
+            <FilterChips
+              chips={categoryChips}
+              activeChip={activeCategory}
+              onChipChange={(id) => setActiveCategory(id as PaletteCategory | "all")}
             />
           </section>
 
           {/* Palette Grid */}
-          <section className="space-y-3 animate-slide-down" style={{ animationDelay: "0.4s" }}>
+          <section className="grid grid-cols-2 gap-3">
             {filteredPalettes.map((palette) => {
               const colors = isDark ? palette.colors.dark : palette.colors.light;
               return (
-                <PaletteOption
+                <ThemeCard
                   key={palette.id}
                   id={palette.id}
                   name={palette.name}
@@ -173,6 +171,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
                     accent: colors.accent,
                   }}
                   isActive={palette.id === selectedPalette}
+                  isDark={isDark}
                   onClick={() => applyTheme(palette.id)}
                 />
               );
@@ -180,33 +179,20 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
           </section>
 
           {/* Info Note */}
-          <InfoCard icon={Sparkles} iconColor="text-amber-500">
-            <p className="text-sm">
-              <strong className="font-semibold">Astuce:</strong> Les thèmes s'appliquent instantanément et sont 
-              mémorisés automatiquement. Combinez thèmes clairs et sombres pour une 
-              expérience optimale.
-            </p>
-          </InfoCard>
+          <TipCard icon={Sparkles} iconColor="text-amber-500">
+            <strong className="font-semibold text-amber-800">Astuce:</strong> Les thèmes s'appliquent instantanément et sont 
+            mémorisés automatiquement.
+          </TipCard>
         </div>
 
         {/* ═══════════ FOOTER ═══════════ */}
-        <div className="relative flex-shrink-0 px-6 py-5 border-t border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
-          {/* Premium gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-800/50 dark:via-slate-800/30 dark:to-slate-900/50 opacity-80" />
-          <div 
-            className={`absolute inset-0 bg-gradient-to-l opacity-10 dark:opacity-20 ${
-              currentPalette?.gradient ?? "from-[#1e3a5f] to-[#d4af37]"
-            }`}
-          />
-          
+        <div className="flex-shrink-0 px-5 py-4 border-t border-slate-200 bg-slate-50">
           <button
             onClick={resetTheme}
-            className="relative w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-xl text-sm font-semibold
-              text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm
-              border-2 border-slate-300/50 dark:border-slate-600/50
-              hover:bg-white dark:hover:bg-slate-700 hover:border-slate-400 dark:hover:border-slate-500
-              hover:shadow-lg hover:scale-[1.02]
-              active:scale-[0.98] transition-all duration-300 group z-10"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold
+              text-slate-600 bg-white border border-slate-200
+              hover:bg-slate-50 hover:border-slate-300 hover:text-slate-700
+              active:scale-[0.98] transition-all duration-200 group"
           >
             <RefreshCw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
             Réinitialiser par défaut

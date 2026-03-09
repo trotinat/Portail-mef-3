@@ -31,9 +31,9 @@ export default function Loading() {
           <h1 className="mt-2 text-lg sm:text-xl font-semibold text-[#1e3a5f]">
             Chargement en cours
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          {/* <p className="mt-1 text-sm text-slate-500">
             Preparation des services institutionnels
-          </p>
+          </p> */}
         </div>
         <div className="w-48 sm:w-56 h-1.5 rounded-full bg-slate-200/60 overflow-hidden">
           <div className="h-full w-1/2 loading-shimmer" />

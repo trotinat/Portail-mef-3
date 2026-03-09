@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { RoleProvider } from "@/context/RoleContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { BannerProvider } from "@/context/BannerContext";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
@@ -36,15 +37,18 @@ export default function RootLayout({
 }) {
   // ThemeProvider gère les palettes de couleurs institutionnelles et l'accessibilité (contraste WCAG 2.1 AA).
   // RoleProvider simule actuellement les rôles multi-niveaux (fonctionnaire/manager/gestionnaire).
+  // BannerProvider gère les bannières configurables du portail.
   // TODO: Intégrer l'authentification SSO avec rôles extraits depuis SAP ECC via API REST sécurisée (JWT + RBAC).
   return (
     <html lang="fr" className={inter.variable}>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen">
         <ThemeProvider>
-          <RoleProvider>
-            {children}
-            <Analytics />
-          </RoleProvider>
+          <BannerProvider>
+            <RoleProvider>
+              {children}
+              <Analytics />
+            </RoleProvider>
+          </BannerProvider>
         </ThemeProvider>
       </body>
     </html>

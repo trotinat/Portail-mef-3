@@ -12,7 +12,7 @@ export const mockAgents: Agent[] = [
     lieuNaissance: "VILLE EXEMPLE",
     situationFamiliale: "Marié(e)",
     nombreEnfants: 2,
-    photo: "/api/placeholder/120/150",
+    photo: "https://randomuser.me/api/portraits/men/32.jpg",
     statut: "Actif",
     entite: "DAAG",
     ville: "Ville Exemple",
@@ -27,7 +27,7 @@ export const mockAgents: Agent[] = [
       telephone: "0500-000000",
       gsm: "0600000000",
       fax: "0500-000001",
-      email: "demo.utilisateur@example.gov",
+      email: "demo.utilisateur@finances.gov.ma",
       adresseAdministrative: "Avenue Administrative 10000 Ville Exemple"
     },
     coordonneesBancaires: {
@@ -75,7 +75,7 @@ export const mockAgents: Agent[] = [
     coordonneesProfessionnelles: {
       telephone: "0500-111111",
       gsm: "0611111111",
-      email: "amina.exemplaire@example.gov",
+      email: "amina.exemplaire@finances.gov.ma",
       adresseAdministrative: "Boulevard Central, Ville Alpha 20000"
     },
     coordonneesBancaires: {
@@ -124,7 +124,7 @@ export const mockAgents: Agent[] = [
       telephone: "0500-222222",
       gsm: "0622222222",
       fax: "0500-222223",
-      email: "karim.modele@example.gov",
+      email: "karim.modele@finances.gov.ma",
       adresseAdministrative: "Avenue Principale, Ville Beta 30000"
     },
     coordonneesBancaires: {
@@ -172,7 +172,7 @@ export const mockAgents: Agent[] = [
     coordonneesProfessionnelles: {
       telephone: "0500-333333",
       gsm: "0633333333",
-      email: "nadia.specimen@example.gov",
+      email: "nadia.specimen@finances.gov.ma",
       adresseAdministrative: "Avenue du Port, Ville Gamma 40000"
     },
     coordonneesBancaires: {
@@ -221,7 +221,7 @@ export const mockAgents: Agent[] = [
       telephone: "0500-444444",
       gsm: "0644444444",
       fax: "0500-444445",
-      email: "omar.fictif@example.gov",
+      email: "omar.fictif@finances.gov.ma",
       adresseAdministrative: "Avenue Centrale, Ville Exemple 10000"
     },
     coordonneesBancaires: {
@@ -269,7 +269,7 @@ export const mockAgents: Agent[] = [
     coordonneesProfessionnelles: {
       telephone: "",
       gsm: "0655555555",
-      email: "salma.prototype@example.gov",
+      email: "salma.prototype@finances.gov.ma",
       adresseAdministrative: "Avenue Administrative 10000 Ville Exemple"
     },
     coordonneesBancaires: {
@@ -318,7 +318,7 @@ export const mockAgents: Agent[] = [
       telephone: "0500-666666",
       gsm: "0666666666",
       fax: "0500-666667",
-      email: "rachid.synthese@example.gov",
+      email: "rachid.synthese@finances.gov.ma",
       adresseAdministrative: "Avenue Fiscale, Ville Zeta 50000"
     },
     coordonneesBancaires: {
@@ -366,7 +366,7 @@ export const mockAgents: Agent[] = [
     coordonneesProfessionnelles: {
       telephone: "0500-777777",
       gsm: "0677777777",
-      email: "yasmine.template@example.gov",
+      email: "yasmine.template@finances.gov.ma",
       adresseAdministrative: "Boulevard Central, Ville Eta 60000"
     },
     coordonneesBancaires: {

@@ -198,7 +198,7 @@ export function QuickActionCard({
 }
 
 // ============================================
-// Card de Statistique/KPI
+// Card de Statistique/KPI - Theme-aware
 // ============================================
 interface StatCardProps {
   label: string;
@@ -219,8 +219,9 @@ export function StatCard({
 }: StatCardProps) {
   const Icon = icon ? iconMap[icon] : null;
 
+  // Using theme-aware color classes
   const colorStyles = {
-    primary: "text-[#1e3a5f]",
+    primary: "", // Will use inline style with CSS variable
     secondary: "text-indigo-600",
     success: "text-emerald-600",
     warning: "text-amber-600",
@@ -228,32 +229,51 @@ export function StatCard({
   };
 
   const bgStyles = {
-    primary: "bg-[#1e3a5f]/10",
+    primary: "", // Will use inline style with CSS variable
     secondary: "bg-indigo-100",
     success: "bg-emerald-100",
     warning: "bg-amber-100",
     error: "bg-rose-100",
   };
 
+  const isPrimary = color === "primary";
+
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 active:bg-slate-50 sm:hover:shadow-md transition-all">
+    <div 
+      className="border rounded-xl p-4 sm:p-5 active:bg-slate-50 sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all"
+      style={{ 
+        backgroundColor: "var(--surface-base)", 
+        borderColor: "var(--border-default)" 
+      }}
+    >
       <div className="flex items-start justify-between mb-2 sm:mb-3">
-        <p className="text-xs sm:text-sm text-slate-500 leading-tight">{label}</p>
+        <p className="text-xs sm:text-sm leading-tight" style={{ color: "var(--text-secondary)" }}>{label}</p>
         {Icon && (
-          <div className={`w-8 h-8 sm:w-9 sm:h-9 ${bgStyles[color]} rounded-xl flex items-center justify-center flex-shrink-0`}>
-            <Icon className={`w-4 h-4 ${colorStyles[color]}`} />
+          <div 
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${!isPrimary ? bgStyles[color] : ""}`}
+            style={isPrimary ? { backgroundColor: "var(--action-subtle-bg)" } : undefined}
+          >
+            <Icon 
+              className={`w-4 h-4 ${!isPrimary ? colorStyles[color] : ""}`} 
+              style={isPrimary ? { color: "var(--action-light)" } : undefined}
+            />
           </div>
         )}
       </div>
       <div className="flex items-end justify-between">
-        <p className={`text-xl sm:text-2xl font-bold ${colorStyles[color]}`}>{value}</p>
+        <p 
+          className={`text-xl sm:text-2xl font-bold ${!isPrimary ? colorStyles[color] : ""}`}
+          style={isPrimary ? { color: "var(--action-light)" } : undefined}
+        >
+          {value}
+        </p>
         {trend && trendValue && (
           <span
             className={`text-[10px] sm:text-xs font-medium px-1.5 py-0.5 rounded ${
               trend === "up"
-                ? "text-success-DEFAULT bg-success-light"
+                ? "text-emerald-600 bg-emerald-100"
                 : trend === "down"
-                ? "text-error-DEFAULT bg-error-light"
+                ? "text-rose-600 bg-rose-100"
                 : "text-slate-500 bg-slate-100"
             }`}
           >
@@ -266,7 +286,7 @@ export function StatCard({
 }
 
 // ============================================
-// Card de Demande
+// Card de Demande - Theme-aware
 // ============================================
 interface RequestCardProps {
   id: string | number;
@@ -297,7 +317,7 @@ export function RequestCard({
   const statusConfig = {
     "en-attente": {
       label: "En attente",
-      className: "bg-warning-light text-warning-dark",
+      className: "bg-amber-100 text-amber-700",
     },
     "en-cours": {
       label: "En cours",
@@ -316,26 +336,37 @@ export function RequestCard({
   const { label: statusLabel, className: statusClassName } = statusConfig[status];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-4 min-w-[260px] sm:min-w-0 active:bg-slate-50 sm:hover:border-[#1e3a5f]/30 sm:hover:shadow-md transition-all">
+    <div 
+      className="border rounded-xl p-4 min-w-[260px] sm:min-w-0 active:bg-slate-50 sm:hover:shadow-md sm:hover:-translate-y-0.5 transition-all"
+      style={{ 
+        backgroundColor: "var(--surface-base)", 
+        borderColor: "var(--border-default)" 
+      }}
+      onMouseEnter={(e) => {(e.currentTarget.style.borderColor = "var(--action-subtle-border)");}}
+      onMouseLeave={(e) => {(e.currentTarget.style.borderColor = "var(--border-default)");}}
+    >
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-10 h-10 sm:w-9 sm:h-9 bg-slate-100 rounded-xl flex items-center justify-center flex-shrink-0">
-          <Icon className="w-5 h-5 sm:w-4 sm:h-4 text-slate-600" />
+        <div 
+          className="w-10 h-10 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+          style={{ backgroundColor: "var(--surface-hover)" }}
+        >
+          <Icon className="w-5 h-5 sm:w-4 sm:h-4" style={{ color: "var(--text-secondary)" }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-medium text-slate-500">{type}</span>
+            <span className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>{type}</span>
             <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full ${statusClassName}`}>
               {statusLabel}
             </span>
           </div>
-          <h4 className="text-sm font-semibold text-slate-900 truncate">{title}</h4>
-          {requester && <p className="text-xs text-slate-500 mt-0.5 truncate">{requester}</p>}
-          <p className="text-xs text-slate-400 mt-1">{date}</p>
+          <h4 className="text-sm font-semibold truncate" style={{ color: "var(--text-primary)" }}>{title}</h4>
+          {requester && <p className="text-xs mt-0.5 truncate" style={{ color: "var(--text-secondary)" }}>{requester}</p>}
+          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{date}</p>
         </div>
       </div>
 
       {(onApprove || onReject || onView) && (
-        <div className="flex gap-2 pt-3 border-t border-slate-100">
+        <div className="flex gap-2 pt-3 border-t" style={{ borderColor: "var(--border-subtle)" }}>
           {onApprove && (
             <button
               onClick={onApprove}
@@ -348,8 +379,10 @@ export function RequestCard({
           {onReject && (
             <button
               onClick={onReject}
-              className="flex-1 text-xs font-semibold py-2 rounded-lg bg-slate-100 text-slate-700 
-                       hover:bg-slate-200 transition-colors"
+              className="flex-1 text-xs font-semibold py-2 rounded-lg transition-colors"
+              style={{ backgroundColor: "var(--surface-hover)", color: "var(--text-primary)" }}
+              onMouseEnter={(e) => {(e.currentTarget.style.backgroundColor = "var(--surface-active)");}}
+              onMouseLeave={(e) => {(e.currentTarget.style.backgroundColor = "var(--surface-hover)");}}
             >
               Refuser
             </button>
@@ -357,8 +390,10 @@ export function RequestCard({
           {onView && (
             <button
               onClick={onView}
-              className="flex-1 text-xs font-semibold py-2 rounded-lg bg-[#1e3a5f]/10 text-[#1e3a5f] 
-                       hover:bg-[#1e3a5f]/20 transition-colors"
+              className="flex-1 text-xs font-semibold py-2 rounded-lg transition-colors"
+              style={{ backgroundColor: "var(--action-subtle-bg)", color: "var(--action-light)" }}
+              onMouseEnter={(e) => {(e.currentTarget.style.opacity = "0.85");}}
+              onMouseLeave={(e) => {(e.currentTarget.style.opacity = "1");}}
             >
               Détails
             </button>
@@ -370,7 +405,7 @@ export function RequestCard({
 }
 
 // ============================================
-// Section Header
+// Section Header - Theme-aware
 // ============================================
 interface SectionHeaderProps {
   title: string;
@@ -384,25 +419,28 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, description, action, badge }: SectionHeaderProps) {
   return (
-    <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
+    <div className="flex items-center justify-between pb-4 mb-6 border-b" style={{ borderColor: "var(--border-default)" }}>
       <div className="flex items-center gap-3">
-        <div className="w-1 h-6 bg-[#1e3a5f] rounded-full" />
+        <div className="w-1 h-6 rounded-full" style={{ backgroundColor: "var(--action-light)" }} />
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+            <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{title}</h2>
             {badge !== undefined && (
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-100 text-amber-700">
                 {badge}
               </span>
             )}
           </div>
-          {description && <p className="text-sm text-slate-500 mt-0.5">{description}</p>}
+          {description && <p className="text-sm mt-0.5" style={{ color: "var(--text-secondary)" }}>{description}</p>}
         </div>
       </div>
       {action && (
         <a
           href={action.href}
-          className="flex items-center gap-1 text-sm font-semibold text-[#1e3a5f] hover:text-[#2a4a73] hover:underline transition-colors"
+          className="flex items-center gap-1 text-sm font-semibold transition-colors"
+          style={{ color: "var(--action-light)" }}
+          onMouseEnter={(e) => {(e.currentTarget.style.opacity = "0.8"); e.currentTarget.style.textDecoration = "underline";}}
+          onMouseLeave={(e) => {(e.currentTarget.style.opacity = "1"); e.currentTarget.style.textDecoration = "none";}}
         >
           {action.label}
           <ArrowRight className="w-4 h-4" />
@@ -413,7 +451,7 @@ export function SectionHeader({ title, description, action, badge }: SectionHead
 }
 
 // ============================================
-// Empty State
+// Empty State - Theme-aware
 // ============================================
 interface EmptyStateProps {
   icon?: string;
@@ -430,11 +468,14 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
 
   return (
     <div className="text-center py-12">
-      <div className="w-16 h-16 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-        <Icon className="w-8 h-8 text-[#1e3a5f]/60" />
+      <div 
+        className="w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4"
+        style={{ backgroundColor: "var(--action-subtle-bg)" }}
+      >
+        <Icon className="w-8 h-8" style={{ color: "var(--action-light)", opacity: 0.6 }} />
       </div>
-      <h3 className="text-sm font-semibold text-slate-900 mb-1">{title}</h3>
-      {description && <p className="text-sm text-slate-500 mb-4">{description}</p>}
+      <h3 className="text-sm font-semibold mb-1" style={{ color: "var(--text-primary)" }}>{title}</h3>
+      {description && <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>{description}</p>}
       {action && (
         <a href={action.href} className="btn-primary text-sm">
           {action.label}
@@ -445,7 +486,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
 }
 
 // ============================================
-// Badge / Chip
+// Badge / Chip - Theme-aware
 // ============================================
 interface BadgeProps {
   children: React.ReactNode;
@@ -454,29 +495,42 @@ interface BadgeProps {
 }
 
 export function Badge({ children, variant = "neutral", size = "sm" }: BadgeProps) {
+  // Status variants use standard Tailwind (handled by theme dynamic CSS)
   const variantStyles = {
-    primary: "bg-[#1e3a5f]/10 text-[#1e3a5f]",
+    primary: "", // Uses CSS variable
     secondary: "bg-indigo-100 text-indigo-700",
     success: "bg-emerald-100 text-emerald-700",
     warning: "bg-amber-100 text-amber-700",
     error: "bg-rose-100 text-rose-700",
-    neutral: "bg-slate-100 text-slate-700",
+    neutral: "", // Uses CSS variable
   };
+  
+  const isPrimary = variant === "primary";
+  const isNeutral = variant === "neutral";
 
   const sizeStyles = {
     sm: "text-xs px-2.5 py-0.5",
     md: "text-sm px-3 py-1",
   };
 
+  const dynamicStyle = isPrimary 
+    ? { backgroundColor: "var(--action-subtle-bg)", color: "var(--action-light)" }
+    : isNeutral 
+    ? { backgroundColor: "var(--surface-hover)", color: "var(--text-secondary)" }
+    : undefined;
+
   return (
-    <span className={`inline-flex items-center font-semibold rounded ${variantStyles[variant]} ${sizeStyles[size]}`}>
+    <span 
+      className={`inline-flex items-center font-semibold rounded ${!isPrimary && !isNeutral ? variantStyles[variant] : ""} ${sizeStyles[size]}`}
+      style={dynamicStyle}
+    >
       {children}
     </span>
   );
 }
 
 // ============================================
-// Progress Bar
+// Progress Bar - Theme-aware
 // ============================================
 interface ProgressBarProps {
   value: number;
@@ -497,8 +551,9 @@ export function ProgressBar({
 }: ProgressBarProps) {
   const percentage = Math.min((value / max) * 100, 100);
 
+  const isPrimary = color === "primary";
   const colorStyles = {
-    primary: "bg-[#1e3a5f]",
+    primary: "", // Uses CSS variable
     secondary: "bg-indigo-500",
     success: "bg-emerald-500",
     warning: "bg-amber-500",
@@ -514,15 +569,22 @@ export function ProgressBar({
   return (
     <div>
       {(label || showValue) && (
-        <div className="flex justify-between text-xs text-slate-500 mb-1.5">
+        <div className="flex justify-between text-xs mb-1.5" style={{ color: "var(--text-secondary)" }}>
           {label && <span>{label}</span>}
           {showValue && <span className="font-medium">{value}/{max}</span>}
         </div>
       )}
-      <div className={`w-full bg-slate-200 rounded-full overflow-hidden ${sizeStyles[size]}`}>
+      <div 
+        className={`w-full rounded-full overflow-hidden ${sizeStyles[size]}`}
+        style={{ backgroundColor: "var(--surface-active)" }}
+      >
         <div
-          className={`${colorStyles[color]} rounded-full transition-all duration-500`}
-          style={{ width: `${percentage}%`, height: "100%" }}
+          className={`${!isPrimary ? colorStyles[color] : ""} rounded-full transition-all duration-500`}
+          style={{ 
+            width: `${percentage}%`, 
+            height: "100%",
+            backgroundColor: isPrimary ? "var(--action-light)" : undefined
+          }}
         />
       </div>
     </div>

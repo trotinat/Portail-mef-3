@@ -20,6 +20,14 @@ export interface User {
   position?: string;
   matricule?: string;
   avatar?: string;
+  /** Date d'anniversaire au format MM-DD (ex: "03-09" pour 9 mars) */
+  birthDate?: string;
+  /** Évolution récente (promotion, avancement de grade, etc.) */
+  recentEvolution?: {
+    type: "promotion" | "avancement" | "nomination";
+    date: string;
+    description?: string;
+  };
 }
 
 // Types pour les services

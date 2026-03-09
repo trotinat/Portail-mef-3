@@ -13,6 +13,7 @@ import React from "react";
 import { Header } from "@/components/layout/Header";
 import { Navigation } from "@/components/layout/Navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { BannerCarousel } from "@/components/layout/BannerCarousel";
 import { getCurrentUser, getUserInitials } from "@/lib/auth";
 import { useRoles } from "@/context/RoleContext";
 import {
@@ -30,7 +31,6 @@ import {
   Package,
   Users,
   TrendingUp,
-  Clock,
   CheckCircle,
   AlertCircle,
   ArrowRight,
@@ -48,28 +48,18 @@ import {
   Briefcase,
   Target,
   Activity,
+  Sparkles,
+  ArrowUpRight,
+  Cake,
+  X,
+  PartyPopper,
 } from "lucide-react";
 
 export default function HomePage() {
   const user = getCurrentUser();
   const { selectedRoles, hasRole } = useRoles();
-  const [currentBanner, setCurrentBanner] = React.useState(0);
   const [showLoadingDemo, setShowLoadingDemo] = React.useState(false);
-  
-  // Les bannières seront gérées dynamiquement via CMS backend pour les communications officielles.
-  // TODO: Brancher sur l'API SAP ECC pour récupérer les annonces et actualités ministérielles.
-  const bannerImages = [
-    "/image.png",
-    "/banner2.png" // New MEF building image
-  ];
-
-  const nextBanner = () => {
-    setCurrentBanner((prev) => (prev + 1) % bannerImages.length);
-  };
-
-  const prevBanner = () => {
-    setCurrentBanner((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
-  };
+  const [showBirthdayWish, setShowBirthdayWish] = React.useState(false);
 
   // Actions rapides - Fonctionnaire
   const quickActions = [
@@ -77,10 +67,8 @@ export default function HomePage() {
     { title: "Demander un congé", icon: "Calendar", href: "/fonctionnaire/conges/nouveau", variant: "primary" as const },
     { title: "Mes absences", icon: "CalendarCheck", href: "/fonctionnaire/absences", variant: "default" as const },
     { title: "Mes formations", icon: "GraduationCap", href: "/fonctionnaire/formations", variant: "default" as const },
-    { title: "Demander formation", icon: "BookOpen", href: "/fonctionnaire/formations/nouveau", variant: "default" as const },
-    { title: "Mes documents", icon: "FileText", href: "/fonctionnaire/documents", variant: "default" as const },
     { title: "Mes demandes", icon: "ClipboardList", href: "/fonctionnaire/demandes", variant: "default" as const, badge: 3 },
-    { title: "Support", icon: "HelpCircle", href: "/support", variant: "default" as const },
+    { title: "Annuaire", icon: "Users", href: "/communication/annuaire/consultation", variant: "default" as const },
   ];
 
   // Actions Manager
@@ -224,9 +212,6 @@ export default function HomePage() {
               <h1 className="mt-2 text-lg sm:text-xl font-semibold text-[#1e3a5f]">
                 Chargement en cours
               </h1>
-              <p className="mt-1 text-sm text-slate-500">
-                Preparation des services institutionnels
-              </p>
             </div>
             <div className="w-48 sm:w-56 h-1.5 rounded-full bg-slate-200/60 overflow-hidden">
               <div className="h-full w-1/2 loading-shimmer" />
@@ -248,67 +233,15 @@ export default function HomePage() {
           <main className="flex-1 overflow-y-auto scrollbar-thin px-4 sm:px-5 lg:px-8 py-5 sm:py-6 lg:py-8 relative z-0">
             <div className="max-w-[1600px] mx-auto w-full">
             {/* ============================================
-                Bandeau de bienvenue avec image - Carousel
+                Bandeau de bienvenue - Carousel configurable
                ============================================ */}
-            <div className="relative rounded-2xl sm:rounded-xl overflow-hidden mb-5 sm:mb-8 shadow-lg h-[160px] sm:h-[200px] lg:h-[240px] z-0 group">
-              {/* Carousel Images */}
-              {bannerImages.map((img, index) => (
-                <img
-                  key={img}
-                  src={img}
-                  alt={`Bannière MEF ${index + 1}`}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                    index === currentBanner ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              ))}
+            <div className="mb-5 sm:mb-8 relative h-[160px] sm:h-[200px] lg:h-[240px] rounded-2xl sm:rounded-xl overflow-hidden shadow-lg">
+              <BannerCarousel />
               
-              <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/80 to-[#1e3a5f]/60 sm:from-[#1e3a5f]/90 sm:via-[#1e3a5f]/70 sm:to-[#1e3a5f]/50"></div>
+              {/* Overlay avec texte de bienvenue */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/80 to-[#1e3a5f]/60 sm:from-[#1e3a5f]/90 sm:via-[#1e3a5f]/70 sm:to-[#1e3a5f]/50 rounded-2xl sm:rounded-xl"></div>
               
-              {/* Carousel Navigation */}
-              <button
-                onClick={prevBanner}
-                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
-                aria-label="Image précédente"
-              >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
-              <button
-                onClick={nextBanner}
-                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
-                aria-label="Image suivante"
-              >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
-              
-              {/* Carousel Indicators */}
-              <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                {bannerImages.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentBanner(index)}
-                    className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
-                      index === currentBanner
-                        ? "bg-white w-6 sm:w-8"
-                        : "bg-white/50 hover:bg-white/70"
-                    }`}
-                    aria-label={`Aller à l'image ${index + 1}`}
-                  />
-                ))}
-              </div>
-
-              <div className="relative px-5 sm:px-8 lg:px-10 h-full flex flex-col justify-center">
-                <div className="hidden sm:flex items-center gap-2 text-white/80 text-sm mb-2">
-                  <Clock className="w-4 h-4" />
-                  <span>
-                    {new Date().toLocaleDateString("fr-FR", {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
+              <div className="absolute inset-0 px-5 sm:px-8 lg:px-10 h-full flex flex-col justify-center rounded-2xl sm:rounded-xl">
                 <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white mb-1 sm:mb-2 drop-shadow-md">
                   Bonjour, {user.firstName}
                 </h1>
@@ -327,9 +260,10 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
+              
               {/* Decorative elements - Hidden on mobile */}
-              <div className="hidden sm:block absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-              <div className="hidden sm:block absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl"></div>
+              <div className="hidden sm:block absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl rounded-2xl sm:rounded-xl"></div>
+              <div className="hidden sm:block absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl rounded-2xl sm:rounded-xl"></div>
             </div>
 
             {/* ============================================
@@ -440,36 +374,11 @@ export default function HomePage() {
               </section>
             )}
 
-            {/* Mes demandes */}
-            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
-              <SectionHeader
-                title="Mes Demandes"
-                description="Suivi de vos demandes en cours"
-                action={{ label: "Voir tout", href: "/demandes" }}
-              />
-              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
-                <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
-                  {myRequests.map((request) => (
-                    <RequestCard
-                      key={request.id}
-                      id={request.id}
-                      type={request.type}
-                      title={request.title}
-                      date={request.date}
-                      status={request.status}
-                      icon={request.icon}
-                      onView={() => console.log("View", request.id)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Approbations en attente (Manager) */}
+            {/* Mes tâches (Manager) */}
             {hasRole("manager") && (
               <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
                 <SectionHeader
-                  title="Approbations en attente"
+                  title="Mes tâches"
                   description="Demandes nécessitant votre validation"
                   action={{ label: "Voir tout", href: "/management/validations" }}
                   badge={pendingApprovals.length}
@@ -494,6 +403,31 @@ export default function HomePage() {
                 </div>
               </section>
             )}
+
+            {/* Mes demandes */}
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
+              <SectionHeader
+                title="Mes Demandes"
+                description="Suivi de vos demandes en cours"
+                action={{ label: "Voir tout", href: "/demandes" }}
+              />
+              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
+                <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
+                  {myRequests.map((request) => (
+                    <RequestCard
+                      key={request.id}
+                      id={request.id}
+                      type={request.type}
+                      title={request.title}
+                      date={request.date}
+                      status={request.status}
+                      icon={request.icon}
+                      onView={() => console.log("View", request.id)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
 
             {/* Indicateurs clés */}
             <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
@@ -528,12 +462,53 @@ export default function HomePage() {
                   {getUserInitials(user)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-slate-900">
-                    {user.firstName} {user.lastName}
-                  </h3>
-                  <p className="text-sm text-slate-500">{user.position || "Fonctionnaire"}</p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                      {user.firstName} {user.lastName}
+                    </h3>
+                    {/* Birthday Badge */}
+                    {(() => {
+                      const today = new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit' }).replace('/', '-');
+                      return user.birthDate === today;
+                    })() && (
+                      <button
+                        onClick={() => setShowBirthdayWish(true)}
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-full
+                                   bg-gradient-to-br from-violet-500/20 to-pink-500/20 
+                                   text-violet-600 border border-violet-400/30
+                                   dark:from-violet-500/25 dark:to-pink-500/25 dark:text-violet-300 dark:border-violet-400/40
+                                   cursor-pointer transition-all duration-300
+                                   hover:scale-110 hover:shadow-lg hover:shadow-violet-500/25
+                                   active:scale-95
+                                   focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:ring-offset-2
+                                   animate-subtle-pulse"
+                        aria-label="C'est votre anniversaire ! Cliquez pour voir le message"
+                      >
+                        <Cake className="w-4 h-4" strokeWidth={2} />
+                      </button>
+                    )}
+                    {/* Evolution Badge */}
+                    {user.recentEvolution && (
+                      <span
+                        className="group/badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium leading-none
+                                   bg-emerald-500/10 text-emerald-700 border border-emerald-500/20
+                                   dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25
+                                   cursor-help transition-all duration-200
+                                   hover:bg-emerald-500/[0.18] hover:border-emerald-500/30 hover:scale-[1.02]
+                                   focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:ring-offset-1"
+                        role="status"
+                        aria-label={`Évolution - ${user.recentEvolution.description || 'Cet utilisateur a récemment évolué dans sa carrière'}`}
+                        title={`Cet utilisateur a récemment évolué dans sa carrière${user.recentEvolution.description ? ` (${user.recentEvolution.description})` : ''}`}
+                        tabIndex={0}
+                      >
+                        <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2} />
+                        <span className="hidden sm:inline">Évolution</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{user.position || "Fonctionnaire"}</p>
                   {user.department && (
-                    <p className="text-xs text-slate-400 mt-0.5 truncate">{user.department}</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5 truncate">{user.department}</p>
                   )}
                 </div>
               </div>
@@ -559,7 +534,7 @@ export default function HomePage() {
             </section>
 
             {/* Solde de congé */}
-            <section className="glass-card-solid p-5 rounded-xl">
+            {/* <section className="glass-card-solid p-5 rounded-xl">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-slate-900">Solde de Congé</h3>
                 <a href="/personnel/conges" className="text-xs text-[#1e3a5f] font-semibold hover:underline">
@@ -591,7 +566,7 @@ export default function HomePage() {
                 <Calendar className="w-4 h-4" />
                 Demander un congé
               </a>
-            </section>
+            </section> */}
 
             {/* Raccourcis */}
             <section className="glass-card-solid p-6">
@@ -694,6 +669,80 @@ export default function HomePage() {
       >
         Tester le chargement
       </button>
+
+      {/* Birthday Celebration Modal */}
+      {showBirthdayWish && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          onClick={() => setShowBirthdayWish(false)}
+        >
+          {/* Backdrop with confetti effect */}
+          <div className="absolute inset-0 bg-gradient-to-br from-violet-900/80 via-slate-900/90 to-pink-900/80 backdrop-blur-sm animate-fade-in" />
+          
+          {/* Floating particles */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {[...Array(20)].map((_, i) => (
+              <div
+                key={i}
+                className="absolute w-3 h-3 rounded-full animate-float-up"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 2}s`,
+                  animationDuration: `${3 + Math.random() * 2}s`,
+                  backgroundColor: ['#a78bfa', '#f472b6', '#fbbf24', '#34d399', '#60a5fa'][Math.floor(Math.random() * 5)],
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Card */}
+          <div 
+            className="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-md w-full p-8 text-center animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              onClick={() => setShowBirthdayWish(false)}
+              className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:hover:text-slate-300 transition-colors"
+              aria-label="Fermer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Icon */}
+            <div className="relative mx-auto w-20 h-20 mb-6">
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-400 to-pink-400 rounded-full animate-pulse opacity-30" />
+              <div className="relative w-full h-full bg-gradient-to-br from-violet-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                <PartyPopper className="w-10 h-10 text-white" strokeWidth={1.5} />
+              </div>
+            </div>
+
+            {/* Message */}
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
+              Joyeux Anniversaire !
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-6">
+              Le <span className="font-semibold text-[#1e3a5f] dark:text-[#4a7ab5]">Ministère de l'Économie et des Finances</span> vous souhaite un joyeux anniversaire et vous adresse ses meilleurs vœux.
+            </p>
+
+            {/* Decorative line */}
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <div className="h-px w-12 bg-gradient-to-r from-transparent to-violet-300" />
+              <Sparkles className="w-4 h-4 text-violet-400" />
+              <div className="h-px w-12 bg-gradient-to-l from-transparent to-pink-300" />
+            </div>
+
+            {/* Button */}
+            <button
+              onClick={() => setShowBirthdayWish(false)}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-500 to-pink-500 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+            >
+              <Cake className="w-4 h-4" />
+              Merci !
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -554,18 +554,6 @@ export function Navigation({ userRoles }: NavigationProps) {
       ],
     },
     {
-      label: "Gestion RH",
-      href: "/rh",
-      icon: Building2,
-      roles: ["gestionnaire"],
-      children: [
-        { label: "Personnel", href: "/rh/personnel", icon: Users, description: "Gestion agents" },
-        { label: "Recrutement", href: "/rh/recrutement", icon: Briefcase, description: "Postes et candidatures" },
-        { label: "Carrières", href: "/rh/carrieres", icon: Target, description: "Évolution" },
-        { label: "Plan de Formation", href: "/rh/formation", icon: GraduationCap, description: "Formation" },
-      ],
-    },
-    {
       label: "Indicateurs",
       href: "/indicateurs",
       icon: BarChart3,

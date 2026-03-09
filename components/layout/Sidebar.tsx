@@ -30,6 +30,8 @@ import {
   Award,
   LucideIcon,
   Shield,
+  Scale,
+  MessageSquare,
 } from "lucide-react";
 import { UserRole } from "@/types";
 import { useRoles } from "@/context/RoleContext";
@@ -98,53 +100,72 @@ export function Sidebar({ userRoles }: SidebarProps) {
       icon: Home,
     },
     {
-      label: "Espace Personnel",
-      icon: User,
+      label: "Développement & Ressources Humaines",
+      icon: Users,
       roles: ["fonctionnaire", "manager", "gestionnaire"],
       submenu: [
-        { label: "Mon Profil", href: "/personnel/profil" },
-        { label: "Mes Congés", href: "/personnel/conges" },
-        { label: "Mes Absences", href: "/personnel/absences" },
-        { label: "Mes Formations", href: "/personnel/formations" },
-        { label: "Mes Documents", href: "/personnel/documents" },
-        { label: "Mes Demandes", href: "/personnel/demandes", badge: 3 },
+        { label: "Données de l'agent", href: "/rh/donnees-agent" },
+        { label: "Management", href: "/management/equipe" },
+        { label: "Mon espace – Mes demandes", href: "/rh/mon-espace/demandes", badge: 3 },
+        { label: "Coordonnées personnelles", href: "/rh/coordonnees/professionnelles" },
+        { label: "Coordonnées professionnelles", href: "/rh/coordonnees-pro/modification" },
+        { label: "Coordonnées bancaires", href: "/rh/bancaires/nouvelles" },
+        { label: "Conjoints / Enfants", href: "/rh/famille/modification-enfant" },
+        { label: "Diplôme", href: "/rh/diplomes/nouveau" },
+        { label: "Congés", href: "/rh/conges/nouveau" },
       ],
     },
     {
-      label: "Management",
-      icon: Users,
-      roles: ["manager", "gestionnaire"],
+      label: "Formations",
+      icon: GraduationCap,
+      roles: ["fonctionnaire", "manager", "gestionnaire"],
       submenu: [
-        { label: "Mon Équipe", href: "/management/equipe" },
-        { label: "Organigramme", href: "/management/organigramme" },
-        { label: "Approuver Congés", href: "/management/conges/approuver", badge: 5 },
-        { label: "Approuver Formations", href: "/management/formations/approuver", badge: 3 },
-        { label: "Suivi Absences", href: "/management/absences/suivi" },
-        { label: "Objectifs", href: "/management/objectifs" },
-        { label: "Évaluations", href: "/management/evaluations" },
+        { label: "Expression des besoins", href: "/formations/besoin" },
+        { label: "Suivi des demandes", href: "/formations/consultation" },
+        { label: "Historique des formations", href: "/formations/historique" },
       ],
     },
     {
-      label: "Gestion RH",
+      label: "Patrimoine & Logistique",
       icon: Building2,
-      roles: ["gestionnaire"],
+      roles: ["fonctionnaire", "manager", "gestionnaire"],
       submenu: [
-        { label: "Personnel", href: "/rh/personnel" },
-        { label: "Recrutement", href: "/rh/recrutement" },
-        { label: "Carrières", href: "/rh/carrieres" },
-        { label: "Plan de Formation", href: "/rh/formation" },
-        { label: "Traitement Paie", href: "/rh/paie" },
+        { label: "Salles de réunion", href: "/patrimoine/salles-reunion/reserver" },
+        { label: "Salles de formation IDF", href: "/patrimoine/salles-formation/reserver" },
+        { label: "Déplacements & Véhicules", href: "/patrimoine/deplacements/nouveau" },
+        { label: "Achats", href: "/patrimoine/achats/nouveau" },
+        { label: "Fournitures", href: "/patrimoine/fournitures/demande" },
+        { label: "Prestations", href: "/patrimoine/prestations/mes-demandes" },
       ],
     },
     {
-      label: "Indicateurs",
-      icon: BarChart3,
-      roles: ["manager", "gestionnaire"],
+      label: "Budgétaire",
+      icon: Wallet,
+      roles: ["fonctionnaire", "manager", "gestionnaire"],
       submenu: [
-        { label: "Tableau de bord", href: "/indicateurs/dashboard" },
-        { label: "Budget", href: "/indicateurs/budget" },
-        { label: "Performances", href: "/indicateurs/performances" },
-        { label: "Rapports", href: "/indicateurs/rapports" },
+        { label: "Ordres de Recette", href: "/budgetaire/ordres-recette/recherche" },
+        { label: "Certificats d'annulation", href: "/budgetaire/certificats/recherche" },
+        { label: "Régie", href: "/budgetaire/regie/depenses" },
+      ],
+    },
+    {
+      label: "Juridique",
+      icon: Scale,
+      roles: ["fonctionnaire", "manager", "gestionnaire"],
+      submenu: [
+        { label: "Textes Juridiques", href: "/juridique/textes/consultation" },
+        { label: "Guide de recherche", href: "/juridique/guides/simple" },
+      ],
+    },
+    {
+      label: "Communication & Collaboration",
+      icon: MessageSquare,
+      roles: ["fonctionnaire", "manager", "gestionnaire"],
+      submenu: [
+        { label: "Annuaire", href: "/communication/annuaire/consultation" },
+        { label: "Rendez-vous", href: "/communication/rendez-vous/nouveau" },
+        { label: "Visites", href: "/communication/visites/nouvelle" },
+        { label: "Administration", href: "/communication/administration/organigramme" },
       ],
     },
   ];
@@ -216,15 +237,22 @@ export function Sidebar({ userRoles }: SidebarProps) {
         role="navigation"
         aria-label="Mobile menu"
       >
-        {/* Header with Logo */}
-        <div className="px-5 py-4 border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
-          <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 bg-white rounded-xl border border-slate-200/70 shadow-sm flex items-center justify-center flex-shrink-0">
-              <img src="/icon.png" alt="Portail Ressources" className="h-9 w-auto" />
+        {/* Header with Logo - Premium Edition */}
+        <div className="px-5 py-5 border-b border-slate-100/80 bg-gradient-to-br from-[#1e3a5f]/8 via-white to-amber-50/20 relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-200/20 to-transparent rounded-full blur-2xl" />
+          <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#1e3a5f]/10 to-transparent rounded-full blur-xl" />
+          
+          <div className="flex items-center gap-3.5 relative">
+            <div className="relative group">
+              {/* Main logo container with glass effect */}
+              <div className="w-16 h-16 bg-gradient-to-br from-white via-white to-amber-50/50 rounded-2xl border-2 border-amber-300/60 shadow-lg backdrop-blur-sm ring-2 ring-[#1e3a5f]/15 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:shadow-xl group-hover:scale-105 group-hover:ring-[#1e3a5f]/25">
+                <img src="/icon.png" alt="Portail Ressources" className="h-11 w-auto drop-shadow-[0_2px_4px_rgba(30,58,95,0.4)] transition-transform duration-300 group-hover:scale-110" />
+              </div>
             </div>
             <div className="flex-1 min-w-0">
-              <h2 className="text-[15px] font-semibold text-[#1e3a5f] leading-tight">Portail Ressources</h2>
-              <p className="text-[10px] text-slate-500 leading-tight">Ministère de l'Économie et des Finances</p>
+              <h2 className="text-[15px] font-bold text-[#1e3a5f] leading-tight mb-0.5 tracking-tight">Portail Ressources</h2>
+              <p className="text-[10px] text-slate-600 leading-tight font-medium">Ministère de l'Économie et des Finances</p>
             </div>
           </div>
         </div>
@@ -387,21 +415,32 @@ export function Sidebar({ userRoles }: SidebarProps) {
           isCollapsed ? "w-16" : "w-64"
         }`}
       >
-        {/* Logo */}
-        <div className="h-20 flex items-center justify-center px-4 bg-slate-50">
+        {/* Logo - Premium Edition */}
+        <div className="h-24 flex items-center justify-center px-4 bg-gradient-to-br from-[#1e3a5f]/8 via-slate-50 to-amber-50/20 relative overflow-hidden">
+          {/* Decorative gradient orbs */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-amber-200/20 to-transparent rounded-full blur-2xl" />
+          <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-[#1e3a5f]/10 to-transparent rounded-full blur-xl" />
+          
           {!isCollapsed && (
-            <div className="w-full flex items-center gap-3">
-              <div className="w-12 h-12 bg-white rounded-lg border border-slate-200/70 shadow-sm flex items-center justify-center flex-shrink-0">
-                <img src="/icon.png" alt="Portail Ressources" className="h-8 w-auto" />
+            <div className="w-full flex items-center gap-3 relative">
+              <div className="relative group">
+                {/* Main logo container with glass morphism */}
+                <div className="w-14 h-14 bg-gradient-to-br from-white via-white to-amber-50/50 rounded-xl border-2 border-amber-300/60 shadow-lg backdrop-blur-sm ring-2 ring-[#1e3a5f]/15 flex items-center justify-center flex-shrink-0 transition-all duration-300 hover:shadow-xl hover:scale-105 hover:ring-[#1e3a5f]/25">
+                  <img src="/icon.png" alt="Portail Ressources" className="h-10 w-auto drop-shadow-[0_2px_4px_rgba(30,58,95,0.4)] transition-transform duration-300 group-hover:scale-110" />
+                </div>
               </div>
               <div className="flex-1 min-w-0">
-                <h2 className="text-[13px] font-semibold text-[#1e3a5f] leading-tight">Portail Ressources</h2>
-                <p className="text-[9px] text-slate-500 leading-tight">Ministère de l'Économie et des Finances</p>
+                <h2 className="text-[14px] font-bold text-[#1e3a5f] leading-tight tracking-tight">Portail Ressources</h2>
+                <p className="text-[10px] text-slate-600 leading-tight font-medium">Ministère de l'Économie et des Finances</p>
               </div>
             </div>
           )}
           {isCollapsed && (
-            <img src="/icon.png" alt="Portail Ressources" className="h-9 w-auto" />
+            <div className="relative group">
+              <div className="w-11 h-11 bg-gradient-to-br from-white via-white to-amber-50/50 rounded-xl border-2 border-amber-300/60 shadow-md backdrop-blur-sm ring-1 ring-[#1e3a5f]/15 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:scale-105 hover:ring-[#1e3a5f]/25">
+                <img src="/icon.png" alt="Portail Ressources" className="h-8 w-auto drop-shadow-[0_2px_4px_rgba(30,58,95,0.4)]" />
+              </div>
+            </div>
           )}
         </div>
 

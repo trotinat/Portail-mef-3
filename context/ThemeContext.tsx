@@ -374,8 +374,11 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
 
   // Set CSS variables
   root.style.setProperty("--primary", colors.primary);
+  root.style.setProperty("--primary-hover", shiftHex(colors.primary, darkMode ? 15 : -15));
+  root.style.setProperty("--primary-muted", darkMode ? `${colors.primary}40` : `${colors.primary}20`);
   root.style.setProperty("--secondary", colors.secondary);
   root.style.setProperty("--accent", colors.accent);
+  root.style.setProperty("--accent-soft", darkMode ? `${colors.accent}25` : `${colors.accent}30`);
   root.style.setProperty("--background", colors.background);
   root.style.setProperty("--foreground", colors.foreground);
   root.style.setProperty("--muted", colors.muted);
@@ -383,6 +386,33 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   root.style.setProperty("--ring", colors.primary);
   root.style.setProperty("--card", darkMode ? colors.muted : "#ffffff");
   root.style.setProperty("--card-foreground", colors.foreground);
+  
+  // Action colors
+  root.style.setProperty("--action-light", colors.primary);
+  root.style.setProperty("--action-hover", shiftHex(colors.primary, darkMode ? 15 : -15));
+  root.style.setProperty("--action-active", shiftHex(colors.primary, darkMode ? 25 : -25));
+  root.style.setProperty("--action-subtle-bg", darkMode ? `${colors.primary}20` : `${colors.primary}10`);
+  root.style.setProperty("--action-subtle-border", darkMode ? `${colors.primary}40` : `${colors.primary}30`);
+  
+  // Surface colors for dark mode elevation
+  root.style.setProperty("--surface-base", darkMode ? colors.muted : "#ffffff");
+  root.style.setProperty("--surface-subtle", darkMode ? colors.background : "#f8fafc");
+  root.style.setProperty("--surface-hover", darkMode ? adjustBrightness(colors.muted, 12) : "#f1f5f9");
+  root.style.setProperty("--surface-active", darkMode ? adjustBrightness(colors.muted, 20) : "#e2e8f0");
+  
+  // Border colors
+  root.style.setProperty("--border-default", darkMode ? adjustBrightness(colors.muted, 18) : "#e2e8f0");
+  root.style.setProperty("--border-subtle", darkMode ? adjustBrightness(colors.muted, 10) : "#f1f5f9");
+  root.style.setProperty("--border-strong", darkMode ? adjustBrightness(colors.muted, 30) : "#94a3b8");
+  
+  // Dark mode glow effects
+  if (darkMode) {
+    root.style.setProperty("--glow-primary", `0 0 20px ${colors.primary}30`);
+    root.style.setProperty("--glow-accent", `0 0 20px ${colors.accent}25`);
+  } else {
+    root.style.setProperty("--glow-primary", "none");
+    root.style.setProperty("--glow-accent", "none");
+  }
 
   const primaryHex = colors.primary;
   const secondaryHex = colors.secondary;
