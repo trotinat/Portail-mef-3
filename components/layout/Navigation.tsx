@@ -118,7 +118,7 @@ export function Navigation({ userRoles }: NavigationProps) {
       closeTimeoutRef.current = null;
     }
     setActiveMenu(label);
-    // Reset expanded domain when opening menu
+    // Réinitialiser le domaine étendu lors de l'ouverture du menu
     setExpandedDomain(null);
   };
 

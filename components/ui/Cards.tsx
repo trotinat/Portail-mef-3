@@ -198,7 +198,7 @@ export function QuickActionCard({
 }
 
 // ============================================
-// Card de Statistique/KPI - Theme-aware
+// Carte de Statistique/KPI - Thème adaptatif
 // ============================================
 interface StatCardProps {
   label: string;
@@ -219,9 +219,9 @@ export function StatCard({
 }: StatCardProps) {
   const Icon = icon ? iconMap[icon] : null;
 
-  // Using theme-aware color classes
+  // Utiliser les classes de couleur adaptées au thème
   const colorStyles = {
-    primary: "", // Will use inline style with CSS variable
+    primary: "", // Utilisera un style en ligne avec variable CSS
     secondary: "text-indigo-600",
     success: "text-emerald-600",
     warning: "text-amber-600",
@@ -229,7 +229,7 @@ export function StatCard({
   };
 
   const bgStyles = {
-    primary: "", // Will use inline style with CSS variable
+    primary: "", // Utilisera un style en ligne avec variable CSS
     secondary: "bg-indigo-100",
     success: "bg-emerald-100",
     warning: "bg-amber-100",
@@ -286,7 +286,7 @@ export function StatCard({
 }
 
 // ============================================
-// Card de Demande - Theme-aware
+// Carte de Demande - Thème adaptatif
 // ============================================
 interface RequestCardProps {
   id: string | number;
@@ -405,7 +405,7 @@ export function RequestCard({
 }
 
 // ============================================
-// Section Header - Theme-aware
+// Entête de Section - Thème adaptatif
 // ============================================
 interface SectionHeaderProps {
   title: string;
@@ -451,7 +451,7 @@ export function SectionHeader({ title, description, action, badge }: SectionHead
 }
 
 // ============================================
-// Empty State - Theme-aware
+// État Vide - Thème adaptatif
 // ============================================
 interface EmptyStateProps {
   icon?: string;
@@ -486,7 +486,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
 }
 
 // ============================================
-// Badge / Chip - Theme-aware
+// Badge / Chip - Thème adaptatif
 // ============================================
 interface BadgeProps {
   children: React.ReactNode;
@@ -495,14 +495,14 @@ interface BadgeProps {
 }
 
 export function Badge({ children, variant = "neutral", size = "sm" }: BadgeProps) {
-  // Status variants use standard Tailwind (handled by theme dynamic CSS)
+  // Les variantes de statut utilisent Tailwind standard (gérées par CSS dynamique du thème)
   const variantStyles = {
-    primary: "", // Uses CSS variable
+    primary: "", // Utilise variable CSS
     secondary: "bg-indigo-100 text-indigo-700",
     success: "bg-emerald-100 text-emerald-700",
     warning: "bg-amber-100 text-amber-700",
     error: "bg-rose-100 text-rose-700",
-    neutral: "", // Uses CSS variable
+    neutral: "", // Utilise variable CSS
   };
   
   const isPrimary = variant === "primary";
@@ -530,7 +530,7 @@ export function Badge({ children, variant = "neutral", size = "sm" }: BadgeProps
 }
 
 // ============================================
-// Progress Bar - Theme-aware
+// Barre de Progression - Thème adaptatif
 // ============================================
 interface ProgressBarProps {
   value: number;
@@ -553,7 +553,7 @@ export function ProgressBar({
 
   const isPrimary = color === "primary";
   const colorStyles = {
-    primary: "", // Uses CSS variable
+    primary: "", // Utilise variable CSS
     secondary: "bg-indigo-500",
     success: "bg-emerald-500",
     warning: "bg-amber-500",

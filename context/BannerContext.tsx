@@ -3,9 +3,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface BannerCrop {
-  x: number;      // Horizontal position offset (percentage)
-  y: number;      // Vertical position offset (percentage)
-  scale: number;  // Zoom level (1 = fit, higher = zoomed in)
+  x: number;      // Décalage de position horizontal (pourcentage)
+  y: number;      // Décalage de position vertical (pourcentage)
+  scale: number;  // Niveau de zoom (1 = adapter, plus élevé = zoomé au centre)
 }
 
 export interface BannerImage {
@@ -17,8 +17,8 @@ export interface BannerImage {
   naturalHeight?: number;
 }
 
-// Banner aspect ratio (width:height) - matches the carousel dimensions
-export const BANNER_ASPECT_RATIO = 16 / 3.5; // Approximately 4.57:1 for wide banner
+// Rapport d'aspect de la bannière (largeur:hauteur) - correspond aux dimensions du carrousel
+export const BANNER_ASPECT_RATIO = 16 / 3.5; // Environ 4,57:1 pour une bannière large
 
 interface BannerContextType {
   banners: BannerImage[];
@@ -41,7 +41,7 @@ export function BannerProvider({ children }: { children: React.ReactNode }) {
     { id: "2", src: "/banner2.png", order: 1 },
   ]);
 
-  // Load banners from localStorage on mount
+  // Charger les bannières depuis localStorage au montage du composant
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {

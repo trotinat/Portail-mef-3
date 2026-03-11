@@ -4,7 +4,7 @@ import React from "react";
 import { Check, Moon, Sun, Monitor, LucideIcon, Lightbulb } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// APPEARANCE MODE SELECTOR - Modern segmented control (Light | Dark | System)
+// SÉLECTEUR DE MODE D'APPARENCE - Contrôle segmenté moderne (Clair | Sombre | Système)
 // ═══════════════════════════════════════════════════════════════════════════════
 type AppearanceMode = "light" | "dark" | "system";
 
@@ -50,7 +50,7 @@ export function AppearanceModeSelector({ mode, onModeChange }: AppearanceModeSel
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// MINI UI PREVIEW - Simulates portal appearance with theme colors
+// APERÇU MINI UI - Simule l'apparence du portail avec les couleurs du thème
 // ═══════════════════════════════════════════════════════════════════════════════
 interface MiniUIPreviewProps {
   colors: {
@@ -130,7 +130,7 @@ export function MiniUIPreview({ colors, isDark = false, size = "md" }: MiniUIPre
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// THEME PREVIEW CARD - Shows active theme with mini UI simulation
+// CARTE D'APERÇU DU THÈME - Affiche le thème actif avec simulation mini UI
 // ═══════════════════════════════════════════════════════════════════════════════
 interface ThemePreviewCardProps {
   name: string;
@@ -194,7 +194,7 @@ export function ThemePreviewCard({ name, description, colors, isDark }: ThemePre
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// FILTER CHIPS - Modern pill-shaped category filters
+// PUCES DE FILTRAGE - Filtres modernes de catégories en forme de pilule
 // ═══════════════════════════════════════════════════════════════════════════════
 interface FilterChip {
   id: string;
@@ -235,7 +235,7 @@ export function FilterChips({ chips, activeChip, onChipChange }: FilterChipsProp
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// THEME CARD - Interactive theme selection card with mini preview
+// CARTE DE THÈME - Carte de sélection de thème interactive avec aperçu mini
 // ═══════════════════════════════════════════════════════════════════════════════
 interface ThemeCardProps {
   id: string;
@@ -364,10 +364,10 @@ export function TipCard({ icon: Icon = Lightbulb, iconColor = "text-amber-600", 
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// LEGACY EXPORTS - Backward compatibility aliases
+// EXPORTATIONS HÉRÉDITAIRES - Alias de compatibilité rétroactive
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// DarkModeCard - now wraps AppearanceModeSelector for backward compatibility
+// DarkModeCard - enveloppe maintenant AppearanceModeSelector pour compatibilité rétroactive
 interface DarkModeCardProps {
   isDark: boolean;
   onToggle: () => void;
@@ -383,7 +383,7 @@ export function DarkModeCard({ isDark, onToggle }: DarkModeCardProps) {
   return <AppearanceModeSelector mode={mode} onModeChange={handleModeChange} />;
 }
 
-// Aliases for renamed components
+// Alias pour les composants renommés
 export { ThemePreviewCard as PalettePreview };
 export { ThemeCard as PaletteOption };
 export { SectionHeader as ThemeSectionHeader };

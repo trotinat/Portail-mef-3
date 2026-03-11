@@ -48,7 +48,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
       const reader = new FileReader();
       reader.onload = (e) => {
         const src = e.target?.result as string;
-        // Get natural dimensions
+        // Obtenir les dimensions naturelles de l'image
         const img = new Image();
         img.onload = () => {
           const newBanner: BannerImage = {
@@ -103,7 +103,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
     setCropState({ x: 50, y: 50, scale: 1 });
   };
 
-  // Mouse/touch handlers for dragging
+  // Gestionnaires de souris/touch pour le glissement
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsDragging(true);
@@ -118,7 +118,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
       const deltaX = ((e.clientX - dragStart.x) / rect.width) * 100;
       const deltaY = ((e.clientY - dragStart.y) / rect.height) * 100;
 
-      // Sensitivity based on zoom level
+      // Sensibilité basée sur le niveau de zoom
       const sensitivity = 2 / cropState.scale;
 
       setCropState((prev) => ({
@@ -147,7 +147,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
     }
   }, [isDragging, handleMouseMove, handleMouseUp]);
 
-  // Touch handlers
+  // Gestionnaires tactiles pour le glissement
   const handleTouchStart = (e: React.TouchEvent) => {
     const touch = e.touches[0];
     setIsDragging(true);

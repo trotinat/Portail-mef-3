@@ -17,7 +17,7 @@ interface ThemePanelProps {
   onClose: () => void;
 }
 
-// Icons for each category
+// Icônes pour chaque catégorie
 const categoryIcons: Record<PaletteCategory, typeof Building2> = {
   institutional: Building2,
   nature: Leaf,
@@ -31,25 +31,25 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
 
   const [activeCategory, setActiveCategory] = useState<PaletteCategory | "all">("all");
 
-  // Current active palette
+  // Palette active actuelle
   const currentPalette = useMemo(
     () => colorPalettes.find((p) => p.id === selectedPalette),
     [selectedPalette]
   );
 
-  // Filter palettes by category
+  // Filtrer les palettes par catégorie
   const filteredPalettes = useMemo(() => {
     if (activeCategory === "all") return colorPalettes;
     return colorPalettes.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
-  // Get current palette colors based on dark mode
+  // Obtenir les couleurs de palette actuelle selon le mode sombre
   const currentColors = useMemo(() => {
     if (!currentPalette) return null;
     return isDark ? currentPalette.colors.dark : currentPalette.colors.light;
   }, [currentPalette, isDark]);
 
-  // Category tabs configuration
+  // Configuration des onglets de catégories
   const categoryChips = useMemo(() => [
     { id: "all" as const, label: "Tous", icon: LayoutGrid },
     ...paletteCategories.map((cat) => ({
@@ -59,13 +59,13 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
     })),
   ], []);
 
-  // Appearance mode for the selector
+  // Mode d'apparence pour le sélecteur
   const appearanceMode = isDark ? "dark" : "light";
   const handleAppearanceModeChange = (mode: "light" | "dark" | "system") => {
     if ((mode === "dark" && !isDark) || (mode === "light" && isDark)) {
       toggleDarkMode();
     }
-    // Note: "system" mode would need additional implementation
+    // Note : le mode "système" aurait besoin d'une implémentation supplémentaire
   };
 
   return (

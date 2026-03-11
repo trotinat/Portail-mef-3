@@ -44,6 +44,15 @@ interface HeaderProps {
   user: UserType;
 }
 
+interface HeaderNotification {
+  id: number;
+  title: string;
+  message: string;
+  type: "success" | "warning" | "error" | "info";
+  time: string;
+  read: boolean;
+}
+
 export function Header({ user }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
@@ -58,6 +67,109 @@ export function Header({ user }: HeaderProps) {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
   const roleSelectorRef = useRef<HTMLDivElement>(null);
+
+  // Référence simple pour différencier les interactions desktop/mobile si besoin d'évolution.
+  const isMobileView = typeof window !== "undefined" ? window.innerWidth < 640 : false;
+
+  // Notifications mock pilotées par l'état pour permettre la lecture/archivage côté UI.
+  const [notifications, setNotifications] = useState<HeaderNotification[]>([
+    {
+      id: 1,
+      title: "Demande de congé approuvée",
+      message: "Votre demande du 15-22 Jan a été validée",
+      type: "success",
+      time: "Il y a 2h",
+      read: false,
+    },
+    {
+      id: 2,
+      title: "Nouvelle demande à valider",
+      message: "Fatima Zahra demande un congé annuel",
+      type: "info",
+      time: "Il y a 4h",
+      read: false,
+    },
+    {
+      id: 3,
+      title: "Rappel: Évaluation annuelle",
+      message: "Date limite dans 5 jours",
+      type: "warning",
+      time: "Hier",
+      read: true,
+    },
+  ]);
+
+  const closeAllFloatingPanels = () => {
+    setShowSearch(false);
+    setShowUserMenu(false);
+    setShowNotifications(false);
+    setShowRoleSelector(false);
+  };
+
+  // Lorsqu'on ouvre un panneau principal, on ferme les autres pour éviter les chevauchements.
+  const toggleSearchPanel = () => {
+    const next = !showSearch;
+    closeAllFloatingPanels();
+    setShowSearch(next);
+    logHeaderEvent("toggle_search", { open: next, isMobileView });
+  };
+
+  const toggleNotificationsPanel = () => {
+    const next = !showNotifications;
+    setShowSearch(false);
+    setShowUserMenu(false);
+    setShowRoleSelector(false);
+    setShowNotifications(next);
+    logHeaderEvent("toggle_notifications", { open: next, unread: notifications.filter((n) => !n.read).length });
+  };
+
+  const toggleUserMenuPanel = () => {
+    const next = !showUserMenu;
+    setShowSearch(false);
+    setShowNotifications(false);
+    setShowRoleSelector(false);
+    setShowUserMenu(next);
+    logHeaderEvent("toggle_user_menu", { open: next });
+  };
+
+  const toggleRoleSelectorPanel = () => {
+    const next = !showRoleSelector;
+    setShowSearch(false);
+    setShowNotifications(false);
+    setShowUserMenu(false);
+    setShowRoleSelector(next);
+    logHeaderEvent("toggle_role_selector", { open: next, roles: selectedRoles });
+  };
+
+  const openThemeCustomizer = () => {
+    closeAllFloatingPanels();
+    setShowThemePanel(true);
+    logHeaderEvent("open_theme_panel");
+  };
+
+  const openBannerCustomizer = () => {
+    closeAllFloatingPanels();
+    setShowBannerPanel(true);
+    logHeaderEvent("open_banner_panel");
+  };
+
+  const markNotificationAsRead = (notificationId: number) => {
+    setNotifications((prev) =>
+      prev.map((notification) =>
+        notification.id === notificationId ? { ...notification, read: true } : notification
+      )
+    );
+  };
+
+  const markAllNotificationsAsRead = () => {
+    setNotifications((prev) => prev.map((notification) => ({ ...notification, read: true })));
+    logHeaderEvent("mark_all_notifications_read");
+  };
+
+  const handleLogout = () => {
+    logHeaderEvent("logout_click", { userId: user.id });
+    alert("La déconnexion sera connectée au service d'authentification en environnement de production.");
+  };
 
   // Fermer les menus au clic extérieur
   useEffect(() => {
@@ -84,33 +196,30 @@ export function Header({ user }: HeaderProps) {
     return () => clearInterval(timer);
   }, []);
 
-  // Notifications mock
-  const notifications = [
-    {
-      id: 1,
-      title: "Demande de congé approuvée",
-      message: "Votre demande du 15-22 Jan a été validée",
-      type: "success" as const,
-      time: "Il y a 2h",
-      read: false,
-    },
-    {
-      id: 2,
-      title: "Nouvelle demande à valider",
-      message: "Fatima Zahra demande un congé annuel",
-      type: "info" as const,
-      time: "Il y a 4h",
-      read: false,
-    },
-    {
-      id: 3,
-      title: "Rappel: Évaluation annuelle",
-      message: "Date limite dans 5 jours",
-      type: "warning" as const,
-      time: "Hier",
-      read: true,
-    },
-  ];
+  // Touche Echap : fermeture rapide des panneaux flottants pour une meilleure ergonomie.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeAllFloatingPanels();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // On bloque le scroll de fond lorsqu'un panneau mobile plein écran est affiché.
+  useEffect(() => {
+    if (showSearch || showNotifications || showUserMenu) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showSearch, showNotifications, showUserMenu]);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -176,7 +285,7 @@ export function Header({ user }: HeaderProps) {
           {/* Mobile actions */}
           <div className="flex items-center gap-1">
             <button
-              onClick={() => setShowSearch(!showSearch)}
+              onClick={toggleSearchPanel}
               className="relative p-2.5 text-slate-600 hover:bg-slate-100 rounded-xl transition-all active:scale-90"
               style={{"--tw-text-opacity": 1} as any}
               onMouseEnter={(e) => {(e.currentTarget.style.color = "var(--action-light)");}}
@@ -186,7 +295,7 @@ export function Header({ user }: HeaderProps) {
             </button>
             <div className="relative">
               <button
-                onClick={() => setShowNotifications(!showNotifications)}
+                onClick={toggleNotificationsPanel}
                 className="relative p-2.5 text-slate-600 hover:bg-slate-100 rounded-xl transition-all active:scale-90"
                 onMouseEnter={(e) => {(e.currentTarget.style.color = "var(--action-light)");}}
                 onMouseLeave={(e) => {(e.currentTarget.style.color = "var(--text-secondary)");}}  
@@ -198,7 +307,7 @@ export function Header({ user }: HeaderProps) {
               </button>
             </div>
             <button
-              onClick={() => setShowUserMenu(!showUserMenu)}
+              onClick={toggleUserMenuPanel}
               className="ml-1 w-9 h-9 text-white rounded-xl flex items-center justify-center text-sm font-bold shadow-sm active:scale-95 transition-transform"
               style={{backgroundColor: "var(--action-light)"}}
             >
@@ -263,7 +372,7 @@ export function Header({ user }: HeaderProps) {
             {/* Sélecteur de rôles (Demo) */}
             <div className="relative hidden md:block" ref={roleSelectorRef}>
               <button
-                onClick={() => setShowRoleSelector(!showRoleSelector)}
+                onClick={toggleRoleSelectorPanel}
                 className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 text-xs sm:text-sm text-amber-700 bg-amber-50 
                          hover:bg-amber-100 rounded-lg border border-amber-200 transition-all hover:shadow-sm active:scale-95"
               >
@@ -301,7 +410,7 @@ export function Header({ user }: HeaderProps) {
 
             {/* Thème */}
             <button
-              onClick={() => setShowThemePanel(true)}
+              onClick={openThemeCustomizer}
               className="hidden sm:flex p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               title="Paramètres du thème"
             >
@@ -310,7 +419,7 @@ export function Header({ user }: HeaderProps) {
 
             {/* Bannières */}
             <button
-              onClick={() => setShowBannerPanel(true)}
+              onClick={openBannerCustomizer}
               className="hidden sm:flex p-2 text-slate-500 hover:text-[#1e3a5f] hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               title="Gérer les bannières"
             >
@@ -328,7 +437,7 @@ export function Header({ user }: HeaderProps) {
             {/* Notifications */}
             <div className="relative" ref={notificationsRef}>
               <button
-                onClick={() => setShowNotifications(!showNotifications)}
+                onClick={toggleNotificationsPanel}
                 className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
                 onMouseEnter={(e) => {(e.currentTarget.style.color = "var(--action-light)");}}
                 onMouseLeave={(e) => {(e.currentTarget.style.color = "var(--text-secondary)");}}  
@@ -346,7 +455,10 @@ export function Header({ user }: HeaderProps) {
                       <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Notifications</h3>
                       <p className="text-xs text-slate-500 dark:text-slate-400">{unreadCount} non lue(s)</p>
                     </div>
-                    <button className="text-xs text-[#1e3a5f] dark:text-sky-400 hover:text-[#2a4a73] dark:hover:text-sky-300 font-medium hover:underline">
+                    <button
+                      onClick={markAllNotificationsAsRead}
+                      className="text-xs text-[#1e3a5f] dark:text-sky-400 hover:text-[#2a4a73] dark:hover:text-sky-300 font-medium hover:underline"
+                    >
                       Tout marquer comme lu
                     </button>
                   </div>
@@ -354,6 +466,7 @@ export function Header({ user }: HeaderProps) {
                     {notifications.map((notification) => (
                       <div
                         key={notification.id}
+                        onClick={() => markNotificationAsRead(notification.id)}
                         className={`flex gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer border-b border-slate-50 dark:border-slate-700/50 last:border-0 transition-colors ${
                           !notification.read ? "bg-amber-50/50 dark:bg-amber-900/20" : ""
                         }`}
@@ -395,7 +508,7 @@ export function Header({ user }: HeaderProps) {
             {/* Menu utilisateur */}
             <div className="relative" ref={userMenuRef}>
               <button
-                onClick={() => setShowUserMenu(!showUserMenu)}
+                onClick={toggleUserMenuPanel}
                 className="flex items-center gap-1 sm:gap-2 p-1.5 hover:bg-slate-100 rounded-lg transition-colors active:scale-95"
               >
                 <div className="w-8 sm:w-9 h-8 sm:h-9 text-white rounded-lg flex items-center justify-center text-xs sm:text-sm font-bold shadow-sm" style={{backgroundColor: "var(--action-light)"}}>
@@ -448,6 +561,7 @@ export function Header({ user }: HeaderProps) {
                   </div>
                   <div className="border-t border-slate-100 pt-2 px-2 pb-2">
                     <button
+                      onClick={handleLogout}
                       className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-rose-600 hover:bg-rose-50 rounded-lg transition-colors font-medium"
                     >
                       <LogOut className="w-4 h-4" />
@@ -476,7 +590,7 @@ export function Header({ user }: HeaderProps) {
                   autoFocus
                 />
                 <button
-                  onClick={() => setShowSearch(false)}
+                  onClick={closeAllFloatingPanels}
                   className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 bg-slate-200/80 rounded-full transition-colors"
                 >
                   <X className="w-4 h-4" />
@@ -501,12 +615,18 @@ export function Header({ user }: HeaderProps) {
                 <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Notifications</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">{unreadCount} non lue(s)</p>
               </div>
-              <button className="text-sm text-[#1e3a5f] dark:text-sky-400 font-semibold">Tout lire</button>
+              <button
+                onClick={markAllNotificationsAsRead}
+                className="text-sm text-[#1e3a5f] dark:text-sky-400 font-semibold"
+              >
+                Tout lire
+              </button>
             </div>
             <div className="overflow-y-auto max-h-[50vh] pb-6 scrollbar-thin">
               {notifications.map((notification) => (
                 <div
                   key={notification.id}
+                  onClick={() => markNotificationAsRead(notification.id)}
                   className={`flex gap-3 px-5 py-4 active:bg-slate-50 dark:active:bg-slate-700/50 transition-colors border-b border-slate-50 dark:border-slate-700/50 ${!notification.read ? 'bg-amber-50/50 dark:bg-amber-900/20' : ''}`}
                 >
                   <div className="flex-shrink-0 mt-0.5 w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
@@ -559,7 +679,10 @@ export function Header({ user }: HeaderProps) {
               </a>
             </div>
             <div className="border-t border-slate-100 px-3 py-3 pb-6">
-              <button className="flex items-center gap-4 w-full px-4 py-3.5 text-rose-600 active:bg-rose-50 rounded-xl transition-colors">
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-4 w-full px-4 py-3.5 text-rose-600 active:bg-rose-50 rounded-xl transition-colors"
+              >
                 <LogOut className="w-5 h-5" />
                 <span className="font-semibold">Déconnexion</span>
               </button>

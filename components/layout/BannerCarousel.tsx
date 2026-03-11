@@ -11,7 +11,7 @@ export function BannerCarousel() {
 
   const sortedBanners = [...banners].sort((a, b) => a.order - b.order);
 
-  // Auto-play carousel
+  // Carrousel autoplay
   useEffect(() => {
     if (!isAutoPlay || sortedBanners.length === 0) return;
 

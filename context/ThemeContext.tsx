@@ -365,14 +365,14 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   const colors = darkMode ? palette.colors.dark : palette.colors.light;
   const root = document.documentElement;
 
-  // Toggle dark class
+  // Basculer la classe dark
   if (darkMode) {
     root.classList.add("dark");
   } else {
     root.classList.remove("dark");
   }
 
-  // Set CSS variables
+  // Définir les variables CSS
   root.style.setProperty("--primary", colors.primary);
   root.style.setProperty("--primary-hover", shiftHex(colors.primary, darkMode ? 15 : -15));
   root.style.setProperty("--primary-muted", darkMode ? `${colors.primary}40` : `${colors.primary}20`);
@@ -387,25 +387,25 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   root.style.setProperty("--card", darkMode ? colors.muted : "#ffffff");
   root.style.setProperty("--card-foreground", colors.foreground);
   
-  // Action colors
+  // Couleurs d'action
   root.style.setProperty("--action-light", colors.primary);
   root.style.setProperty("--action-hover", shiftHex(colors.primary, darkMode ? 15 : -15));
   root.style.setProperty("--action-active", shiftHex(colors.primary, darkMode ? 25 : -25));
   root.style.setProperty("--action-subtle-bg", darkMode ? `${colors.primary}20` : `${colors.primary}10`);
   root.style.setProperty("--action-subtle-border", darkMode ? `${colors.primary}40` : `${colors.primary}30`);
   
-  // Surface colors for dark mode elevation
+  // Couleurs de surface pour l'élévation en mode sombre
   root.style.setProperty("--surface-base", darkMode ? colors.muted : "#ffffff");
   root.style.setProperty("--surface-subtle", darkMode ? colors.background : "#f8fafc");
   root.style.setProperty("--surface-hover", darkMode ? adjustBrightness(colors.muted, 12) : "#f1f5f9");
   root.style.setProperty("--surface-active", darkMode ? adjustBrightness(colors.muted, 20) : "#e2e8f0");
   
-  // Border colors
+  // Couleurs des bordures
   root.style.setProperty("--border-default", darkMode ? adjustBrightness(colors.muted, 18) : "#e2e8f0");
   root.style.setProperty("--border-subtle", darkMode ? adjustBrightness(colors.muted, 10) : "#f1f5f9");
   root.style.setProperty("--border-strong", darkMode ? adjustBrightness(colors.muted, 30) : "#94a3b8");
   
-  // Dark mode glow effects
+  // Effets de lueur en mode sombre
   if (darkMode) {
     root.style.setProperty("--glow-primary", `0 0 20px ${colors.primary}30`);
     root.style.setProperty("--glow-accent", `0 0 20px ${colors.accent}25`);
@@ -422,9 +422,9 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   // Define comprehensive dark/light color mapping
   // ═══════════════════════════════════════════════════════════════════════════
   
-  // Surface colors (backgrounds)
-  // In dark mode, cards should be slightly lighter than the background for contrast
-  const surface0    = darkMode ? colors.muted : "#ffffff";  // Cards use muted (elevated surface)
+  // Couleurs de surface (arrière-plans)
+  // En mode sombre, les cartes doivent être légèrement plus claires que l'arrière-plan pour le contraste
+  const surface0    = darkMode ? colors.muted : "#ffffff";  // Les cartes utilisent muted (surface surélevée)
   const surface50   = darkMode ? adjustBrightness(colors.muted, 6)  : "#f8fafc";
   const surface100  = darkMode ? adjustBrightness(colors.muted, 12) : "#f1f5f9";
   const surface200  = darkMode ? adjustBrightness(colors.muted, 18) : "#e2e8f0";
