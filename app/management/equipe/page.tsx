@@ -70,7 +70,7 @@ export default function MonEquipePage() {
     return filteredAgents.slice(start, start + itemsPerPage);
   }, [filteredAgents, currentPage, itemsPerPage]);
 
-  // Reset à la page 1 quand les filtres changent
+  // Réinitialiser à la page 1 quand les filtres changent
   React.useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, selectedEntite, selectedStatut, selectedSituation]);
@@ -126,20 +126,20 @@ export default function MonEquipePage() {
       {/* Sidebar */}
       <Sidebar userRoles={selectedRoles} />
 
-      {/* Main Content Area */}
+      {/* Zone principale de contenu */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Sticky Header + Navigation Container */}
+        {/* Conteneur fixe de l'en-tête et de la navigation */}
         <div className="sticky top-0 z-50 bg-white">
           <Header user={user} />
           <Navigation userRoles={selectedRoles} />
         </div>
 
-        {/* Page Content */}
+        {/* Contenu de la page */}
         <main className="flex-1 overflow-y-auto">
-          {/* Page Header */}
+          {/* En-tête de page */}
           <div className="bg-white dark:bg-slate-800 border-b border-[var(--border-default)] dark:border-slate-700">
             <div className="px-6 py-4">
-              {/* Breadcrumb */}
+              {/* Fil d'Ariane */}
               <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-4">
                 <Link href="/" className="hover:text-[var(--action-light)]">Accueil</Link>
                 <ChevronRight className="w-4 h-4" />
@@ -177,7 +177,7 @@ export default function MonEquipePage() {
             </div>
           </div>
 
-          {/* Content Area */}
+          {/* Zone de contenu */}
           <div className="p-6">
             {/* Barre de recherche et filtres */}
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-[var(--border-default)] dark:border-slate-700 p-4 mb-6 shadow-sm">

@@ -92,9 +92,9 @@ export function MiniUIPreview({ colors, isDark = false, size = "md" }: MiniUIPre
           <div className="w-1.5 h-1.5 rounded-sm opacity-50" style={{ backgroundColor: "#fff" }} />
         </div>
         
-        {/* Main content */}
+        {/* Contenu principal */}
         <div className="flex-1 flex flex-col p-1 gap-0.5">
-          {/* Header */}
+          {/* En-tête */}
           <div 
             className={`${s.header} w-full rounded-sm flex items-center px-1 gap-0.5`}
             style={{ backgroundColor: cardBg }}
@@ -104,9 +104,9 @@ export function MiniUIPreview({ colors, isDark = false, size = "md" }: MiniUIPre
             <div className="w-1 h-1 rounded-full" style={{ backgroundColor: colors.accent }} />
           </div>
           
-          {/* Content area */}
+          {/* Zone de contenu */}
           <div className="flex-1 flex gap-0.5">
-            {/* Main cards */}
+            {/* Cartes principales */}
             <div className="flex-1 space-y-0.5">
               <div 
                 className={`${s.card} w-full rounded-sm`}
@@ -117,7 +117,7 @@ export function MiniUIPreview({ colors, isDark = false, size = "md" }: MiniUIPre
                 <div className={`${s.card} flex-1 rounded-sm`} style={{ backgroundColor: cardBg }} />
               </div>
             </div>
-            {/* Side panel */}
+            {/* Panneau latéral */}
             <div className="w-1/4 space-y-0.5">
               <div className={`${s.card} w-full rounded-sm`} style={{ backgroundColor: cardBg }} />
               <div className={`${s.card} w-full rounded-sm`} style={{ backgroundColor: colors.accent, opacity: 0.7 }} />
@@ -148,12 +148,12 @@ interface ThemePreviewCardProps {
 export function ThemePreviewCard({ name, description, colors, isDark }: ThemePreviewCardProps) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-      {/* Mini UI Preview */}
+      {/* Aperçu mini de l'interface */}
       <div className="p-3 bg-gradient-to-b from-slate-50 to-slate-100/50 border-b border-slate-100">
         <MiniUIPreview colors={colors} isDark={isDark} size="lg" />
       </div>
       
-      {/* Theme info */}
+      {/* Informations sur le thème */}
       <div className="p-4">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex-1 min-w-0">
@@ -261,12 +261,12 @@ export function ThemeCard({ id, name, gradient, colors, isActive, isDark, onClic
           : "ring-1 ring-slate-200 hover:ring-slate-300 hover:shadow-sm"
         }`}
     >
-      {/* Mini preview section */}
+      {/* Section d'aperçu miniature */}
       <div className={`p-2.5 transition-colors duration-200 ${isActive ? "bg-[#1e3a5f]/5" : "bg-slate-50 group-hover:bg-slate-100"}`}>
         <MiniUIPreview colors={colors} isDark={isDark} size="sm" />
       </div>
       
-      {/* Card footer */}
+      {/* Pied de carte */}
       <div className="px-3 py-2.5 bg-white flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className={`text-sm font-semibold truncate transition-colors ${isActive ? "text-[#1e3a5f]" : "text-slate-700"}`}>
@@ -301,7 +301,7 @@ export function ThemeCard({ id, name, gradient, colors, isActive, isDark, onClic
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// SECTION HEADER - Clean section separation with better hierarchy
+// EN-TÊTE DE SECTION - Séparation claire des sections avec une meilleure hiérarchie
 // ═══════════════════════════════════════════════════════════════════════════════
 interface SectionHeaderProps {
   title: string;
@@ -342,7 +342,7 @@ export function SectionHeader({ title, badge, icon: Icon, action }: SectionHeade
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// TIP CARD - Information/tip display with icon
+// CARTE DE CONSEIL - Affichage d'une information ou d'un conseil avec icône
 // ═══════════════════════════════════════════════════════════════════════════════
 interface TipCardProps {
   icon?: LucideIcon;
@@ -367,7 +367,7 @@ export function TipCard({ icon: Icon = Lightbulb, iconColor = "text-amber-600", 
 // EXPORTATIONS HÉRÉDITAIRES - Alias de compatibilité rétroactive
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// DarkModeCard - enveloppe maintenant AppearanceModeSelector pour compatibilité rétroactive
+// DarkModeCard enveloppe désormais `AppearanceModeSelector` pour la compatibilité rétroactive
 interface DarkModeCardProps {
   isDark: boolean;
   onToggle: () => void;

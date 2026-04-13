@@ -42,7 +42,7 @@ import { Agent } from "@/types/agent";
 import { getCurrentUser } from "@/lib/auth";
 import { useRoles } from "@/context/RoleContext";
 
-// ID de l'utilisateur connecté (DEMO UTILISATEUR)
+// Identifiant de l'utilisateur connecté (démo utilisateur)
 const CURRENT_USER_ID = "1";
 
 // Types pour le menu de navigation
@@ -55,7 +55,7 @@ interface NavMenuItem {
   children?: NavMenuItem[];
 }
 
-// Composant Menu de Navigation sur la page
+// Composant de navigation interne de la page
 function PageNavigation({ 
   activeSection, 
   onSectionClick 
@@ -97,7 +97,7 @@ function PageNavigation({
 
   return (
     <div className="bg-white dark:bg-slate-800 rounded-xl border border-[var(--border-default)] dark:border-slate-700 shadow-sm overflow-hidden">
-      {/* Header du menu */}
+      {/* En-tête du menu */}
       <div className="px-4 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white">
         <h3 className="font-semibold flex items-center gap-2 text-sm">
           <BookOpen className="w-4 h-4" />
@@ -105,7 +105,7 @@ function PageNavigation({
         </h3>
       </div>
 
-      {/* Menu items */}
+      {/* Éléments du menu */}
       <div className="p-2">
         <nav className="space-y-0.5">
           {menuItems.map((item) => (
@@ -196,7 +196,7 @@ function PageNavigation({
   );
 }
 
-// Composant Section Collapsable
+// Composant de section repliable
 interface CollapsibleSectionProps {
   id: string;
   title: string;
@@ -288,7 +288,7 @@ export default function MaFicheAgentPage() {
   const [activeSection, setActiveSection] = useState("identite");
 
   useEffect(() => {
-    // Charger les données de l'utilisateur connecté (DEMO UTILISATEUR)
+    // Charger les données de l'utilisateur connecté (démo utilisateur)
     const foundAgent = getAgentById(CURRENT_USER_ID);
     if (foundAgent) {
       setAgent(foundAgent);
@@ -382,20 +382,20 @@ export default function MaFicheAgentPage() {
       {/* Sidebar */}
       <Sidebar userRoles={selectedRoles} />
 
-      {/* Main Content Area */}
+      {/* Zone principale de contenu */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Sticky Header + Navigation Container */}
+        {/* Conteneur fixe de l'en-tête et de la navigation */}
         <div className="sticky top-0 z-50 bg-white">
           <Header user={user} />
           <Navigation userRoles={selectedRoles} />
         </div>
 
-        {/* Page Content */}
+        {/* Contenu de la page */}
         <main className="flex-1 overflow-y-auto">
-          {/* Page Header */}
+          {/* En-tête de page */}
           <div className="bg-white dark:bg-slate-800 border-b border-[var(--border-default)] dark:border-slate-700">
             <div className="px-6 py-4">
-              {/* Breadcrumb */}
+              {/* Fil d'Ariane */}
               <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-4">
                 <Link href="/" className="hover:text-[var(--action-light)]">Accueil</Link>
                 <ChevronRight className="w-4 h-4" />
@@ -470,12 +470,12 @@ export default function MaFicheAgentPage() {
             </div>
           </div>
 
-          {/* Content Area with Page Navigation */}
+          {/* Zone de contenu avec navigation interne */}
           <div className="p-6">
             <div className="flex gap-6">
-              {/* Main Content - Sections */}
+              {/* Contenu principal - sections */}
               <div className="flex-1 min-w-0 space-y-6">
-                {/* Section 1: Identité */}
+                {/* Section 1 : identité */}
                 <CollapsibleSection
                   id="identite"
                   title="Identité"
@@ -541,7 +541,7 @@ export default function MaFicheAgentPage() {
                   </div>
                 </CollapsibleSection>
 
-                {/* Section 2: Coordonnées personnelles */}
+                {/* Section 2 : coordonnées personnelles */}
                 <CollapsibleSection
                   id="coordonnees-perso"
                   title="Coordonnées Personnelles"
@@ -583,7 +583,7 @@ export default function MaFicheAgentPage() {
                   </div>
                 </CollapsibleSection>
 
-                {/* Section 3: Coordonnées professionnelles */}
+                {/* Section 3 : coordonnées professionnelles */}
                 <CollapsibleSection
                   id="coordonnees-pro"
                   title="Coordonnées Professionnelles"
@@ -631,7 +631,7 @@ export default function MaFicheAgentPage() {
                   </div>
                 </CollapsibleSection>
 
-                {/* Section 4: Coordonnées bancaires */}
+                {/* Section 4 : coordonnées bancaires */}
                 <CollapsibleSection
                   id="bancaires"
                   title="Coordonnées Bancaires"
@@ -669,7 +669,7 @@ export default function MaFicheAgentPage() {
                   </div>
                 </CollapsibleSection>
 
-                {/* Section 5: Informations administratives */}
+                {/* Section 5 : informations administratives */}
                 <CollapsibleSection
                   id="donnees-admin"
                   title="Informations Administratives"
@@ -766,7 +766,7 @@ export default function MaFicheAgentPage() {
                 </div>
               </div>
 
-              {/* Sticky Page Navigation - Right Side */}
+              {/* Navigation fixe de la page - côté droit */}
               <div className="hidden xl:block w-64 flex-shrink-0">
                 <div className="sticky top-24">
                   <PageNavigation 

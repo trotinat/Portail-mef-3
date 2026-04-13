@@ -68,10 +68,10 @@ export function Header({ user }: HeaderProps) {
   const notificationsRef = useRef<HTMLDivElement>(null);
   const roleSelectorRef = useRef<HTMLDivElement>(null);
 
-  // Référence simple pour différencier les interactions desktop/mobile si besoin d'évolution.
+  // Référence simple pour différencier les interactions ordinateur/mobile si besoin d'évolution.
   const isMobileView = typeof window !== "undefined" ? window.innerWidth < 640 : false;
 
-  // Notifications mock pilotées par l'état pour permettre la lecture/archivage côté UI.
+  // Notifications fictives pilotées par l'état pour permettre la lecture et l'archivage côté interface.
   const [notifications, setNotifications] = useState<HeaderNotification[]>([
     {
       id: 1,
@@ -238,7 +238,7 @@ export function Header({ user }: HeaderProps) {
 
   return (
     <header className="relative z-20 bg-white border-b border-slate-200 shadow-sm">
-      {/* Barre supérieure - Navy institutionnel - Desktop only */}
+      {/* Barre supérieure - bleu marine institutionnel - uniquement sur ordinateur */}
       <div style={{ backgroundColor: "var(--action-light)" }} className="hidden sm:block">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-9 text-xs">
@@ -270,10 +270,10 @@ export function Header({ user }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile Header - Clean minimal design */}
+      {/* En-tête mobile - design minimal et épuré */}
       <div className="sm:hidden bg-gradient-to-b from-white to-slate-50/80 border-b border-slate-100">
         <div className="flex items-center justify-between h-14 px-4 pl-14">
-          {/* Logo centered */}
+          {/* Logo centré */}
           <a href="/" className="flex items-center gap-2 flex-1">
             <img src="/logo.png" alt="MEF" className="h-8 w-auto" />
             <div className="flex flex-col">
@@ -282,7 +282,7 @@ export function Header({ user }: HeaderProps) {
             </div>
           </a>
           
-          {/* Mobile actions */}
+          {/* Actions mobiles */}
           <div className="flex items-center gap-1">
             <button
               onClick={toggleSearchPanel}
@@ -317,10 +317,10 @@ export function Header({ user }: HeaderProps) {
         </div>
       </div>
 
-      {/* Barre principale - Desktop */}
+      {/* Barre principale - ordinateur */}
       <div className="hidden sm:block px-3 sm:px-6 lg:px-8 bg-white border-b border-slate-200">
         <div className="flex items-center justify-between h-14 gap-3 sm:gap-4 lg:gap-6">
-          {/* Logo et titre - Tablet */}
+          {/* Logo et titre - tablette */}
           <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 lg:hidden">
             <a href="/" className="flex items-center gap-2 sm:gap-3 group">
               <img
@@ -339,7 +339,7 @@ export function Header({ user }: HeaderProps) {
             </a>
           </div>
 
-          {/* Barre de recherche - Desktop */}
+          {/* Barre de recherche - ordinateur */}
           <div className="flex-1 max-w-2xl hidden lg:block">
             <div className="relative group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 transition-colors" style={{color: "var(--text-muted)"}} />
@@ -366,10 +366,10 @@ export function Header({ user }: HeaderProps) {
             </div>
           </div>
 
-          {/* Actions - Desktop/Tablet */}
+          {/* Actions - ordinateur / tablette */}
           <div className="flex items-center gap-1 sm:gap-2 lg:gap-2">
 
-            {/* Sélecteur de rôles (Demo) */}
+            {/* Sélecteur de rôles (démo) */}
             <div className="relative hidden md:block" ref={roleSelectorRef}>
               <button
                 onClick={toggleRoleSelectorPanel}
@@ -574,7 +574,7 @@ export function Header({ user }: HeaderProps) {
           </div>
         </div>
 
-        {/* Barre de recherche mobile - Floating style */}
+        {/* Barre de recherche mobile - style flottant */}
         {showSearch && (
           <div className="sm:hidden fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg animate-slide-down safe-area-top">
             <div className="p-4 pt-5">
@@ -602,7 +602,7 @@ export function Header({ user }: HeaderProps) {
         )}
       </div>
 
-      {/* Mobile Notifications Panel */}
+      {/* Panneau mobile des notifications */}
       {showNotifications && (
         <div className="sm:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" onClick={() => setShowNotifications(false)}>
           <div 
@@ -644,7 +644,7 @@ export function Header({ user }: HeaderProps) {
         </div>
       )}
 
-      {/* Mobile User Menu Panel */}
+      {/* Panneau mobile du menu utilisateur */}
       {showUserMenu && (
         <div className="sm:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" onClick={() => setShowUserMenu(false)}>
           <div 

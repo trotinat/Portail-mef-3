@@ -1,4 +1,4 @@
-// Mock Data pour les Agents - Développement & RH
+// Données fictives pour les agents - Développement & RH
 import { Agent } from "@/types/agent";
 
 export const mockAgents: Agent[] = [

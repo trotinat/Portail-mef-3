@@ -116,7 +116,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
         {/* ═══════════ SCROLLABLE CONTENT ═══════════ */}
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6 scrollbar-thin">
           
-          {/* Appearance Mode Selector */}
+          {/* Sélecteur du mode d'apparence */}
           <section>
             <SectionHeader title="Mode d'affichage" />
             <AppearanceModeSelector 
@@ -125,7 +125,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
             />
           </section>
 
-          {/* Active Palette Preview */}
+          {/* Aperçu de la palette active */}
           {currentPalette && currentColors && (
             <section>
               <SectionHeader title="Thème actif" />
@@ -142,7 +142,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
             </section>
           )}
 
-          {/* Category Filter */}
+          {/* Filtre par catégorie */}
           <section>
             <SectionHeader 
               title="Palettes disponibles" 
@@ -155,7 +155,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
             />
           </section>
 
-          {/* Palette Grid */}
+          {/* Grille des palettes */}
           <section className="grid grid-cols-2 gap-3">
             {filteredPalettes.map((palette) => {
               const colors = isDark ? palette.colors.dark : palette.colors.light;
@@ -178,7 +178,7 @@ export function ThemePanel({ open, onClose }: ThemePanelProps) {
             })}
           </section>
 
-          {/* Info Note */}
+          {/* Note d'information */}
           <TipCard icon={Sparkles} iconColor="text-amber-500">
             <strong className="font-semibold text-amber-800">Astuce:</strong> Les thèmes s'appliquent instantanément et sont 
             mémorisés automatiquement.

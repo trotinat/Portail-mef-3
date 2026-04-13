@@ -8,19 +8,19 @@ Description : Système de design professionnel avec tokens typographiques et pal
 */
 
 /**
- * TYPOGRAPHY & COLOR SYSTEM - Enhanced Professional Design
- * Implementation Guide for Institutional Excellence
- * 
- * This file contains all the enhanced design tokens needed to upgrade
- * your theme system to public institution standards
+ * SYSTÈME TYPOGRAPHIQUE ET COLORIMÉTRIQUE - Design professionnel enrichi
+ * Guide d'implémentation pour une qualité institutionnelle
+ *
+ * Ce fichier contient l'ensemble des jetons de design nécessaires pour faire
+ * évoluer le système de thème vers un niveau conforme aux standards du secteur public.
  */
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 1. TYPOGRAPHY SYSTEM - Semantic Font Hierarchy
+// 1. SYSTÈME TYPOGRAPHIQUE - Hiérarchie sémantique des polices
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const typographySystem = {
-  // Micro typography for labels, badges, help text
+  // Micro-typographie pour les libellés, badges et textes d'aide
   caption: {
     fontSize: "12px",
     lineHeight: "1.5",
@@ -29,28 +29,28 @@ export const typographySystem = {
     textTransform: "uppercase",
   },
 
-  // Small text for secondary information
+  // Petit texte pour les informations secondaires
   small: {
     fontSize: "13px",
     lineHeight: "1.5",
     fontWeight: "400",
   },
 
-  // Body text - primary reading content
+  // Texte courant - contenu principal de lecture
   body: {
     fontSize: "16px",
-    lineHeight: "1.6", // Better readability for long text
+    lineHeight: "1.6", // Meilleure lisibilité pour les textes longs
     fontWeight: "400",
   },
 
-  // Body small - secondary content
+  // Corps petit - contenu secondaire
   bodySmall: {
     fontSize: "14px",
     lineHeight: "1.5",
     fontWeight: "400",
   },
 
-  // Subtitle - emphasis within sections
+  // Sous-titre - mise en avant dans les sections
   subtitle: {
     fontSize: "14px",
     lineHeight: "1.5",
@@ -58,7 +58,7 @@ export const typographySystem = {
     letterSpacing: "0.2px",
   },
 
-  // Card title - component headers
+  // Titre de carte - en-têtes de composants
   heading4: {
     fontSize: "16px",
     lineHeight: "1.4",
@@ -66,7 +66,7 @@ export const typographySystem = {
     letterSpacing: "0px",
   },
 
-  // Section subheading
+  // Sous-titre de section
   heading3: {
     fontSize: "20px",
     lineHeight: "1.35",
@@ -74,7 +74,7 @@ export const typographySystem = {
     letterSpacing: "0px",
   },
 
-  // Page section heading
+  // Titre de section de page
   heading2: {
     fontSize: "28px",
     lineHeight: "1.3",
@@ -82,7 +82,7 @@ export const typographySystem = {
     letterSpacing: "-0.5px",
   },
 
-  // Page hero title
+  // Titre principal de page
   heading1: {
     fontSize: "36px",
     lineHeight: "1.2",
@@ -90,7 +90,7 @@ export const typographySystem = {
     letterSpacing: "-0.8px",
   },
 
-  // Mobile responsive overrides
+  // Ajustements responsive pour mobile
   responsive: {
     heading1: {
       mobile: { fontSize: "28px", lineHeight: "1.25" },
@@ -111,206 +111,206 @@ export const typographySystem = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 2. SEMANTIC COLOR SYSTEM - Action, Intent, Status
+// 2. SYSTÈME DE COULEURS SÉMANTIQUES - Action, intention, statut
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const semanticColors = {
-  // **PRIMARY** - Links, primary buttons, focus indicators
-  // Used for main user actions
+  // **PRIMAIRE** - Liens, boutons principaux, indicateurs de focus
+  // Utilisé pour les actions principales de l'utilisateur
   action: {
-    light: "#1e3a5f",      // Navy - strong, institutional
-    hover: "#152a45",      // Darker on hover for feedback
-    active: "#0f1a30",     // Darkest on press
-    disabled: "#a1afc0",   // Grayed out when disabled
+    light: "#1e3a5f",      // Bleu marine - fort, institutionnel
+    hover: "#152a45",      // Plus sombre au survol pour le retour visuel
+    active: "#0f1a30",     // Le plus sombre à l'appui
+    disabled: "#a1afc0",   // Grisé quand désactivé
   },
 
-  // **SECONDARY** - Secondary buttons, borders, dividers
-  // Lower visual weight than primary
+  // **SECONDAIRE** - Boutons secondaires, bordures, séparateurs
+  // Poids visuel inférieur au primaire
   secondary: {
-    light: "#2a4a73",      // Slightly lighter navy
-    hover: "#1e3a5f",      // Shift toward primary on hover
+    light: "#2a4a73",      // Bleu marine légèrement plus clair
+    hover: "#1e3a5f",      // Se rapproche du primaire au survol
     active: "#152a45",
-    disabled: "#cbd5e1",   // Subtle border gray
+    disabled: "#cbd5e1",   // Gris de bordure discret
   },
 
-  // **ACCENT** - Warnings, highlights, tags (use sparingly!)
-  // Gold/amber - only for non-critical attention
+  // **ACCENT** - Avertissements, mises en avant, tags (à utiliser avec parcimonie)
+  // Doré / ambre - uniquement pour une attention non critique
   accent: {
-    light: "#d4af37",      // Warm gold for institutional elegance
-    hover: "#c2a02c",      // Darker on hover
-    active: "#a9893a",     // Pressed state
+    light: "#d4af37",      // Doré chaleureux pour une élégance institutionnelle
+    hover: "#c2a02c",      // Plus sombre au survol
+    active: "#a9893a",     // État pressé
   },
 
-  // **SUCCESS** - Positive actions, confirmations, completion
+  // **SUCCÈS** - Actions positives, confirmations, complétion
   success: {
     text: {
-      light: "#15803d",    // Dark green text
-      dark: "#86efac",     // Light green text on dark bg
+      light: "#15803d",    // Texte vert foncé
+      dark: "#86efac",     // Texte vert clair sur fond sombre
     },
     background: {
-      light: "#f0fdf4",    // Very light green
-      dark: "rgba(34,197,94,0.15)",  // Tinted for dark mode
+      light: "#f0fdf4",    // Vert très clair
+      dark: "rgba(34,197,94,0.15)",  // Teinté pour le mode sombre
     },
     border: {
-      light: "#86efac",    // Light green border
-      dark: "rgba(34,197,94,0.4)",   // Tinted for dark mode
+      light: "#86efac",    // Bordure vert clair
+      dark: "rgba(34,197,94,0.4)",   // Teinté pour le mode sombre
     },
   },
 
-  // **WARNING** - Cautions, non-critical alerts, pending
+  // **AVERTISSEMENT** - Vigilance, alertes non critiques, en attente
   warning: {
     text: {
-      light: "#b45309",    // Dark orange text
-      dark: "#fbbf24",     // Light amber text
+      light: "#b45309",    // Texte orange foncé
+      dark: "#fbbf24",     // Texte ambre clair
     },
     background: {
-      light: "#fffbeb",    // Very light amber
+      light: "#fffbeb",    // Ambre très clair
       dark: "rgba(251,191,36,0.15)",
     },
     border: {
-      light: "#fbbf24",    // Amber border
+      light: "#fbbf24",    // Bordure ambre
       dark: "rgba(251,191,36,0.4)",
     },
   },
 
-  // **ERROR/DANGER** - Destructive actions, critical alerts, errors
+  // **ERREUR / DANGER** - Actions destructrices, alertes critiques, erreurs
   error: {
     text: {
-      light: "#991b1b",    // Dark red text
-      dark: "#fca5a5",     // Light red text
+      light: "#991b1b",    // Texte rouge foncé
+      dark: "#fca5a5",     // Texte rouge clair
     },
     background: {
-      light: "#fef2f2",    // Very light red
+      light: "#fef2f2",    // Rouge très clair
       dark: "rgba(248,113,113,0.15)",
     },
     border: {
-      light: "#fca5a5",    // Light red border
+      light: "#fca5a5",    // Bordure rouge clair
       dark: "rgba(248,113,113,0.4)",
     },
   },
 
-  // **INFO** - Informational messages, secondary info
+  // **INFO** - Messages informatifs, informations secondaires
   info: {
     text: {
-      light: "#1e40af",    // Dark blue text
-      dark: "#93c5fd",     // Light blue text
+      light: "#1e40af",    // Texte bleu foncé
+      dark: "#93c5fd",     // Texte bleu clair
     },
     background: {
-      light: "#eff6ff",    // Very light blue
+      light: "#eff6ff",    // Bleu très clair
       dark: "rgba(96,165,250,0.15)",
     },
     border: {
-      light: "#93c5fd",    // Light blue border
+      light: "#93c5fd",    // Bordure bleu clair
       dark: "rgba(96,165,250,0.4)",
     },
   },
 
-  // **SURFACES & ELEVATION** - Background levels and layering
+  // **SURFACES ET ÉLÉVATION** - Niveaux de fond et superposition
   surface: {
     default: {
-      light: "#ffffff",    // Pure white for primary content
-      dark: "#1a2332",     // Elevated card on dark background
+      light: "#ffffff",    // Blanc pur pour le contenu principal
+      dark: "#1a2332",     // Carte surélevée sur fond sombre
     },
     subtle: {
-      light: "#f8fafc",    // Barely visible background
-      dark: "#0f1a1f",     // Barely visible on dark
+      light: "#f8fafc",    // Fond à peine visible
+      dark: "#0f1a1f",     // À peine visible en sombre
     },
     interactive: {
-      light: "#f1f5f9",    // Hover/focus state on light
-      dark: "#253244",     // Hover state on dark
+      light: "#f1f5f9",    // État survol / focus en clair
+      dark: "#253244",     // État survol en sombre
     },
     disabled: {
-      light: "#e2e8f0",    // Disabled component background
-      dark: "#1e293b",     // Disabled on dark
+      light: "#e2e8f0",    // Fond de composant désactivé
+      dark: "#1e293b",     // Désactivé en sombre
     },
   },
 
-  // **TEXT** - Reading hierarchy
+  // **TEXTE** - Hiérarchie de lecture
   text: {
     primary: {
-      light: "#0f172a",    // High contrast reading
+      light: "#0f172a",    // Lecture à fort contraste
       dark: "#f1f5f9",
     },
     secondary: {
-      light: "#475569",    // Secondary information
+      light: "#475569",    // Information secondaire
       dark: "#cbd5e1",
     },
     muted: {
-      light: "#94a3b8",    // Help text, metadata
+      light: "#94a3b8",    // Texte d'aide, métadonnées
       dark: "#64748b",
     },
     disabled: {
-      light: "#cbd5e1",    // Disabled text
+      light: "#cbd5e1",    // Texte désactivé
       dark: "#475569",
     },
   },
 
-  // **BORDERS & DIVIDERS** - Structural elements
+  // **BORDURES ET SÉPARATEURS** - Éléments structurels
   border: {
     default: {
-      light: "#cbd5e1",    // Standard border
-      dark: "rgb(74 122 181 / 0.2)",  // Primary-tinted subtle
+      light: "#cbd5e1",    // Bordure standard
+      dark: "rgb(74 122 181 / 0.2)",  // Variante subtile teintée primaire
     },
     subtle: {
-      light: "#e2e8f0",    // Very subtle border
+      light: "#e2e8f0",    // Bordure très discrète
       dark: "rgb(30 58 95 / 0.15)",
     },
     interactive: {
-      light: "#94a3b8",    // Borders on interactive elements
+      light: "#94a3b8",    // Bordures des éléments interactifs
       dark: "rgb(74 122 181 / 0.4)",
     },
   },
 
-  // **FOCUS/RING** - Accessibility indicator
+  // **FOCUS / ANNEAU** - Indicateur d'accessibilité
   focus: {
-    light: "rgb(30 58 95 / 0.5)",   // Semi-transparent primary
-    dark: "rgb(74 122 181 / 0.6)",  // Adjusted for dark
-    offset: "2px",                   // Space from element
+    light: "rgb(30 58 95 / 0.5)",   // Primaire semi-transparent
+    dark: "rgb(74 122 181 / 0.6)",  // Ajusté pour le mode sombre
+    offset: "2px",                   // Espace autour de l'élément
   },
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 3. ELEVATION SYSTEM - Shadow & Depth
+// 3. SYSTÈME D'ÉLÉVATION - Ombres et profondeur
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const elevationSystem = {
-  // Level 0 - Flat, no shadow (dividers, decorative elements)
+  // Niveau 0 - Plat, sans ombre (séparateurs, éléments décoratifs)
   none: {
     light: "none",
     dark: "none",
   },
 
-  // Level 1 - Subtle, barely perceptible (borders, lines)
+  // Niveau 1 - Subtil, à peine perceptible (bordures, lignes)
   subtle: {
     light: "0 1px 1px 0 rgb(15 23 42 / 0.04)",
-    dark: "0 1px 1px 0 rgb(30 58 95 / 0.1)",  // Primary-tinted
+    dark: "0 1px 1px 0 rgb(30 58 95 / 0.1)",  // Teinté avec la couleur primaire
   },
 
-  // Level 2 - Component interaction (buttons on hover, inputs)
+  // Niveau 2 - Interaction des composants (boutons au survol, champs)
   sm: {
     light: "0 1px 2px 0 rgb(15 23 42 / 0.08), 0 1px 2px -1px rgb(15 23 42 / 0.08)",
     dark: "0 1px 2px 0 rgb(30 58 95 / 0.25), 0 1px 2px -1px rgb(30 58 95 / 0.25)",
   },
 
-  // Level 3 - Card surfaces, dropdowns (default layer)
+  // Niveau 3 - Surfaces de cartes, menus déroulants (couche par défaut)
   md: {
     light: "0 4px 6px -1px rgb(15 23 42 / 0.1), 0 2px 4px -2px rgb(15 23 42 / 0.08)",
     dark: "0 4px 6px -1px rgb(30 58 95 / 0.3), 0 2px 4px -2px rgb(30 58 95 / 0.25)",
   },
 
-  // Level 4 - Modals, floating panels (raised surface)
+  // Niveau 4 - Fenêtres modales, panneaux flottants (surface surélevée)
   lg: {
     light: "0 10px 15px -3px rgb(15 23 42 / 0.12), 0 4px 6px -2px rgb(15 23 42 / 0.08)",
     dark: "0 10px 15px -3px rgb(30 58 95 / 0.35), 0 4px 6px -2px rgb(30 58 95 / 0.25)",
   },
 
-  // Level 5 - Theme panel, main modals (overlay surface)
+  // Niveau 5 - Panneau de thème, modales principales (surface de superposition)
   xl: {
     light: "0 20px 25px -5px rgb(15 23 42 / 0.1), 0 8px 10px -6px rgb(15 23 42 / 0.08)",
     dark: "0 20px 25px -5px rgb(30 58 95 / 0.4), 0 8px 10px -6px rgb(30 58 95 / 0.25)",
   },
 
-  // Level 6 - Maximum depth (backdrop, top-level modals)
+  // Niveau 6 - Profondeur maximale (fonds, modales de premier niveau)
   "2xl": {
     light: "0 25px 50px -12px rgb(15 23 42 / 0.25)",
     dark: "0 25px 50px -12px rgb(30 58 95 / 0.5)",
@@ -318,11 +318,11 @@ export const elevationSystem = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 4. COMPONENT SPECIFICATIONS - Consistent Design Token
+// 4. SPÉCIFICATIONS DES COMPOSANTS - Jetons de design cohérents
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const componentSpecs = {
-  // **BUTTONS** - Interactive primary actions
+  // **BOUTONS** - Actions principales interactives
   button: {
     sizes: {
       sm: {
@@ -344,21 +344,21 @@ export const componentSpecs = {
         fontWeight: "600",
       },
     },
-    borderRadius: "8px",        // Slightly rounded for institutional look
+    borderRadius: "8px",        // Légèrement arrondi pour un rendu institutionnel
     transition: "all 200ms cubic-bezier(0.4, 0, 0.2, 1)",
   },
 
-  // **CARDS** - Content containers
+  // **CARTES** - Conteneurs de contenu
   card: {
-    padding: "20px",            // Breathing room inside cards
-    borderRadius: "12px",       // Softer corners for elegance
+    padding: "20px",            // Espace intérieur confortable
+    borderRadius: "12px",       // Angles plus doux pour plus d'élégance
     border: "1px solid var(--border-default)",
     shadow: "var(--elevation-md)",
     transition: "box-shadow 200ms, transform 200ms",
-    gap: "16px",                // Vertical spacing inside
+    gap: "16px",                // Espacement vertical interne
   },
 
-  // **INPUTS** - Form fields (text, select, textarea)
+  // **CHAMPS** - Champs de formulaire (texte, sélection, zone de texte)
   input: {
     height: "40px",
     padding: "10px 12px",
@@ -369,15 +369,15 @@ export const componentSpecs = {
     transition: "border-color 200ms, box-shadow 200ms",
   },
 
-  // **SECTIONS** - Major content areas
+  // **SECTIONS** - Zones principales de contenu
   section: {
-    padding: "24px",            // Generous margins for readability
+    padding: "24px",            // Marges généreuses pour la lisibilité
     borderRadius: "12px",
     border: "1px solid var(--border-subtle)",
-    gap: "20px",                // Spacing between elements
+    gap: "20px",                // Espacement entre les éléments
   },
 
-  // **BADGES & TAGS** - Labels and indicators
+  // **BADGES ET TAGS** - Libellés et indicateurs
   badge: {
     sm: {
       padding: "4px 8px",
@@ -395,44 +395,44 @@ export const componentSpecs = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 5. STATE & INTERACTION PATTERNS
+// 5. ÉTATS ET MODÈLES D'INTERACTION
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const interactionStates = {
-  // Default - element at rest
+  // Par défaut - élément au repos
   default: {
     opacity: 1,
     transform: "none",
   },
 
-  // Hover - user mouses over element
+  // Survol - l'utilisateur passe la souris sur l'élément
   hover: {
     opacity: 1,
     transform: "none",
-    shadowLift: true,           // Add 1 level of elevation
+    shadowLift: true,           // Ajouter 1 niveau d'élévation
   },
 
-  // Focus (keyboard) - accessibility state
+  // Focus (clavier) - état d'accessibilité
   focus: {
     outline: "none",
     ring: "2px solid var(--focus-color)",
     ringOffset: "2px",
   },
 
-  // Active/Pressed - user clicking element
+  // Actif / Pressé - l'utilisateur clique sur l'élément
   active: {
-    transform: "scale(0.98)",   // Subtle press feedback
-    shadowLift: false,          // Reduce shadow
+    transform: "scale(0.98)",   // Léger retour visuel à l'appui
+    shadowLift: false,          // Réduire l'ombre
   },
 
-  // Disabled - element unavailable
+  // Désactivé - élément indisponible
   disabled: {
     opacity: 0.5,
     cursor: "not-allowed",
     pointerEvents: "none",
   },
 
-  // Loading - async operation
+  // Chargement - opération asynchrone
   loading: {
     opacity: 0.7,
     cursor: "wait",
@@ -440,7 +440,7 @@ export const interactionStates = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 6. CONTRAST RATIOS - WCAG AA/AAA Compliance (verified)
+// 6. RAPPORTS DE CONTRASTE - Conformité WCAG AA/AAA (vérifiée)
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const contrastRatios = {
@@ -498,19 +498,19 @@ export const contrastRatios = {
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const spacing = {
-  // Base spacing unit (4px system)
-  xs: "4px",   // Micro spacing
-  sm: "8px",   // Tight spacing
-  md: "16px",  // Standard spacing
-  lg: "24px",  // Generous spacing
-  xl: "32px",  // Large spacing
-  "2xl": "48px", // Hero spacing
-  "3xl": "64px", // Page sections
+  // Unité d'espacement de base (système en 4 px)
+  xs: "4px",   // Espacement micro
+  sm: "8px",   // Espacement serré
+  md: "16px",  // Espacement standard
+  lg: "24px",  // Espacement généreux
+  xl: "32px",  // Grand espacement
+  "2xl": "48px", // Espacement hero
+  "3xl": "64px", // Sections de page
 
-  // Component-specific recommendations
-  button: "md", // 16px
-  card: "lg",   // 24px
-  section: "xl", // 32px
+  // Recommandations spécifiques aux composants
+  button: "md", // 16 px
+  card: "lg",   // 24 px
+  section: "xl", // 32 px
 };
 
 export const breakpoints = {
@@ -523,23 +523,23 @@ export const breakpoints = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 8. ANIMATION & MOTION
+// 8. ANIMATION ET MOUVEMENT
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const motion = {
-  // Fast - immediate UI feedback (200ms)
+  // Rapide - retour visuel immédiat de l'interface (200 ms)
   fast: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
 
-  // Standard - component interactions (300ms)
+  // Standard - interactions des composants (300 ms)
   standard: "300ms cubic-bezier(0.4, 0, 0.2, 1)",
 
-  // Slow - page transitions (400ms)
+  // Lent - transitions de page (400 ms)
   slow: "400ms cubic-bezier(0.4, 0, 0.2, 1)",
 
-  // Easing functions
-  easeOut: "cubic-bezier(0.4, 0, 0.2, 1)",      // Swift exit
-  easeInOut: "cubic-bezier(0.4, 0, 0.6, 1)",    // Smooth motion
-  easeIn: "cubic-bezier(0.8, 0, 0.6, 1)",       // Swift entry
+  // Fonctions d'accélération
+  easeOut: "cubic-bezier(0.4, 0, 0.2, 1)",      // Sortie rapide
+  easeInOut: "cubic-bezier(0.4, 0, 0.6, 1)",    // Mouvement fluide
+  easeIn: "cubic-bezier(0.8, 0, 0.6, 1)",       // Entrée rapide
 };
 
 export default {

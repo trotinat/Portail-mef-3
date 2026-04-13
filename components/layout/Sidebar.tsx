@@ -200,7 +200,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
 
   return (
     <>
-      {/* Mobile Hamburger Button - Floating pill style */}
+      {/* Bouton hamburger mobile - style pilule flottante */}
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
         className={`lg:hidden fixed top-3 left-3 z-[60] p-2.5 rounded-xl transition-all duration-300 active:scale-90 ${
@@ -208,8 +208,8 @@ export function Sidebar({ userRoles }: SidebarProps) {
             ? "bg-white text-slate-900 shadow-lg" 
             : "bg-white/95 backdrop-blur-md border border-slate-200/80 text-slate-700 shadow-sm"
         }`}
-        title="Toggle sidebar"
-        aria-label="Toggle menu"
+        title="Afficher ou masquer la barre latérale"
+        aria-label="Afficher ou masquer le menu"
         aria-expanded={isMobileOpen}
       >
         <div className="relative w-5 h-5">
@@ -219,7 +219,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         </div>
       </button>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Fond de superposition de la barre latérale mobile */}
       {isMobileOpen && (
         <div
           className="lg:hidden fixed inset-0 bg-slate-900/60 z-[45] backdrop-blur-sm transition-opacity duration-300"
@@ -228,7 +228,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         />
       )}
 
-      {/* Mobile Sidebar - Premium slide-out design */}
+      {/* Barre latérale mobile - panneau coulissant premium */}
       <aside
         className={`lg:hidden fixed left-0 top-0 bottom-0 w-[280px] bg-white z-[55] flex flex-col transition-transform duration-300 ease-out ${
           isMobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
@@ -237,15 +237,15 @@ export function Sidebar({ userRoles }: SidebarProps) {
         role="navigation"
         aria-label="Mobile menu"
       >
-        {/* Header with Logo - Premium Edition */}
+        {/* En-tête avec logo - version premium */}
         <div className="px-5 py-5 border-b border-slate-100/80 bg-gradient-to-br from-[#1e3a5f]/8 via-white to-amber-50/20 relative overflow-hidden">
-          {/* Decorative elements */}
+          {/* Éléments décoratifs */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-200/20 to-transparent rounded-full blur-2xl" />
           <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#1e3a5f]/10 to-transparent rounded-full blur-xl" />
           
           <div className="flex items-center gap-3.5 relative">
             <div className="relative group">
-              {/* Main logo container with glass effect */}
+              {/* Conteneur principal du logo avec effet verre */}
               <div className="w-16 h-16 bg-gradient-to-br from-white via-white to-amber-50/50 rounded-2xl border-2 border-amber-300/60 shadow-lg backdrop-blur-sm ring-2 ring-[#1e3a5f]/15 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:shadow-xl group-hover:scale-105 group-hover:ring-[#1e3a5f]/25">
                 <img src="/icon.png" alt="Portail Ressources" className="h-11 w-auto drop-shadow-[0_2px_4px_rgba(30,58,95,0.4)] transition-transform duration-300 group-hover:scale-110" />
               </div>
@@ -257,7 +257,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </div>
 
-        {/* Role Demo Selector - Compact pill style */}
+        {/* Sélecteur de rôles démo - style pilule compact */}
         <div className="px-4 py-3 border-b border-slate-100">
           <div className="relative">
             <button
@@ -271,7 +271,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
               <ChevronDown className={`w-4 h-4 text-amber-600 transition-transform duration-200 ${showRoleSelector ? "rotate-180" : ""}`} />
             </button>
             
-            {/* Role Dropdown */}
+            {/* Liste déroulante des rôles */}
             {showRoleSelector && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-hidden">
                 <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-100">
@@ -306,7 +306,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </div>
 
-        {/* Navigation Links - Enhanced for touch */}
+        {/* Liens de navigation - optimisés pour le tactile */}
         <nav className="flex-1 overflow-y-auto py-2 px-3 scrollbar-hide">
           <div className="space-y-0.5">
             {filteredLinks.map((link) => {
@@ -316,7 +316,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
               
               return (
                 <div key={link.label}>
-                  {/* Main Link */}
+                  {/* Lien principal */}
                   {hasSubmenu ? (
                     <button
                       onClick={() => toggleMenu(link.label)}
@@ -356,7 +356,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                     </a>
                   )}
 
-                  {/* Submenu - Card style */}
+                  {/* Sous-menu - style carte */}
                   {hasSubmenu && isExpanded && (
                     <div className="mt-1 mb-2 ml-[52px] space-y-0.5 overflow-hidden">
                       {link.submenu!.map((item, idx) => (
@@ -383,7 +383,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </nav>
 
-        {/* Bottom Links - Compact footer */}
+        {/* Liens du bas - pied compact */}
         <div className="border-t border-slate-100 py-3 px-3 bg-gradient-to-t from-slate-50 to-white">
           <div className="flex justify-around">
             {bottomLinks.map((link) => {
@@ -409,22 +409,22 @@ export function Sidebar({ userRoles }: SidebarProps) {
         </div>
       </aside>
 
-      {/* Desktop Sidebar */}
+      {/* Barre latérale ordinateur */}
       <aside
         className={`hidden lg:flex flex-col fixed left-0 top-0 h-screen bg-white border-r border-slate-200 transition-all duration-300 z-40 shadow-sm ${
           isCollapsed ? "w-16" : "w-64"
         }`}
       >
-        {/* Logo - Premium Edition */}
+        {/* Logo - version premium */}
         <div className="h-24 flex items-center justify-center px-4 bg-gradient-to-br from-[#1e3a5f]/8 via-slate-50 to-amber-50/20 relative overflow-hidden">
-          {/* Decorative gradient orbs */}
+          {/* Orbes de dégradé décoratives */}
           <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-amber-200/20 to-transparent rounded-full blur-2xl" />
           <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-[#1e3a5f]/10 to-transparent rounded-full blur-xl" />
           
           {!isCollapsed && (
             <div className="w-full flex items-center gap-3 relative">
               <div className="relative group">
-                {/* Main logo container with glass morphism */}
+                {/* Conteneur principal du logo avec glassmorphism */}
                 <div className="w-14 h-14 bg-gradient-to-br from-white via-white to-amber-50/50 rounded-xl border-2 border-amber-300/60 shadow-lg backdrop-blur-sm ring-2 ring-[#1e3a5f]/15 flex items-center justify-center flex-shrink-0 transition-all duration-300 hover:shadow-xl hover:scale-105 hover:ring-[#1e3a5f]/25">
                   <img src="/icon.png" alt="Portail Ressources" className="h-10 w-auto drop-shadow-[0_2px_4px_rgba(30,58,95,0.4)] transition-transform duration-300 group-hover:scale-110" />
                 </div>
@@ -444,7 +444,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           )}
         </div>
 
-        {/* Role Demo Selector */}
+        {/* Sélecteur de rôles démo */}
         <div className="h-14 flex items-center px-3 bg-white">
           <div className="w-full relative">
             <button
@@ -463,7 +463,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
               )}
             </button>
             
-            {/* Role Dropdown */}
+            {/* Liste déroulante des rôles */}
             {showRoleSelector && !isCollapsed && (
               <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-md z-50">
                 {["fonctionnaire", "manager", "gestionnaire"].map((role) => (
@@ -492,7 +492,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </div>
 
-        {/* Navigation Links */}
+        {/* Liens de navigation */}
         <nav className="flex-1 overflow-y-auto scrollbar-thin py-4 px-3">
           <div className="space-y-1">
             {filteredLinks.map((link) => {
@@ -506,7 +506,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                   onMouseEnter={() => hasSubmenu && handleMouseEnter(link.label)}
                   onMouseLeave={() => hasSubmenu && handleMouseLeave()}
                 >
-                  {/* Main Link */}
+                  {/* Lien principal */}
                   {hasSubmenu ? (
                     <button
                       onClick={() => toggleMenu(link.label)}
@@ -550,7 +550,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
                     </a>
                   )}
 
-                  {/* Submenu */}
+                  {/* Sous-menu */}
                   {hasSubmenu && isExpanded && !isCollapsed && (
                     <div className="ml-3 mt-1 mb-2 space-y-0.5 border-l-2 border-[#1e3a5f]/30 pl-3">
                       {link.submenu?.map((subitem) => (
@@ -575,7 +575,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </nav>
 
-        {/* Bottom Links */}
+        {/* Liens du bas */}
         <div className="border-t border-slate-200 py-3 px-3 bg-slate-50">
           <div className="space-y-0.5">
             {bottomLinks.map((link) => {
@@ -609,7 +609,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
           </div>
         </div>
 
-        {/* Toggle Button */}
+        {/* Bouton de réduction / ouverture */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="h-12 flex items-center justify-center border-t border-slate-200 text-slate-400 hover:text-[#1e3a5f] hover:bg-slate-50 transition-colors"
@@ -622,7 +622,7 @@ export function Sidebar({ userRoles }: SidebarProps) {
         </button>
       </aside>
 
-      {/* Spacer for main content */}
+      {/* Espace réservé pour le contenu principal */}
       <div className={`hidden lg:block ${isCollapsed ? "w-16" : "w-64"} flex-shrink-0`} />
     </>
   );

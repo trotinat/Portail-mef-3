@@ -18,11 +18,9 @@ import { getCurrentUser, getUserInitials } from "@/lib/auth";
 import { useRoles } from "@/context/RoleContext";
 import {
   SectionHeader,
-  StatCard,
   RequestCard,
   QuickActionCard,
   Badge,
-  ProgressBar,
 } from "@/components/ui/Cards";
 import {
   Calendar,
@@ -31,23 +29,10 @@ import {
   Package,
   Users,
   TrendingUp,
-  CheckCircle,
-  AlertCircle,
-  ArrowRight,
-  User,
-  CalendarCheck,
-  BookOpen,
   ClipboardList,
-  HelpCircle,
-  Building2,
-  CheckSquare,
-  BarChart3,
-  Bell,
   ChevronRight,
-  ChevronLeft,
   Briefcase,
   Target,
-  Activity,
   Sparkles,
   ArrowUpRight,
   Cake,
@@ -60,24 +45,24 @@ export default function HomePage() {
   const { selectedRoles, hasRole } = useRoles();
   const [showLoadingDemo, setShowLoadingDemo] = React.useState(false);
   const [showBirthdayWish, setShowBirthdayWish] = React.useState(false);
+  const [fonctionnaireTab, setFonctionnaireTab] = React.useState<"acces" | "demandes">("acces");
 
-  // Actions rapides - Fonctionnaire
+  // Espace fonctionnaire
   const quickActions = [
-    { title: "Mon profil", icon: "User", href: "/fonctionnaire/profil", variant: "default" as const },
-    { title: "Demander un congé", icon: "Calendar", href: "/fonctionnaire/conges/nouveau", variant: "primary" as const },
-    { title: "Mes absences", icon: "CalendarCheck", href: "/fonctionnaire/absences", variant: "default" as const },
-    { title: "Mes formations", icon: "GraduationCap", href: "/fonctionnaire/formations", variant: "default" as const },
-    { title: "Mes demandes", icon: "ClipboardList", href: "/fonctionnaire/demandes", variant: "default" as const, badge: 3 },
+    { title: "Ma Situation administrative", icon: "Briefcase", href: "/rh/donnees-agent", variant: "default" as const },
+    { title: "Demander une Attestation", icon: "FileText", href: "/rh/documents/attestation", variant: "default" as const },
+    { title: "Demander un Congé / Absence", icon: "Calendar", href: "/rh/conges/nouveau", variant: "primary" as const },
+    { title: "Mes Présences", icon: "CalendarCheck", href: "/management/absences/suivi", variant: "default" as const },
+    { title: "Mes demandes", icon: "ClipboardList", href: "/rh/mon-espace/demandes", variant: "default" as const, badge: 3 },
     { title: "Annuaire", icon: "Users", href: "/communication/annuaire/consultation", variant: "default" as const },
   ];
 
-  // Actions Manager
+  // Espace manager
   const managerActions = [
     { title: "Mon équipe", icon: "Users", href: "/management/equipe", variant: "default" as const },
     { title: "Organigramme", icon: "Building2", href: "/management/organigramme", variant: "default" as const },
-    { title: "Approuver congés", icon: "CheckSquare", href: "/management/conges/approuver", variant: "warning" as const, badge: 5 },
-    { title: "Approuver formations", icon: "GraduationCap", href: "/management/formations/approuver", variant: "warning" as const, badge: 3 },
-    { title: "Suivi absences", icon: "BarChart3", href: "/management/absences/suivi", variant: "default" as const },
+    { title: "Suivi des Présences", icon: "BarChart3", href: "/management/absences/suivi", variant: "default" as const },
+    { title: "Traitement des Demandes", icon: "CheckSquare", href: "/management/validations", variant: "warning" as const, badge: 5 },
     { title: "Notifications", icon: "Bell", href: "/notifications", variant: "default" as const, badge: 2 },
   ];
 
@@ -157,28 +142,48 @@ export default function HomePage() {
     },
   ];
 
-  // Indicateurs clés
-  const keyIndicators = [
-    { label: "Congés en attente", value: 5, icon: "Calendar", color: "primary" as const },
-    { label: "Formations ce mois", value: 12, icon: "GraduationCap", color: "secondary" as const },
-    { label: "Taux de présence", value: "94%", icon: "Users", color: "success" as const },
-    { label: "Demandes traitées", value: 28, icon: "CheckCircle", color: "primary" as const },
-  ];
-
-  // Activité récente
-  const recentActivity = [
-    { text: "Fatima Zahra a soumis une demande de congé", time: "Il y a 2h", type: "info" },
-    { text: "Votre demande de formation a été approuvée", time: "Il y a 5h", type: "success" },
-    { text: "Mohamed Alami a demandé une formation", time: "Hier", type: "info" },
-    { text: "Rappel: Évaluation annuelle à compléter", time: "Il y a 2 jours", type: "warning" },
-  ];
-
   // Raccourcis
   const shortcuts = [
     { title: "Gestion Budgétaire", icon: TrendingUp, href: "/indicateurs/budget" },
     { title: "Demandes d'achat", icon: Briefcase, href: "/achats" },
     { title: "Gestionnaire RH", icon: Users, href: "/rh" },
     { title: "Objectifs", icon: Target, href: "/management/objectifs" },
+  ];
+
+  const keyIndicators = [
+    {
+      title: "Solde de congé Administratif",
+      value: "5",
+      unit: "jours",
+      icon: Calendar,
+      iconBg: "bg-teal-50",
+      iconColor: "text-teal-600",
+      valueColor: "text-[#1e3a5f]",
+    },
+    {
+      title: "Formations ce mois",
+      value: "12",
+      icon: GraduationCap,
+      iconBg: "bg-blue-50",
+      iconColor: "text-blue-600",
+      valueColor: "text-teal-600",
+    },
+    {
+      title: "Taux de présence",
+      value: "94%",
+      icon: Users,
+      iconBg: "bg-emerald-50",
+      iconColor: "text-emerald-600",
+      valueColor: "text-emerald-600",
+    },
+    {
+      title: "Demandes traitées",
+      value: "28",
+      icon: FileText,
+      iconBg: "bg-indigo-50",
+      iconColor: "text-indigo-600",
+      valueColor: "text-[#1e3a5f]",
+    },
   ];
 
   return (
@@ -224,7 +229,7 @@ export default function HomePage() {
         <Sidebar userRoles={selectedRoles} />
         
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Sticky Header + Navigation Container */}
+          {/* Conteneur fixe de l'en-tête et de la navigation */}
           <div className="sticky top-0 z-50 bg-white">
             <Header user={user} />
             <Navigation userRoles={selectedRoles} />
@@ -238,7 +243,7 @@ export default function HomePage() {
             <div className="mb-5 sm:mb-8 relative h-[160px] sm:h-[200px] lg:h-[240px] rounded-2xl sm:rounded-xl overflow-hidden shadow-lg">
               <BannerCarousel />
               
-              {/* Overlay avec texte de bienvenue */}
+              {/* Superposition avec texte de bienvenue */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/80 to-[#1e3a5f]/60 sm:from-[#1e3a5f]/90 sm:via-[#1e3a5f]/70 sm:to-[#1e3a5f]/50 rounded-2xl sm:rounded-xl"></div>
               
               <div className="absolute inset-0 px-5 sm:px-8 lg:px-10 h-full flex flex-col justify-center rounded-2xl sm:rounded-xl">
@@ -248,7 +253,7 @@ export default function HomePage() {
                 <p className="text-white/90 text-sm sm:text-base lg:text-lg drop-shadow max-w-2xl line-clamp-2 sm:line-clamp-none">
                   Bienvenue sur le Portail de gestion des ressources du MEF
                 </p>
-                {/* Badges de rôles - Mobile optimized */}
+                {/* Badges de rôles - optimisés pour mobile */}
                 <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                   {selectedRoles.map((role) => (
                     <span
@@ -261,7 +266,7 @@ export default function HomePage() {
                 </div>
               </div>
               
-              {/* Decorative elements - Hidden on mobile */}
+              {/* Éléments décoratifs - masqués sur mobile */}
               <div className="hidden sm:block absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl rounded-2xl sm:rounded-xl"></div>
               <div className="hidden sm:block absolute bottom-0 left-1/3 w-56 h-56 bg-amber-400/10 rounded-full translate-y-1/2 blur-2xl rounded-2xl sm:rounded-xl"></div>
             </div>
@@ -276,80 +281,84 @@ export default function HomePage() {
                  ============================================ */}
               <div className="col-span-12 xl:col-span-8 space-y-6">
                 
-                {/* Résumé rapide en cartes - Horizontal scroll on mobile */}
+            {/* Espace fonctionnaire */}
+            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
+              <SectionHeader
+                title="Espace fonctionnaire"
+                description="Accédez rapidement aux fonctionnalités courantes"
+              />
+
+              {/* Onglets type pagination */}
+              <div className="mb-3 border-b border-slate-200">
+                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-1">
+                  <button
+                    onClick={() => setFonctionnaireTab("acces")}
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-t-md border-b-2 transition-colors whitespace-nowrap ${
+                      fonctionnaireTab === "acces"
+                        ? "text-[#1e3a5f] border-amber-500"
+                        : "text-slate-500 border-transparent hover:text-slate-700"
+                    }`}
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Accès rapide</span>
+                  </button>
+                  <button
+                    onClick={() => setFonctionnaireTab("demandes")}
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-t-md border-b-2 transition-colors whitespace-nowrap ${
+                      fonctionnaireTab === "demandes"
+                        ? "text-[#1e3a5f] border-amber-500"
+                        : "text-slate-500 border-transparent hover:text-slate-700"
+                    }`}
+                  >
+                    <ClipboardList className="w-4 h-4" />
+                    <span>Mes demandes</span>
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-rose-500 text-white">
+                      {myRequests.length}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {fonctionnaireTab === "acces" && (
+                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
+                  <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-3 md:grid-cols-6">
+                    {quickActions.map((action) => (
+                      <QuickActionCard
+                        key={action.title}
+                        title={action.title}
+                        icon={action.icon}
+                        href={action.href}
+                        variant={action.variant}
+                        badge={action.badge}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {fonctionnaireTab === "demandes" && (
                 <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
-                  <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
-                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 bg-[#1e3a5f]/10 rounded-xl flex items-center justify-center">
-                          <Calendar className="w-5 h-5 text-[#1e3a5f]" />
-                        </div>
-                        <div>
-                          <p className="text-2xl font-bold text-slate-900">18</p>
-                          <p className="text-xs text-slate-500">Jours de congé</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 bg-indigo-100 rounded-xl flex items-center justify-center">
-                          <ClipboardList className="w-5 h-5 text-indigo-600" />
-                        </div>
-                        <div>
-                          <p className="text-2xl font-bold text-slate-900">3</p>
-                          <p className="text-xs text-slate-500">Demandes en cours</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 bg-amber-100 rounded-xl flex items-center justify-center">
-                          <CheckCircle className="w-5 h-5 text-amber-600" />
-                        </div>
-                        <div>
-                          <p className="text-2xl font-bold text-slate-900">5</p>
-                          <p className="text-xs text-slate-500">À approuver</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-sm min-w-[140px] sm:min-w-0">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 bg-rose-100 rounded-xl flex items-center justify-center">
-                          <Bell className="w-5 h-5 text-rose-600" />
-                        </div>
-                        <div>
-                          <p className="text-2xl font-bold text-slate-900">2</p>
-                          <p className="text-xs text-slate-500">Notifications</p>
-                        </div>
-                      </div>
+                  <div className="max-h-[28rem] overflow-y-auto pr-1 scrollbar-thin">
+                    <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: "max-content" }}>
+                      {myRequests.map((request) => (
+                        <RequestCard
+                          key={request.id}
+                          id={request.id}
+                          type={request.type}
+                          title={request.title}
+                          date={request.date}
+                          status={request.status}
+                          icon={request.icon}
+                          onView={() => console.log("View", request.id)}
+                        />
+                      ))}
                     </div>
                   </div>
                 </div>
-
-            {/* Actions rapides */}
-            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
-              <SectionHeader
-                title="Actions rapides"
-                description="Accédez rapidement aux fonctionnalités courantes"
-              />
-              {/* Horizontal scroll on mobile, wrap grid on desktop */}
-              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
-                <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-4 md:grid-cols-8">
-                  {quickActions.map((action) => (
-                    <QuickActionCard
-                      key={action.title}
-                      title={action.title}
-                      icon={action.icon}
-                      href={action.href}
-                      variant={action.variant}
-                      badge={action.badge}
-                    />
-                  ))}
-                </div>
-              </div>
+              )}
             </section>
 
-            {/* Section Manager */}
+              {/* Espace manager */}
             {hasRole("manager") && (
               <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
                 <SectionHeader
@@ -358,7 +367,7 @@ export default function HomePage() {
                   badge="Manager"
                 />
                 <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
-                  <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-3 md:grid-cols-6">
+                  <div className="flex gap-2.5 sm:gap-4 py-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-3 md:grid-cols-5">
                     {managerActions.map((action) => (
                       <QuickActionCard
                         key={action.title}
@@ -371,83 +380,58 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-              </section>
-            )}
+                <div className="mt-5 border-t border-slate-200 pt-5">
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#1e3a5f]/10 text-[#1e3a5f] flex-shrink-0">
+                        <ClipboardList className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
+                          Mes Tâches à valider
+                        </h3>
+                        <p className="text-xs text-slate-500 truncate">
+                          Demandes nécessitant votre validation
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-2 text-xs font-bold rounded-full bg-[#1e3a5f]/10 text-[#1e3a5f]">
+                        {pendingApprovals.length}
+                      </span>
+                      <a
+                        href="/management/validations"
+                        className="text-xs sm:text-sm font-semibold text-[#1e3a5f] hover:text-[#152a45] transition-colors"
+                      >
+                        Voir tout
+                      </a>
+                    </div>
+                  </div>
 
-            {/* Mes tâches (Manager) */}
-            {hasRole("manager") && (
-              <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
-                <SectionHeader
-                  title="Mes tâches"
-                  description="Demandes nécessitant votre validation"
-                  action={{ label: "Voir tout", href: "/management/validations" }}
-                  badge={pendingApprovals.length}
-                />
-                <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
-                  <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
-                    {pendingApprovals.map((approval) => (
-                      <RequestCard
-                        key={approval.id}
-                        id={approval.id}
-                        type={approval.type}
-                        title={approval.title}
-                        date={approval.date}
-                        status={approval.status}
-                        requester={approval.requester}
-                        icon={approval.icon}
-                        onApprove={() => console.log("Approve", approval.id)}
-                        onView={() => console.log("View", approval.id)}
-                      />
-                    ))}
+                  <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
+                    <div className="max-h-[28rem] overflow-y-auto pr-1 scrollbar-thin">
+                      <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: "max-content" }}>
+                        {pendingApprovals.map((approval) => (
+                          <RequestCard
+                            key={approval.id}
+                            id={approval.id}
+                            type={approval.type}
+                            title={approval.title}
+                            date={approval.date}
+                            status={approval.status}
+                            requester={approval.requester}
+                            icon={approval.icon}
+                            onApprove={() => console.log("Approve", approval.id)}
+                            onView={() => console.log("View", approval.id)}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </section>
             )}
 
-            {/* Mes demandes */}
-            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
-              <SectionHeader
-                title="Mes Demandes"
-                description="Suivi de vos demandes en cours"
-                action={{ label: "Voir tout", href: "/demandes" }}
-              />
-              <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto scrollbar-hide">
-                <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2 sm:pb-0" style={{ minWidth: 'max-content' }}>
-                  {myRequests.map((request) => (
-                    <RequestCard
-                      key={request.id}
-                      id={request.id}
-                      type={request.type}
-                      title={request.title}
-                      date={request.date}
-                      status={request.status}
-                      icon={request.icon}
-                      onView={() => console.log("View", request.id)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Indicateurs clés */}
-            <section className="glass-card-solid p-4 sm:p-6 rounded-xl">
-              <SectionHeader
-                title="Indicateurs clés"
-                description="Vue d'ensemble des métriques RH"
-                action={{ label: "Tableaux de bord", href: "/tableaux-bord" }}
-              />
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                {keyIndicators.map((indicator, index) => (
-                  <StatCard
-                    key={index}
-                    label={indicator.label}
-                    value={indicator.value}
-                    icon={indicator.icon}
-                    color={indicator.color}
-                  />
-                ))}
-              </div>
-            </section>
           </div>
 
           {/* ============================================
@@ -522,15 +506,6 @@ export default function HomePage() {
                 <Badge variant="success">Actif</Badge>
               </div>
 
-              <div className="pt-4 border-t border-slate-100">
-                <a
-                  href="/personnel/profil"
-                  className="flex items-center justify-between text-sm text-[#1e3a5f] font-semibold hover:text-[#2a4a73] hover:underline"
-                >
-                  Voir mon profil complet
-                  <ChevronRight className="w-4 h-4" />
-                </a>
-              </div>
             </section>
 
             {/* Solde de congé */}
@@ -601,42 +576,49 @@ export default function HomePage() {
               </div>
             </section>
 
-            {/* Activité récente */}
-            <section className="glass-card-solid p-6">
+            {/* Indicateurs clés */}
+            <section className="glass-card-solid p-5 rounded-xl">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-slate-900">Activité Récente</h3>
-                <a href="#" className="text-xs text-[#1e3a5f] font-semibold hover:underline">
-                  Voir tout
+                <h3 className="font-bold text-slate-900">Indicateurs clés</h3>
+                <a href="/indicateurs" className="text-xs text-[#1e3a5f] font-semibold hover:underline">
+                  Tableaux
                 </a>
               </div>
 
-              <div className="space-y-3">
-                {recentActivity.map((activity, index) => (
-                  <div
-                    key={index}
-                    className="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
-                  >
-                    <div
-                      className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
-                        activity.type === "success"
-                          ? "bg-emerald-500"
-                          : activity.type === "warning"
-                          ? "bg-amber-500"
-                          : "bg-[#1e3a5f]"
-                      }`}
-                    />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm text-slate-700 leading-snug">{activity.text}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">{activity.time}</p>
-                    </div>
-                  </div>
-                ))}
+              <div className="grid grid-cols-2 gap-3">
+                {keyIndicators.map((indicator) => {
+                  const Icon = indicator.icon;
+                  return (
+                    <article
+                      key={indicator.title}
+                      className="rounded-lg border border-slate-200 bg-slate-50 p-3 hover:bg-[#1e3a5f]/[0.03] hover:border-[#1e3a5f]/20 transition-colors"
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className={`inline-flex items-center justify-center w-7 h-7 rounded-md ${indicator.iconBg}`}>
+                          <Icon className={`w-4 h-4 ${indicator.iconColor}`} />
+                        </span>
+                        <p className="text-[11px] leading-tight text-slate-500 line-clamp-2">
+                          {indicator.title}
+                        </p>
+                      </div>
+                      <p className={`text-xl font-bold ${indicator.valueColor}`}>
+                        {indicator.value}
+                        {indicator.unit && (
+                          <span className="ml-1 text-xs font-medium text-slate-500">
+                            {indicator.unit}
+                          </span>
+                        )}
+                      </p>
+                    </article>
+                  );
+                })}
               </div>
             </section>
+
           </div>
         </div>
 
-        {/* Footer - Mobile optimized */}
+        {/* Pied de page - optimisé pour mobile */}
         <footer className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200 pb-6 sm:pb-0">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
             <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
@@ -670,16 +652,16 @@ export default function HomePage() {
         Tester le chargement
       </button>
 
-      {/* Birthday Celebration Modal */}
+      {/* Fenêtre de célébration d'anniversaire */}
       {showBirthdayWish && (
         <div 
           className="fixed inset-0 z-[100] flex items-center justify-center p-4"
           onClick={() => setShowBirthdayWish(false)}
         >
-          {/* Backdrop with confetti effect */}
+          {/* Fond avec effet festif */}
           <div className="absolute inset-0 bg-gradient-to-br from-violet-900/80 via-slate-900/90 to-pink-900/80 backdrop-blur-sm animate-fade-in" />
           
-          {/* Floating particles */}
+          {/* Particules flottantes */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             {[...Array(20)].map((_, i) => (
               <div
@@ -695,12 +677,12 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Card */}
+          {/* Carte de message */}
           <div 
             className="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-md w-full p-8 text-center animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close button */}
+            {/* Bouton de fermeture */}
             <button
               onClick={() => setShowBirthdayWish(false)}
               className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 dark:hover:text-slate-300 transition-colors"

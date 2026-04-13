@@ -419,7 +419,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   const accentHex = colors.accent;
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // Define comprehensive dark/light color mapping
+  // Définir une correspondance complète des couleurs pour les modes clair et sombre
   // ═══════════════════════════════════════════════════════════════════════════
   
   // Couleurs de surface (arrière-plans)
@@ -430,29 +430,29 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   const surface200  = darkMode ? adjustBrightness(colors.muted, 18) : "#e2e8f0";
   const surface300  = darkMode ? adjustBrightness(colors.muted, 24) : "#cbd5e1";
   
-  // Text colors
+  // Couleurs de texte
   const text50  = darkMode ? "#020617" : "#f8fafc";
   const text100 = darkMode ? "#0f172a" : "#f1f5f9";
   const text200 = darkMode ? "#1e293b" : "#e2e8f0";
   const text300 = darkMode ? "#334155" : "#cbd5e1";
   const text400 = darkMode ? "#475569" : "#94a3b8";
-  const text500 = "#64748b"; // neutral stays same
+  const text500 = "#64748b"; // la teinte neutre reste identique
   const text600 = darkMode ? "#94a3b8" : "#475569";
   const text700 = darkMode ? "#cbd5e1" : "#334155";
   const text800 = darkMode ? "#e2e8f0" : "#1e293b";
   const text900 = darkMode ? "#f1f5f9" : "#0f172a";
   const text950 = darkMode ? "#f8fafc" : "#020617";
   
-  // Border colors - based on muted for consistency with card surfaces
+  // Couleurs de bordure - basées sur muted pour rester cohérentes avec les surfaces des cartes
   const borderLight = darkMode ? adjustBrightness(colors.muted, 20) : "#e2e8f0";
   const borderSubtle = darkMode ? adjustBrightness(colors.muted, 14) : "#f1f5f9";
   const borderMedium = darkMode ? adjustBrightness(colors.muted, 28) : "#cbd5e1";
 
-  // Shadow colors
+  // Couleurs d'ombre
   const shadowColor = darkMode ? "0,0,0" : "15,23,42";
   const shadowOpacity = darkMode ? "0.5" : "0.1";
 
-  // Status colors - adjusted for dark mode visibility
+  // Couleurs de statut - ajustées pour la visibilité en mode sombre
   const statusSuccess = darkMode ? "#22c55e" : "#16a34a";
   const statusSuccessBg = darkMode ? "rgba(34,197,94,0.15)" : "#dcfce7";
   const statusSuccessBorder = darkMode ? "rgba(34,197,94,0.3)" : "#bbf7d0";
@@ -469,13 +469,13 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   const statusInfoBg = darkMode ? "rgba(96,165,250,0.15)" : "#dbeafe";
   const statusInfoBorder = darkMode ? "rgba(96,165,250,0.3)" : "#bfdbfe";
 
-  // Indigo (used for secondary accents)
+  // Indigo (utilisé pour les accents secondaires)
   const indigo = darkMode ? "#818cf8" : "#6366f1";
   const indigoBg = darkMode ? "rgba(129,140,248,0.15)" : "#eef2ff";
   const indigoBorder = darkMode ? "rgba(129,140,248,0.3)" : "#c7d2fe";
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // Inject comprehensive dynamic styles
+  // Injecter l'ensemble des styles dynamiques
   // ═══════════════════════════════════════════════════════════════════════════
   
   let styleEl = document.getElementById("mef3-dynamic-theme") as HTMLStyleElement | null;
@@ -486,12 +486,12 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
   }
 
   styleEl.textContent = `
-    /* ══════════════════════════════════════════════════════════════════════════
-       MEF3 PROFESSIONAL DARK MODE SYSTEM
-       Generated dynamically based on selected palette: ${paletteId}
+     /* ══════════════════════════════════════════════════════════════════════════
+       SYSTÈME PROFESSIONNEL DE MODE SOMBRE MEF3
+       Généré dynamiquement à partir de la palette sélectionnée : ${paletteId}
        ══════════════════════════════════════════════════════════════════════════ */
 
-    /* ── Global Transitions ─────────────────────────────────────────────────── */
+    /* ── Transitions globales ──────────────────────────────────────────────── */
     *, *::before, *::after {
       transition: background-color 0.25s ease, 
                   border-color 0.25s ease, 
@@ -501,7 +501,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
                   stroke 0.25s ease;
     }
 
-    /* ── Base Document ──────────────────────────────────────────────────────── */
+    /* ── Document de base ──────────────────────────────────────────────────── */
     html {
       color-scheme: ${darkMode ? "dark" : "light"};
     }
@@ -512,7 +512,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       SURFACE / BACKGROUND COLORS
+      COULEURS DE SURFACE / D'ARRIÈRE-PLAN
        ══════════════════════════════════════════════════════════════════════════ */
     
     .bg-white { background-color: ${surface0} !important; }
@@ -534,7 +534,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .active\\:bg-slate-100:active { background-color: ${surface100} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       TEXT COLORS
+      COULEURS DE TEXTE
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-slate-50 { color: ${text50} !important; }
@@ -557,7 +557,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .group:hover .group-hover\\:text-slate-900 { color: ${text900} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       BORDER COLORS
+      COULEURS DE BORDURE
        ══════════════════════════════════════════════════════════════════════════ */
     
     .border-slate-50 { border-color: ${borderSubtle} !important; }
@@ -572,7 +572,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .divide-slate-200 > * + * { border-color: ${borderLight} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       PRIMARY COLOR (Navy / Theme Primary)
+      COULEUR PRINCIPALE (bleu marine / primaire du thème)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .bg-\\[\\#1e3a5f\\] { background-color: ${primaryHex} !important; }
@@ -617,14 +617,14 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .ring-\\[\\#1e3a5f\\] { --tw-ring-color: ${primaryHex} !important; }
     .ring-\\[\\#1e3a5f\\]\\/20 { --tw-ring-color: ${primaryHex}33 !important; }
     
-    /* Primary shade variants */
+    /* Variantes de nuance de la couleur principale */
     .bg-\\[\\#152a45\\] { background-color: ${shiftHex(primaryHex, darkMode ? 15 : -20)} !important; }
     .hover\\:bg-\\[\\#152a45\\]:hover { background-color: ${shiftHex(primaryHex, darkMode ? 15 : -20)} !important; }
     .bg-\\[\\#2a4a73\\] { background-color: ${shiftHex(primaryHex, darkMode ? -10 : 15)} !important; }
     .text-\\[\\#2a4a73\\] { color: ${shiftHex(primaryHex, darkMode ? -10 : 15)} !important; }
     .hover\\:text-\\[\\#2a4a73\\]:hover { color: ${shiftHex(primaryHex, darkMode ? -10 : 15)} !important; }
 
-    /* Primary gradients */
+    /* Dégradés de la couleur principale */
     .from-\\[\\#1e3a5f\\] { --tw-gradient-from: ${primaryHex} var(--tw-gradient-from-position) !important; }
     .via-\\[\\#1e3a5f\\] { --tw-gradient-via: ${primaryHex} var(--tw-gradient-via-position) !important; }
     .to-\\[\\#1e3a5f\\] { --tw-gradient-to: ${primaryHex} var(--tw-gradient-to-position) !important; }
@@ -647,7 +647,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .to-\\[\\#2a4a73\\] { --tw-gradient-to: ${shiftHex(primaryHex, darkMode ? -10 : 15)} var(--tw-gradient-to-position) !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       ACCENT COLOR (Amber / Gold)
+      COULEUR D'ACCENT (ambre / doré)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-amber-300 { color: ${accentHex} !important; }
@@ -683,7 +683,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .to-\\[\\#d4af37\\] { --tw-gradient-to: ${accentHex} var(--tw-gradient-to-position) !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       STATUS COLORS - SUCCESS (Green/Emerald)
+      COULEURS DE STATUT - SUCCÈS (vert / émeraude)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-green-500 { color: ${statusSuccess} !important; }
@@ -707,7 +707,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .sm\\:hover\\:border-emerald-300:hover { border-color: ${darkMode ? "rgba(34,197,94,0.5)" : "#6ee7b7"} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       STATUS COLORS - WARNING (Amber/Yellow)
+      COULEURS DE STATUT - AVERTISSEMENT (ambre / jaune)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-yellow-500 { color: ${statusWarning} !important; }
@@ -724,7 +724,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .border-orange-200 { border-color: ${darkMode ? "rgba(251,146,60,0.3)" : "#fed7aa"} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       STATUS COLORS - ERROR (Rose/Red)
+      COULEURS DE STATUT - ERREUR (rose / rouge)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-rose-500 { color: ${statusError} !important; }
@@ -746,7 +746,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .active\\:bg-rose-50:active { background-color: ${statusErrorBg} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       STATUS COLORS - INFO (Blue/Indigo)
+      COULEURS DE STATUT - INFORMATION (bleu / indigo)
        ══════════════════════════════════════════════════════════════════════════ */
     
     .text-blue-500 { color: ${statusInfo} !important; }
@@ -770,7 +770,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     .sm\\:hover\\:border-indigo-300:hover { border-color: ${darkMode ? "rgba(129,140,248,0.5)" : "#a5b4fc"} !important; }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       SHADOWS - Adapt to dark mode
+      OMBRES - Adaptation au mode sombre
        ══════════════════════════════════════════════════════════════════════════ */
     
     .shadow-sm {
@@ -810,7 +810,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       FORM ELEMENTS
+      ÉLÉMENTS DE FORMULAIRE
        ══════════════════════════════════════════════════════════════════════════ */
     
     input, select, textarea {
@@ -833,7 +833,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       SPECIAL GRADIENTS
+      DÉGRADÉS SPÉCIFIQUES
        ══════════════════════════════════════════════════════════════════════════ */
     
     .bg-gradient-to-b.from-white.to-slate-50\\/80,
@@ -854,7 +854,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       SCROLLBAR STYLING
+      STYLE DE LA BARRE DE DÉFILEMENT
        ══════════════════════════════════════════════════════════════════════════ */
     
     ::-webkit-scrollbar {
@@ -876,7 +876,7 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       RING / FOCUS STATES
+      ANNEAU / ÉTATS DE FOCUS
        ══════════════════════════════════════════════════════════════════════════ */
     
     .ring-white { --tw-ring-color: ${surface0} !important; }
@@ -887,10 +887,10 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════════
-       SPECIAL COMPONENTS
+      COMPOSANTS SPÉCIFIQUES
        ══════════════════════════════════════════════════════════════════════════ */
     
-    /* Glass card components - main section containers */
+    /* Composants de cartes en verre - conteneurs principaux de section */
     .glass-card,
     .glass-card-solid,
     .section-modern {
@@ -904,19 +904,19 @@ function applyThemeColors(paletteId: string, darkMode: boolean) {
                   0 2px 4px -2px rgba(${shadowColor}, ${darkMode ? "0.35" : "0.1"}) !important;
     }
 
-    /* Loading backdrop adjustment */
+    /* Ajustement du fond de chargement */
     .loading-backdrop {
       background: radial-gradient(circle at top, ${primaryHex}20, transparent 55%),
                   radial-gradient(circle at bottom right, ${accentHex}25, transparent 45%),
                   ${darkMode ? `${surface50}e6` : "rgba(248, 250, 252, 0.72)"} !important;
     }
 
-    /* Theme Panel itself should adapt */
+    /* Le panneau de thème lui-même doit s'adapter */
     .dark .bg-white\\/90 { background-color: ${surface100}e6 !important; }
   `;
 }
 
-/** Shift a hex color lighter (+) or darker (−) */
+/** Éclaircir (+) ou assombrir (−) une couleur hexadécimale */
 function shiftHex(hex: string, amount: number): string {
   const n = parseInt(hex.replace("#", ""), 16);
   const r = Math.max(0, Math.min(255, (n >> 16) + amount));
@@ -925,7 +925,7 @@ function shiftHex(hex: string, amount: number): string {
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
 }
 
-/** Brighten a dark hex by adding a flat offset per channel */
+/** Éclaircir une couleur hexadécimale sombre en ajoutant un décalage fixe par canal */
 function adjustBrightness(hex: string, amount: number): string {
   return shiftHex(hex, amount);
 }

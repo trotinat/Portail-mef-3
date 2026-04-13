@@ -102,12 +102,12 @@ export function Navigation({ userRoles }: NavigationProps) {
   const { selectedRoles } = useRoles();
   const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
-  // Toggle d'un domaine (accordéon - un seul ouvert à la fois)
+  // Basculer un domaine (accordéon - un seul ouvert à la fois)
   const toggleDomain = (domainId: string) => {
     setExpandedDomain(expandedDomain === domainId ? null : domainId);
   };
 
-  // Toggle d'un domaine mobile (accordéon - un seul ouvert à la fois)
+  // Basculer un domaine mobile (accordéon - un seul ouvert à la fois)
   const toggleMobileDomain = (domainId: string) => {
     setMobileExpandedDomain(mobileExpandedDomain === domainId ? null : domainId);
   };
@@ -166,7 +166,7 @@ export function Navigation({ userRoles }: NavigationProps) {
       ? userRoles
       : ["fonctionnaire", "manager", "gestionnaire"];
 
-  // Structure des e-Services pour le mega menu - IDENTIQUE à page.tsx
+  // Structure des e-Services pour le méga-menu - identique à page.tsx
   const eServiceDomains: EServiceDomain[] = [
     {
       id: "rh",
@@ -586,8 +586,8 @@ export function Navigation({ userRoles }: NavigationProps) {
 
   return (
     <>
-      {/* Navigation Desktop - Style moderne */}
-      <nav className="hidden lg:block bg-white border-b border-slate-200 shadow-sm relative z-10">
+      {/* Navigation ordinateur - style moderne */}
+      <nav className="hidden lg:block sticky top-0 bg-white border-b border-slate-200 shadow-sm relative z-40">
         <div className="px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
           <div className="flex items-center h-12">
             {filteredNavItems.map((item) => {
@@ -628,14 +628,14 @@ export function Navigation({ userRoles }: NavigationProps) {
                     )}
                   </a>
 
-                  {/* Mega Menu pour e-Services - Design Créatif & User-Friendly */}
+                  {/* Méga-menu des e-Services - design créatif et convivial */}
                   {isMegaMenu && isActive && (
                     <div
                       className="absolute left-0 top-full mt-0 w-[680px] bg-white dark:bg-slate-900 rounded-b-2xl shadow-2xl border border-slate-200 dark:border-slate-700 border-t-0 overflow-hidden z-[45] animate-fade-in"
                       onMouseEnter={() => handleMouseEnter(item.label)}
                       onMouseLeave={handleMouseLeave}
                     >
-                      {/* Header avec gradient et stats */}
+                      {/* En-tête avec dégradé et statistiques */}
                       <div className="bg-gradient-to-r from-[#1e3a5f] via-[#2a4a73] to-[#1e3a5f] dark:from-[#0f1f3f] dark:via-[#1a2a4a] dark:to-[#0f1f3f] px-6 py-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
@@ -667,7 +667,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                         </div>
                       </div>
 
-                      {/* Quick Access - Services populaires */}
+                      {/* Accès rapide - services populaires */}
                       <div className="px-4 py-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-b border-amber-200/50 dark:border-amber-800/30">
                         <div className="flex items-center gap-2 mb-2">
                           <Star className="w-3.5 h-3.5 text-amber-500" />
@@ -769,7 +769,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                                   <div className="grid grid-cols-3 gap-3">
                                     {domain.subDomains.map((subDomain) => (
                                       <div key={subDomain.id} className="bg-white dark:bg-slate-800/80 rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-700/50">
-                                        {/* Header sous-domaine */}
+                                        {/* En-tête du sous-domaine */}
                                         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100 dark:border-slate-700">
                                           <div className={`w-6 h-6 rounded-lg ${colors.bgLight} flex items-center justify-center`}>
                                             <subDomain.icon className={`w-3.5 h-3.5 ${colors.icon}`} />
@@ -806,7 +806,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                         })}
                       </div>
 
-                      {/* Footer avec aide */}
+                      {/* Pied avec aide */}
                       <div className="bg-slate-50 dark:bg-slate-800/80 px-5 py-3 border-t border-slate-200 dark:border-slate-700">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
@@ -822,7 +822,7 @@ export function Navigation({ userRoles }: NavigationProps) {
                     </div>
                   )}
 
-                  {/* Dropdown Menu classique */}
+                  {/* Menu déroulant classique */}
                   {hasChildren && !isMegaMenu && isActive && (
                     <div
                       className="absolute left-0 top-full mt-0 w-72 bg-white dark:bg-slate-900 rounded-b-lg shadow-xl border border-slate-200 dark:border-slate-700 border-t-0 py-2 z-[45] animate-fade-in"
@@ -875,16 +875,16 @@ export function Navigation({ userRoles }: NavigationProps) {
         </button>
       </div>
 
-      {/* Navigation Mobile - Panneau latéral */}
+      {/* Navigation mobile - panneau latéral */}
       {mobileMenuOpen && (
         <>
-          {/* Overlay */}
+          {/* Fond de superposition */}
           <div
             className="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 animate-fade-in"
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          {/* Panel */}
+          {/* Panneau */}
           <div className="lg:hidden fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-slate-900 z-40 shadow-lg overflow-y-auto scrollbar-thin animate-slide-up">
             <div className="sticky top-0 bg-[#1e3a5f] px-6 py-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">Menu</h2>
@@ -905,7 +905,7 @@ export function Navigation({ userRoles }: NavigationProps) {
 
                 return (
                   <div key={item.label} className="mb-1">
-                    {/* Mega Menu mobile - e-Services */}
+                    {/* Méga-menu mobile - e-Services */}
                     {isMegaMenu ? (
                       <>
                         <button
@@ -931,7 +931,7 @@ export function Navigation({ userRoles }: NavigationProps) {
 
                         {isExpanded && (
                           <div className="ml-2 mt-2 space-y-3 animate-slide-down">
-                            {/* CTA Mobile amélioré */}
+                            {/* Appel à l'action mobile amélioré */}
                             <a
                               href="/e-services"
                               className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#1e3a5f] via-[#2a4a73] to-[#1e3a5f] dark:from-[#0f1f3f] dark:via-[#1a2a4a] dark:to-[#0f1f3f] rounded-xl shadow-lg group"

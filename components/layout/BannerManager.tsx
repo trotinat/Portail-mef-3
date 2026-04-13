@@ -223,7 +223,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
-        {/* Header */}
+        {/* En-tête */}
         <div className="bg-gradient-to-r from-[#1e3a5f] to-[#152a45] text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
           <h2 className="text-xl font-bold flex items-center gap-2">
             {croppingId ? (
@@ -247,10 +247,10 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          {/* Crop Editor */}
+          {/* Éditeur de recadrage */}
           {croppingId && croppingBanner ? (
             <div className="p-6 space-y-6">
-              {/* Crop Area */}
+              {/* Zone de recadrage */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <p className="text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2">
@@ -270,7 +270,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                   </button>
                 </div>
 
-                {/* Crop Preview Container - Exact banner ratio */}
+                {/* Conteneur d'aperçu du recadrage - ratio exact de la bannière */}
                 <div className="bg-slate-900 rounded-xl p-4">
                   <div
                     ref={cropAreaRef}
@@ -294,35 +294,35 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                       draggable={false}
                     />
 
-                    {/* Grid Overlay */}
+                    {/* Grille de recadrage */}
                     {showGrid && (
                       <div className="absolute inset-0 pointer-events-none">
-                        {/* Vertical lines */}
+                        {/* Lignes verticales */}
                         <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/30" />
                         <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/30" />
-                        {/* Horizontal lines */}
+                        {/* Lignes horizontales */}
                         <div className="absolute top-1/3 left-0 right-0 h-px bg-white/30" />
                         <div className="absolute top-2/3 left-0 right-0 h-px bg-white/30" />
                       </div>
                     )}
 
-                    {/* Crop border */}
+                    {/* Bordure de recadrage */}
                     <div className="absolute inset-0 border-2 border-white/50 rounded-lg pointer-events-none" />
 
-                    {/* Corner indicators */}
+                    {/* Repères d'angle */}
                     <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white rounded-tl-lg pointer-events-none" />
                     <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white rounded-tr-lg pointer-events-none" />
                     <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white rounded-bl-lg pointer-events-none" />
                     <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white rounded-br-lg pointer-events-none" />
 
-                    {/* Drag indicator */}
+                    {/* Indicateur de glissement */}
                     {isDragging && (
                       <div className="absolute inset-0 bg-black/10 pointer-events-none" />
                     )}
                   </div>
                 </div>
 
-                {/* Zoom Controls */}
+                {/* Contrôles de zoom */}
                 <div className="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-4 space-y-4">
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
@@ -350,7 +350,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                     </span>
                   </div>
 
-                  {/* Quick zoom buttons */}
+                  {/* Boutons de zoom rapide */}
                   <div className="flex items-center gap-2">
                     {[1, 1.25, 1.5, 2, 2.5].map((zoom) => (
                       <button
@@ -375,7 +375,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                   </div>
                 </div>
 
-                {/* Live Preview */}
+                {/* Aperçu en direct */}
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <Eye className="w-4 h-4" />
@@ -395,7 +395,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                         top: `${cropState.y * (1 - cropState.scale)}%`,
                       }}
                     />
-                    {/* Simulated overlay */}
+                    {/* Superposition simulée */}
                     <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/80 via-[#1e3a5f]/50 to-transparent" />
                     <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white">
                       <p className="text-lg font-bold drop-shadow">Bonjour, Houssam</p>
@@ -405,7 +405,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Boutons d'action */}
               <div className="flex items-center gap-3 pt-2">
                 <button
                   onClick={handleCropCancel}
@@ -423,9 +423,9 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
               </div>
             </div>
           ) : (
-            /* Banner List View */
+            /* Vue liste des bannières */
             <div className="p-6 space-y-6">
-              {/* Upload Section */}
+              {/* Zone d'ajout */}
               <div className="space-y-3">
                 <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                   Ajouter une bannière ({banners.length}/5)
@@ -456,7 +456,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                 />
               </div>
 
-              {/* Banner List */}
+              {/* Liste des bannières */}
               {banners.length > 0 && (
                 <div className="space-y-3">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-100">
@@ -476,7 +476,7 @@ export function BannerManager({ open, onClose }: BannerManagerProps) {
                         >
                           <GripVertical className="w-5 h-5 text-slate-400 flex-shrink-0 opacity-50 group-hover:opacity-100" />
 
-                          {/* Image Preview with proper ratio */}
+                          {/* Aperçu de l'image avec le bon ratio */}
                           <div
                             className="relative bg-slate-200 dark:bg-slate-600 rounded-lg overflow-hidden flex-shrink-0"
                             style={{

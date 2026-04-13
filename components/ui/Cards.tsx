@@ -80,7 +80,7 @@ const iconMap: { [key: string]: LucideIcon } = {
 };
 
 // ============================================
-// Card de Service - Style institutionnel
+// Carte de service - style institutionnel
 // ============================================
 interface ServiceCardProps {
   service: Service;
@@ -143,7 +143,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
 }
 
 // ============================================
-// Card d'Action Rapide - Style compact
+// Carte d'action rapide - style compact
 // ============================================
 interface QuickActionCardProps {
   title: string;
@@ -175,6 +175,7 @@ export function QuickActionCard({
   return (
     <a
       href={href}
+      title={title}
       className={`group relative flex flex-col items-center justify-center gap-2 p-3.5 sm:p-4
                min-w-[85px] sm:min-w-0 rounded-xl border transition-all duration-200 
                active:scale-95 sm:hover:shadow-md sm:hover:-translate-y-0.5 ${variantStyles[variant]}`}
@@ -190,7 +191,7 @@ export function QuickActionCard({
         <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
       </div>
       <div className="text-center">
-        <h3 className="font-medium text-xs sm:text-sm leading-tight line-clamp-2">{title}</h3>
+        <h3 className="font-medium text-xs leading-snug line-clamp-2 break-words hyphens-none">{title}</h3>
         {description && <p className="text-[10px] sm:text-xs opacity-75 mt-0.5 hidden sm:block">{description}</p>}
       </div>
     </a>
@@ -405,7 +406,7 @@ export function RequestCard({
 }
 
 // ============================================
-// Entête de Section - Thème adaptatif
+// En-tête de section - thème adaptatif
 // ============================================
 interface SectionHeaderProps {
   title: string;

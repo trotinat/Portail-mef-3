@@ -843,7 +843,7 @@ export default function EServicesPage() {
       <Sidebar userRoles={selectedRoles} />
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Sticky Header + Navigation Container */}
+        {/* Conteneur fixe de l'en-tête et de la navigation */}
         <div className="sticky top-0 z-50 bg-white dark:bg-slate-900">
           <Header user={user} />
           <Navigation userRoles={selectedRoles} />

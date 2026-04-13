@@ -11,13 +11,13 @@ export function BannerCarousel() {
 
   const sortedBanners = [...banners].sort((a, b) => a.order - b.order);
 
-  // Carrousel autoplay
+  // Lecture automatique du carrousel
   useEffect(() => {
     if (!isAutoPlay || sortedBanners.length === 0) return;
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % sortedBanners.length);
-    }, 5000); // 5 seconds
+    }, 5000); // 5 secondes
 
     return () => clearInterval(interval);
   }, [isAutoPlay, sortedBanners.length]);
