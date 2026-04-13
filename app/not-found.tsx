@@ -1,3 +1,12 @@
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 23/01/2026
+Description : Page d'erreur 404 avec navigation de secours et links d'assistance.
+----------------------------------------------------
+*/
+
 "use client";
 
 import Link from "next/link";
@@ -6,7 +15,7 @@ import { Home, ArrowLeft, Search, HelpCircle, FileQuestion } from "lucide-react"
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Header minimaliste */}
+      {/* En-tête minimaliste */}
       <header className="w-full py-6 px-8 border-b border-slate-200 bg-white">
         <Link href="/" className="inline-flex items-center gap-3 group">
           <img
@@ -91,7 +100,7 @@ export default function NotFound() {
         </div>
       </main>
 
-      {/* Footer */}
+      {/* Pied de page */}
       <footer className="py-6 px-8 border-t border-slate-200 bg-white">
         <p className="text-center text-sm text-slate-500">
           © 2026 Ministère de l'Économie et des Finances - Royaume du Maroc

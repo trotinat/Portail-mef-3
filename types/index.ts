@@ -1,4 +1,13 @@
-// Types pour la gestion des rôles utilisateurs
+/*
+----------------------------------------------------
+Projet : Portail GISR – Refonte
+Auteur : Equipe Front-End BC Skills Group
+Dernière modification : 23/01/2026
+Description : Définitions TypeScript centralisées pour les types métiers et interfaces utilisateur.
+----------------------------------------------------
+*/
+
+// Types pour la gestion des rôles utilisateurs avec mapping SAP ECC.
 export type UserRole = "fonctionnaire" | "manager" | "gestionnaire";
 
 export interface User {
@@ -11,6 +20,14 @@ export interface User {
   position?: string;
   matricule?: string;
   avatar?: string;
+  /** Date d'anniversaire au format MM-DD (ex: "03-09" pour 9 mars) */
+  birthDate?: string;
+  /** Évolution récente (promotion, avancement de grade, etc.) */
+  recentEvolution?: {
+    type: "promotion" | "avancement" | "nomination";
+    date: string;
+    description?: string;
+  };
 }
 
 // Types pour les services
